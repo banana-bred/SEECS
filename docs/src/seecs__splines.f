@@ -2,8 +2,8 @@
 module seecs__splines
   !! General splines module
 
-  use seecs__kinds,       only: dp
-  use bspline_sub_module, only: db1ink, db1val, dintrv, dbspvd
+  use seecs__kinds,              only: dp
+  use seecs__bspline_sub_module, only: db1ink, db1val, dintrv, dbspvd
 
   implicit none (type, external)
 

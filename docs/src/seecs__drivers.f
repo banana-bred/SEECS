@@ -1,7 +1,8 @@
 ! ================================================================================================================================ !
 module seecs__drivers
 
-  use seecs__kinds, only: dp
+  use seecs__kinds,  only: dp
+  use seecs__system, only: die, stdout, stderr
 
   implicit none (type, external)
 
@@ -151,8 +152,18 @@ contains
     call build_eval_grid(rvals, nR_wf, R_wf, rmin, rmax)
     call make_idx(nbasis, ndropl, ndropr, nwf, idx, nbasis_actual)
 
-    ! -- snap R0 to the nearest interior knot
+    ! -- snap R0 to the nearest interior knot, and dont' be sneaky about it
+    if(R0 .le. rvals(1) .OR. R0 .ge. rvals(nrvals)) then
+      write(stderr, '("NRVALS        ",   I10)') nrvals
+      write(stderr, '("R0            ", F10.4)') R0
+      write(stderr, '("RVALS(1)      ", F10.4)') rvals(1)
+      write(stderr, '("RVALS(NRVALS) ", F10.4)') rvals(nrvals)
+      call die("Scaling radius R0 must lie STRICTLY INSIDE the potential grid, not even on the boundary.")
+    endif
     R0_use = snap2knot(tx, kx, nbasis, R0)
+
+    write(stdout, '(A, ES25.15, A, ES25.15, A)') &
+      "ECS scaling radius: requested R0 = ", R0, " bohr, got snapped to the knot at R0 = ", R0_use, " bohr"
 
     ! -- complex H and S
     allocate(H(nbasis, nbasis), S(nbasis, nbasis))
@@ -289,7 +300,7 @@ contains
   end subroutine make_idx
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  pure function snap2knot(tx, kx, nbasis, R0) result(res)
+  function snap2knot(tx, kx, nbasis, R0) result(res)
     !! Snap the ECS scaling radius R0 to the nearest interior knot so that the e^{iθ} kink lands on an element boundary.
 
     implicit none (type, external)
@@ -300,12 +311,14 @@ contains
     real(dp) :: res
     integer  :: m
 
-    m = max(kx, min(nbasis + 1, count(tx .le. R0)))
-    if(abs(R0 - tx(m)) .le. abs(R0 - tx(m+1))) then
-      res = tx(m)
-    else
-      res = tx(m+1)
+    if(nbasis .lt. kx + 1) then
+      write(stderr, '("NBASIS: ", I0)') nbasis
+      write(stderr, '("KX + 1: ", I0)') kx + 1
+      call die("NBASIS < KX + 1 => no interior knots to which R0 can snap. Increase NELEM ?")
     endif
+
+    m   = kx + minloc(abs(tx(kx+1:nbasis) - R0), 1)
+    res = tx(m)
 
   end function snap2knot
 

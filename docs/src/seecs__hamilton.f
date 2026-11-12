@@ -134,6 +134,7 @@ contains
     nt = size(Vspline_data % tx, 1)
 
     ! -- make sure we're evaluating the potential at Re(z) and not x0
+    ilo=1
     call dintrv(Vspline_data%tx, nt, z%re, ilo, ileft, mflag, extrap = .false.)
 
     ! -- ILEFT bounds check to make sure we're not evaluating where we don't have a potential
@@ -145,8 +146,8 @@ contains
     ! -- de Boor recursion
     do r = 1, kx-1
       do j = kx, r+1, -1
-        lidx = ileft - (kx - 1) + j ! left index:  i-k+1+j
-        ridx = ileft + j   + 1  - r  ! right index: i+j+1-r
+        lidx = ileft - kx + j ! left index:  i-k+j
+        ridx = ileft + j  - r ! right index: i+j-r
         tl = Vspline_data % tx(lidx)
         tr = Vspline_data % tx(ridx)
         if(tr .eq. tl) then
@@ -523,11 +524,11 @@ contains
     Seff = S(idx(:), idx(:)) ; B = Seff
 
     if(is_symmetric(Heff) .eqv. .false.) then
-      write(stderr, '(A, "F9.6")') "maxval(abs(Heff - transpose(Heff))): ", maxval(abs(Heff - transpose(Heff)))
+      write(stderr, '(A, ES15.5)') "maxval(abs(Heff - transpose(Heff))): ", maxval(abs(Heff - transpose(Heff)))
       call die("The Hamiltonian is not symmetric")
     endif
     if(is_symmetric(Seff) .eqv. .false.) then
-      write(stderr, '(A, "F9.6")') "maxval(abs(Seff - transpose(Seff))): ", maxval(abs(Seff - transpose(Seff)))
+      write(stderr, '(A, ES15.5)') "maxval(abs(Seff - transpose(Seff))): ", maxval(abs(Seff - transpose(Seff)))
       call die("The overlap matrix is not symmetric")
     endif
 

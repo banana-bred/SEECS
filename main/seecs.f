@@ -1,5 +1,5 @@
 ! ================================================================================================================================ !
-program seecs
+program seecs_program
   !! solve the (rovibrational) Schroedinger Equation with optional Exterior Complex Scaling
 
   use seecs__kinds,      only: dp
@@ -208,6 +208,35 @@ contains
       call die("Critically undefined namelist variables detected. See above messages")
     endif
 
+    ! -- value checks
+    flag = .false.
+
+    call check(k .ge. 2,            "B-spline order k must be at least 2",                 flag)
+    call check(nelem .ge. 1,        "Number of elements NELEM must be at least 1",         flag)
+    call check(ndropl .ge. 0,       "Left BC NDROPL must be at least 0",                   flag)
+    call check(ndropr .ge. 0,       "Right BC NDROPR must be at least 0",                  flag)
+    call check(jrot .ge. 0,         "Rotational quantum number JROT must be at least 0",   flag)
+    call check(nwf .ge. 1,          "Number of wavefunctions NWF must be at least 1",      flag)
+    call check(nR_wf .ge. 1,        "Number of evluation points NR_WF must be at least 1", flag)
+    call check(redmass .gt. 0.0_dp, "Reduced mass REDMASS must be greater than 0.0",           flag)
+
+    ! -- θ  and nelem check for ECS
+    if( do_ecs .eqv. .true. ) then
+      if(theta .lt. 0.0_dp .OR. theta.ge. 90.0_dp) then
+        flag = .true.
+        write(stderr, '(A)') "Scaling angle theta must be in [0,90] degrees"
+      endif
+      if(nelem .lt. 2) then
+        flag = .true.
+        write(stderr, '(A)') "ECS needs NELEM >= 2 for R0 to sit on an interior knot"
+      endif
+    endif
+
+    if(flag) then
+      write(stderr, *)
+      call die("Problematic namelist values detected. See above.")
+    endif
+
     call to_lower(runits_in)  ; call to_lower(eunits_in)  ; call to_lower(munits_in)
     call to_lower(runits_out) ; call to_lower(eunits_out) ; call to_lower(bunits_out)
 
@@ -298,7 +327,6 @@ contains
   ! ------------------------------------------------------------------------------------------------------------------------------ !
   subroutine read_potential(filename, rvals, vvals)
     !! Read the potential at FILENAME
-    use iso_fortran_env, only: iostat_end
 
     implicit none (type, external)
 
@@ -309,26 +337,30 @@ contains
     real(dp), intent(out), allocatable :: vvals(:)
       !! V(R)
 
-    integer, parameter :: iostat_ok = 0
+    logical :: exists
+    integer :: funit, io, n
 
-    integer :: funit, io
-
-    inquire(file=filename, iostat=io)
-    if(io .ne. iostat_ok) call die("Problem reading potential file " // filename)
+    inquire(file=filename, exist=exists)
+    if(exists .eqv. .false.) call die("The potential file" // filename // "doesn't seem to exist !")
 
     call read_commented_file(filename, rvals, vvals, '#')
+
+    ! -- R-grid must be monotonically increasing
+    n = size(rvals, 1)
+    if(n .lt. 2) call die("The potential file" // filename // " should have at least two lines of data.")
+    if(any(rvals(2:n) .le. rvals(1:n-1))) call die("The R-grid in the potential file " // filename // &
+      " must be monotonically increasing")
 
   end subroutine read_potential
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
   subroutine read_commented_file(fname, a, b, comment_char_in)
     !! Read a file's contents into arrays a and b, with the capability to skip lines that are properly commented.
-    !! Refer to the inerface definition for an explanation
     !! The comment character defaults to "!", but can be set to anything not in the character 'numeric' from the 'characters' module and
     !! also not whitespace. This version reads real numbers.
 
     use iso_fortran_env,   only: iostat_end
-    use seecs__characters, only: numeric
+    use seecs__characters, only: i2c => int2char
 
     implicit none (type, external)
 
@@ -344,12 +376,12 @@ contains
 
     character(1) :: comment_char
 
+    logical :: skip
     integer :: count
     integer :: inunit
     integer :: io
-    integer :: commentStart
-    integer :: numericStart
-    integer :: numericEnd
+    integer :: iloop
+    integer :: linenumber
 
     character(1000) :: line
 
@@ -363,51 +395,65 @@ contains
     ! -- set different comment character maybe
     if(present(comment_char_in)) comment_char = comment_char_in
 
-    open(newunit = inunit, file = fname, action="read")
+    open(newunit = inunit, file = fname, action="read", status="old", iostat=io)
 
-    count = 0
-    do
-      read(inunit, "(A)", iostat = io) line
-      if(io .eq. iostat_end) exit
-      if(io .ne. 0) call die("Problem reading data from file " // "'" // fname // "'")
-      commentStart = scan(line, comment_char)    ! -- position of first comment character
-      numericStart = scan(line, numeric)         ! -- position of first numeric character
-      numericEnd   = scan(line, numeric, .true.) ! -- position of last  numeric character
-      ! -- remove comments that appear after all numeric chars
-      if(commentStart .gt. numericEnd) line = line(numericStart:numericEnd)
-      ! -- cycle reading if the line appears commented out
-      if(commentStart .gt. 0 .AND. commentStart .lt. numericStart) cycle
-      read(line, *) aElement, bElement
-      count = count + 1
-      ! call append(a, aElement)
-      ! call append(b, bElement)
-    enddo
+    if(io .ne. 0) then
+      write(stderr, '("IOSTAT = ", I0)') io
+      call die("Problem opening file " // fname)
+    endif
 
-    rewind(inunit)
-    allocate(a(count), b(count))
-    count = 0
+    filereads: do iloop=1, 2
 
-    do
-      read(inunit, "(A)", iostat = io) line
-      if(io .eq. iostat_end) exit
-      if(io .ne. 0) then
-        write(stderr, '("IOSTAT = ", I0)') io
-        call die("Problem reading data from file " // "'" // fname // "'")
-      endif
-      commentStart = scan(line, comment_char)    ! -- position of first comment character
-      numericStart = scan(line, numeric)         ! -- position of first numeric character
-      numericEnd   = scan(line, numeric, .true.) ! -- position of last  numeric character
-      ! -- remove comments that appear after all numeric chars
-      if(commentStart .gt. numericEnd) line = line(numericStart:numericEnd)
-      ! -- cycle reading if the line appears commented out
-      if(commentStart .gt. 0 .AND. commentStart .lt. numericStart) cycle
-      read(line, *) aElement, bElement
-      count = count + 1
-      a(count) = aElement
-      b(count) = bElement
-    enddo
+      count      = 0
+      linenumber = 0
+
+      do
+        read(inunit, "(A)", iostat = io) line
+        if(io .eq. iostat_end) exit
+        if(io .ne. 0) then
+          write(stderr, '("IOSTAT = ", I0)') io
+          call die("Problem reading data from file " // fname)
+        endif
+        linenumber = linenumber + 1
+        ! -- drop comment if any, cycle if nothing leftover
+        call strip_comment(line, comment_char, skip)
+        if(skip) cycle
+        read(line, *, iostat = io) aElement, bElement
+        if(io .ne. 0) call die("Could not read two numbers from line " // i2c(linenumber))
+        count = count + 1
+        if(iloop .eq. 1) cycle
+        a(count) = aElement
+        b(count) = bElement
+      enddo
+
+      if(iloop .eq. 2) exit filereads
+
+      if(count .eq. 0) call die("No data found in file " // fname)
+      allocate(a(count), b(count))
+      rewind(inunit)
+
+    enddo filereads
+
+    close(inunit)
 
   end subroutine read_commented_file
+
+  ! ------------------------------------------------------------------------------------------------------------------------------ !
+  subroutine strip_comment(line, comment_char, skip)
+    !! Whitespace everything in line from the first comment character onwards.
+    !! Skip returns .true. if the line is all whitespace afterwards
+    implicit none(type, external)
+    character(*), intent(inout) :: line
+    character(1), intent(in)    :: comment_char
+    logical,      intent(out)   :: skip
+
+    integer :: comment_start
+
+    comment_start = scan(line, comment_char)
+    if(comment_start .gt. 0) line(comment_start:) = ""
+    skip = len_trim(line) .eq. 0
+
+  end subroutine strip_comment
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
   subroutine write_energies_real(filename, energies, brv, jrot, eunits, bunits)
@@ -449,7 +495,7 @@ contains
     call size_check(brv, n, "BRV")
     open(newunit=funit, file=filename, action="write", status="replace", iostat=io)
     if(io .ne. 0) call die("Had trouble opening energies output file at "//filename)
-    write(funit, '(A)')     "# SEECS (ro)vibrational energies (no ECS)"
+    write(funit, '(A)')     "# SEECS (ro)vibrational energies (ECS)"
     write(funit, '(A)')     "# energy units: "//trim(eunits)//"  |  B units: "//trim(bunits)
     write(funit, '(A, I0)') "# rotational quantum number: j = ", jrot
     write(funit, '("# ", A6, 4(1X, A26) )') "v", "Re(E)", "Im(E)", "Re(B)", "Im(B)"
@@ -474,7 +520,7 @@ contains
     call size_check(wfs, [nR, nwf], "WFS")
     open(newunit=funit, file=filename, action="write", status="replace", iostat=io)
     if(io .ne. 0) call die("Had trouble opening wavefunction output file at "//filename)
-    write(funit, '(A)') "# SEECS wavefunctions (ECS)"
+    write(funit, '(A)') "# SEECS wavefunctions (no ECS)"
     write(funit, '(A)') "# distace units: "//trim(runits)//"  |  Ψ(R) in au"
     write(funit, '("# ", 3A26, " ...")') "R", "ψ₀(R)", "ψ₁(R)"
     do iR = 1, nR
@@ -506,6 +552,18 @@ contains
     close(funit)
   end subroutine write_wfs_cmplx
 
+  ! ------------------------------------------------------------------------------------------------------------------------------ !
+  subroutine check(comparison, message, flag)
+    implicit none(type, external)
+    logical,      intent(in)    :: comparison
+    character(*), intent(in)    :: message
+    logical,      intent(inout) :: flag
+    if(comparison .eqv. .true.) return
+    write(stderr, '("ERROR: ", A)') message
+    if(flag .eqv. .true.) return
+    flag = .true.
+  end subroutine check
+
 ! ================================================================================================================================ !
-end program seecs
+end program seecs_program
 ! ================================================================================================================================ !

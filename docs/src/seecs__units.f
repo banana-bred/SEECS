@@ -25,15 +25,15 @@ module seecs__units
   end interface convert_brot
 
 
-  real(dp), parameter, public :: au2invcm = 219474.6313710_dp
+  real(dp), parameter, public :: au2invcm = 219474.63136320_dp
     !! Atomic units of energy -> cm¯¹
-  real(dp), parameter, public :: au2ev = 27.2113834e0_dp
+  real(dp), parameter, public :: au2ev = 27.211386245988_dp
     !! Atomic units of energy -> electron volts
-  real(dp), parameter, public :: au2amu = 5.4858010860603975e-4_dp
+  real(dp), parameter, public :: au2amu = 5.48579909065e-4_dp
     !! Atomic units of (electron) mass -> atomic mass units (Daltons)
-  real(dp), parameter, public :: au2ang = 0.5291772083_dp
+  real(dp), parameter, public :: au2ang = 0.529177210903_dp
     !! Atomic units of legth (Bohr) -> Angstrom
-  real(dp), parameter, public :: au2mhz = 6579683920.5018206_dp
+  real(dp), parameter, public :: au2mhz = 6579683920.502_dp
     !! Atomic units of energy -> Mhz
 
 ! ================================================================================================================================ !

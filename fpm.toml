@@ -1,23 +1,19 @@
 name = "SEECS"
-version = "0.1.2"
+version = "0.2.0"
 license = "MIT"
 author = "banana-bred"
 maintainer = "j.forer@posteo.net"
-copyright = "Copyright 2025, banana-bred"
+copyright = "Copyright 2025 – 2026, banana-bred"
 
 [build]
 auto-executables = true
 auto-examples = true
-module-naming = false
+module-naming = true
 link = ["lapack"]
 
 [preprocess]
 [preprocess.cpp]
 suffixes= [".f"]
-macros = ["USE_EXTERNAL_LAPACK"]
-
-[dependencies]
-bspline-fortran = { git="https://github.com/banana-bred/bspline-fortran.git" }
 
 [library]
 source-dir = "src"

@@ -2,7 +2,7 @@
 module seecs__linalg
 
   use seecs__kinds, only: dp
-#ifndef USE_EXTERNAL_LAPACK
+#ifdef USE_STDLIB_LAPACK
   use stdlib_linalg_lapack, only: dsygv => stdlib_dsygv, dstev => stdlib_dstev, zggev => stdlib_zggev
 #endif
 
@@ -14,7 +14,7 @@ module seecs__linalg
   public :: dstev
   public :: zggev
 
-#ifdef USE_EXTERNAL_LAPACK
+#ifndef USE_STDLIB_LAPACK
   interface
     subroutine dsygv(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, info)
       import dp

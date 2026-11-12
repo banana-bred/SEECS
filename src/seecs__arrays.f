@@ -1,6 +1,7 @@
 ! ================================================================================================================================ !
 module seecs__arrays
   use seecs__kinds, only: dp
+  use seecs__system, only: die, stderr
 
   implicit none (type, external)
 
@@ -170,7 +171,7 @@ contains
           ! -- subtract identity if i==j
           d = G(i,j) - merge(1, 0, i .eq. j)
           ! -- accumulate norm squared
-          err2 = err2 + d*d
+          err2 = err2 + d%re**2 + d%im**2
         enddo
       enddo
     end block cmplxmat
@@ -233,6 +234,9 @@ contains
     type is (complex(dp))
       diff = norm_frob(AA - transpose(AA))
       denom = max(1._dp, norm_frob(AA))
+      class default
+      call die("I don't know how to determine the symmetry of a matrix of this type.&
+        & It should be default integer, real(dp), or complex(dp)")
     end select
     res = diff .le. tol*denom + sqrt(macheps)
   end function is_symmetric
@@ -273,7 +277,7 @@ contains
     implicit none (type, external)
     complex(dp), intent(in) :: A(:,:)
     real(dp) :: res
-    res = sqrt(sum(A*adjoint(A)))
+    res = sqrt(sum(A%re**2 + A%im**2))
   end function norm_frob_c
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
