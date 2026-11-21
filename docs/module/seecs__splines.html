@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 3.8% of total for modules and submodules.">169 statements</a>
+                 title=" 1.3% of total for modules and submodules.">63 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -160,7 +160,6 @@
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/seecs__splines.html#proc-build_knots">build_knots</a>
             <a class="list-group-item" href="../module/seecs__splines.html#proc-gauss_legendre">gauss_legendre</a>
-            <a class="list-group-item" href="../module/seecs__splines.html#proc-wf_eval">wf_eval</a>
         </div>
       </div>
     </div>
@@ -186,8 +185,8 @@
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></li>
                   <li class="list-inline-item"><a href='seecs__kinds.html'>seecs__kinds</a></li>
+                  <li class="list-inline-item"><a href='seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></li>
               </ul>
             </li>
         </ul>
@@ -247,7 +246,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~28"></span>
+              <span class="anchor" id="variable-kx~20"></span>
               integer,
             </td>
               <td>public</td>
@@ -281,7 +280,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tx~26"></span>
+              <span class="anchor" id="variable-tx~19"></span>
               real(kind=dp),
             </td>
               <td>public,</td>
@@ -329,7 +328,7 @@
         <section>
           <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-build_knots"></span> <h3>public module subroutine <a href='../proc/build_knots.html'>build_knots</a>(xmin, xmax, kx, nelem, tx, nbasis)  
+    <div class="card-header codesum"><span class="anchor" id="proc-build_knots"></span> <h3>public  subroutine <a href='../proc/build_knots.html'>build_knots</a>(xmin, xmax, kx, nelem, tx, nbasis)  
 </h3></div>
     <div class="card-body">
           
@@ -378,7 +377,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~29"></span>
+              <span class="anchor" id="variable-kx~21"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -393,7 +392,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nelem~9"></span>
+              <span class="anchor" id="variable-nelem~3"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -408,7 +407,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tx~27"></span>
+              <span class="anchor" id="variable-tx~20"></span>
               real(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -423,7 +422,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nbasis~9"></span>
+              <span class="anchor" id="variable-nbasis"></span>
               integer,
             </td>
 <td>intent(out)</td>
@@ -444,7 +443,7 @@
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-gauss_legendre"></span> <h3>public module subroutine <a href='../proc/gauss_legendre.html'>gauss_legendre</a>(n, x, w)  
+    <div class="card-header codesum"><span class="anchor" id="proc-gauss_legendre"></span> <h3>public  subroutine <a href='../proc/gauss_legendre.html'>gauss_legendre</a>(n, x, w)  
 </h3></div>
     <div class="card-body">
           
@@ -463,7 +462,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~47"></span>
+              <span class="anchor" id="variable-n~36"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -478,7 +477,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~27"></span>
+              <span class="anchor" id="variable-x~28"></span>
               real(kind=dp),
             </td>
 <td>intent(inout)</td>
@@ -493,7 +492,7 @@
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w~8"></span>
+              <span class="anchor" id="variable-w~10"></span>
               real(kind=dp),
             </td>
 <td>intent(inout)</td>
@@ -504,154 +503,6 @@
             <td><strong>w</strong>(n)</td>
             <td>
 
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-              <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-wf_eval"></span> <h3>public  subroutine <a href='../proc/wf_eval.html'>wf_eval</a>(kx, tx, idx, wfcoeffs, Rgrid, wfs, R0, theta)  
-</h3></div>
-    <div class="card-body">
-          
-  <p>Evaluate the wavefunctions ψ(R) on a real/complex grid using the B-spline coefficients</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kx~30"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kx</strong></td>
-            <td>
-<p>B-spline order</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tx~28"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>tx</strong>(:)</td>
-            <td>
-<p>knot vector</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-idx~16"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>idx</strong>(:)</td>
-            <td>
-<p>List of nactive active B-spline indices. Enforcing BCs like ψ(0) = 0 or ψ'(Rmax)=0
-reduces the full basis to a smaller effective basis  that is used to solve
-the reduced problem</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-wfcoeffs~4"></span>
-              class(*),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>wfcoeffs</strong>(:,:)</td>
-            <td>
-<p>The nactive x nm bound-state wavefunction coefficients in the B-spline basis.
-There are nm ≤ nactive bound states to be returned by the user</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rgrid"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>Rgrid</strong>(:)</td>
-            <td>
-<p>The nR real-valued grid on which to evaluate the wavefunctions</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-wfs~3"></span>
-              class(*),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>wfs</strong>(:,:)</td>
-            <td>
-<p>The nR x nm wavefunctions to be returned</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-r0~7"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>R0</strong></td>
-            <td>
-<p>The scaling radius</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-theta~6"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>theta</strong></td>
-            <td>
-<p>The scaling angle</p>
             </td>
         </tr>
     </tbody>

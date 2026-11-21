@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 6.0% of total for modules and submodules.">268 statements</a>
+                 title=" 5.5% of total for modules and submodules.">259 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -144,14 +144,42 @@
       <div id="inters-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/seecs__drivers.html#interface-rvsolve">rvsolve</a>
+            <a class="list-group-item" href="../module/seecs__drivers.html#interface-solve_curve">solve_curve</a>
         </div>
       </div>
     </div>
 
   
   
-  
-  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#funcs-0"
+         aria-expanded="false" aria-controls="funcs-0">
+         <h4 class="card-header bg-primary text-white">Functions</h4>
+      </a>
+      <div id="funcs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-resolve_nstates">resolve_nstates</a>
+        </div>
+      </div>
+    </div>
+
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#subs-0"
+         aria-expanded="false" aria-controls="subs-0">
+         <h4 class="card-header bg-primary text-white">Subroutines</h4>
+      </a>
+      <div id="subs-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-solve_curve_real">solve_curve_real</a>
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-solve_curve_cplx">solve_curve_cplx</a>
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-check_curve">check_curve</a>
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-rvsolve_noecs">rvsolve_noecs</a>
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-rvsolve_ecs">rvsolve_ecs</a>
+            <a class="list-group-item" href="../module/seecs__drivers.html#proc-build_eval_grid~2">build_eval_grid</a>
+        </div>
+      </div>
+    </div>
+
   
   
   
@@ -198,9 +226,10 @@
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private module subroutine rvsolve_noecs(rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, wf, energies, brv, nR_wf, R_wf, rmin, rmax)  
+    public  subroutine <a href='../proc/rvsolve_noecs.html'>rvsolve_noecs</a>(rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, wf, energies, brv, nR_wf, R_wf, rmin, rmax, dwf)  
 
     </h3>
+    
   <p>Real-valued driver (no ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
 solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
 level JROT. No ECS means that this only calculates bound/box states only.</p>
@@ -220,7 +249,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-rvals~3"></span>
+              <span class="anchor" id="variable-rvals~6"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -230,12 +259,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>rvals</strong>(:)</td>
             <td>
-                <p>Grid of R-values</p>
+<p>Grid of R-values</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vvals~3"></span>
+              <span class="anchor" id="variable-vvals~6"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -245,12 +274,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>vvals</strong>(:)</td>
             <td>
-                <p>Grid of V(R)-values</p>
+<p>Grid of V(R)-values</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jrot~5"></span>
+              <span class="anchor" id="variable-jrot~6"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -260,12 +289,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>jrot</strong></td>
             <td>
-                <p>Rotational quantum number j/N</p>
+<p>Rotational quantum number j/N</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~20"></span>
+              <span class="anchor" id="variable-kx~31"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -275,12 +304,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>B-spline order (kx = p + 1)</p>
+<p>B-spline order (kx = p + 1)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nelem~3"></span>
+              <span class="anchor" id="variable-nelem~8"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -290,12 +319,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>nelem</strong></td>
             <td>
-                <p>Number of knot intervals (should be &gt;&gt; NWF)</p>
+<p>Number of knot intervals (should be &gt;&gt; NWF)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-redmass~3"></span>
+              <span class="anchor" id="variable-redmass~5"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -305,12 +334,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>redmass</strong></td>
             <td>
-                <p>Reduced mass μ in atomic (electron-mass) units</p>
+<p>Reduced mass μ in atomic (electron-mass) units</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ndropl~3"></span>
+              <span class="anchor" id="variable-ndropl~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -320,12 +349,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>ndropl</strong></td>
             <td>
-                <p>Number of B-spline functions dropped on the left (small R) edge</p>
+<p>Number of B-spline functions dropped on the left (small R) edge</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ndropr~3"></span>
+              <span class="anchor" id="variable-ndropr~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -335,12 +364,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>ndropr</strong></td>
             <td>
-                <p>Number of B-spline functions dropped on the right (large R) edge</p>
+<p>Number of B-spline functions dropped on the right (large R) edge</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nwf~5"></span>
+              <span class="anchor" id="variable-nwf~4"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -350,12 +379,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>nwf</strong></td>
             <td>
-                <p>Number of wavefunctions/energies to return (lowest first)</p>
+<p>Number of wavefunctions/energies to return (lowest first)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-wf"></span>
+              <span class="anchor" id="variable-wf~3"></span>
               real(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -365,12 +394,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>wf</strong>(:,:)</td>
             <td>
-                <p>The NR_WF x NWF wavefunctions ψ(R), evaluated on R_WF</p>
+<p>The NR_WF x NWF wavefunctions ψ(R), evaluated on R_WF</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~3"></span>
+              <span class="anchor" id="variable-energies~7"></span>
               real(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -380,7 +409,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>energies</strong>(:)</td>
             <td>
-                <p>The NWF energies</p>
+<p>The NWF energies</p>
             </td>
         </tr>
         <tr>
@@ -395,7 +424,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>brv</strong>(:)</td>
             <td>
-                <p>Rotational constant B per state</p>
+<p>Rotational constant B per state</p>
             </td>
         </tr>
         <tr>
@@ -410,7 +439,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>nR_wf</strong></td>
             <td>
-                <p>Number of wavefunction evaluation points</p>
+<p>Number of wavefunction evaluation points</p>
             </td>
         </tr>
         <tr>
@@ -425,12 +454,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>R_wf</strong>(:)</td>
             <td>
-                <p>The NR_WF uniform evaluation grid</p>
+<p>The NR_WF uniform evaluation grid</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rmin~3"></span>
+              <span class="anchor" id="variable-rmin~4"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -440,12 +469,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>rmin</strong></td>
             <td>
-                <p>Lower bound of eval grid [default RVALS(1)]</p>
+<p>Lower bound of eval grid [default RVALS(1)]</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rmax~3"></span>
+              <span class="anchor" id="variable-rmax~4"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -455,7 +484,22 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>rmax</strong></td>
             <td>
-                <p>Upper bound of eval grid [default RVALS(N)]</p>
+<p>Upper bound of eval grid [default RVALS(N)]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dwf~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dwf</strong>(:,:)</td>
+            <td>
+<p>The NR_WF × NWF derivatives ψ'(R), evaluated on R_WF</p>
             </td>
         </tr>
     </tbody>
@@ -465,9 +509,10 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
           </li>
           <li class="list-group-item">
                 <h3>
-    private module subroutine rvsolve_ecs(rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, R0, theta, wf, energies, brv, nR_wf, R_wf, rmin, rmax)  
+    public  subroutine <a href='../proc/rvsolve_ecs.html'>rvsolve_ecs</a>(rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, R0, theta, wf, energies, brv, nR_wf, R_wf, rmin, rmax, dwf)  
 
     </h3>
+    
   <p>Complex-valued driver (allows ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
 solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
 level JROT. ECS means that this can calculate bound states in the continuum that are not just
@@ -488,7 +533,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-rvals~4"></span>
+              <span class="anchor" id="variable-rvals~7"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -498,12 +543,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>rvals</strong>(:)</td>
             <td>
-                <p>Grid of R-values</p>
+<p>Grid of R-values</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vvals~4"></span>
+              <span class="anchor" id="variable-vvals~7"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -513,12 +558,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>vvals</strong>(:)</td>
             <td>
-                <p>Grid of V(R)-values</p>
+<p>Grid of V(R)-values</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jrot~6"></span>
+              <span class="anchor" id="variable-jrot~7"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -528,12 +573,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>jrot</strong></td>
             <td>
-                <p>Rotational quantum number j/N</p>
+<p>Rotational quantum number j/N</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~21"></span>
+              <span class="anchor" id="variable-kx~32"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -543,12 +588,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>B-spline order (kx = p + 1)</p>
+<p>B-spline order (kx = p + 1)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nelem~4"></span>
+              <span class="anchor" id="variable-nelem~9"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -558,12 +603,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>nelem</strong></td>
             <td>
-                <p>Number of knot intervals (should be &gt;&gt; NWF)</p>
+<p>Number of knot intervals (should be &gt;&gt; NWF)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-redmass~4"></span>
+              <span class="anchor" id="variable-redmass~6"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -573,12 +618,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>redmass</strong></td>
             <td>
-                <p>Reduced mass μ in atomic (electron-mass) units</p>
+<p>Reduced mass μ in atomic (electron-mass) units</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ndropl~4"></span>
+              <span class="anchor" id="variable-ndropl~6"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -588,12 +633,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>ndropl</strong></td>
             <td>
-                <p>Number of B-spline functions dropped on the left (small R) edge</p>
+<p>Number of B-spline functions dropped on the left (small R) edge</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ndropr~4"></span>
+              <span class="anchor" id="variable-ndropr~6"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -603,12 +648,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>ndropr</strong></td>
             <td>
-                <p>Number of B-spline functions dropped on the right (large R) edge</p>
+<p>Number of B-spline functions dropped on the right (large R) edge</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nwf~6"></span>
+              <span class="anchor" id="variable-nwf~5"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -618,12 +663,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>nwf</strong></td>
             <td>
-                <p>Number of wavefunctions/energies to return (lowest first)</p>
+<p>Number of wavefunctions/energies to return (lowest first)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-r0~3"></span>
+              <span class="anchor" id="variable-r0~8"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -633,12 +678,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>R0</strong></td>
             <td>
-                <p>ECS scaling radius (snapped to nearest interior knot)</p>
+<p>ECS scaling radius (snapped to nearest interior knot)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-theta~3"></span>
+              <span class="anchor" id="variable-theta~7"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -648,12 +693,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>theta</strong></td>
             <td>
-                <p>ECS scaling angle, in radians</p>
+<p>ECS scaling angle, in radians</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-wf~2"></span>
+              <span class="anchor" id="variable-wf~4"></span>
               complex(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -663,12 +708,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>wf</strong>(:,:)</td>
             <td>
-                <p>The NR_WF x NWF wavefunctions ψ(R), evaluated on R_WF</p>
+<p>The NR_WF x NWF wavefunctions ψ(R), evaluated on R_WF</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~4"></span>
+              <span class="anchor" id="variable-energies~8"></span>
               complex(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -678,7 +723,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>energies</strong>(:)</td>
             <td>
-                <p>The NWF energies</p>
+<p>The NWF energies</p>
             </td>
         </tr>
         <tr>
@@ -693,7 +738,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>brv</strong>(:)</td>
             <td>
-                <p>Rotational constant B per state.</p>
+<p>Rotational constant B per state.</p>
             </td>
         </tr>
         <tr>
@@ -708,7 +753,7 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>nR_wf</strong></td>
             <td>
-                <p>Number of wavefunction evaluation points</p>
+<p>Number of wavefunction evaluation points</p>
             </td>
         </tr>
         <tr>
@@ -723,12 +768,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>R_wf</strong>(:)</td>
             <td>
-                <p>The NR_WF uniform evaluation grid</p>
+<p>The NR_WF uniform evaluation grid</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rmin~4"></span>
+              <span class="anchor" id="variable-rmin~5"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -738,12 +783,12 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>rmin</strong></td>
             <td>
-                <p>Lower bound of eval grid [default RVALS(1)]</p>
+<p>Lower bound of eval grid [default RVALS(1)]</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rmax~4"></span>
+              <span class="anchor" id="variable-rmax~5"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -753,7 +798,421 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
             <td>::</td>
             <td><strong>rmax</strong></td>
             <td>
-                <p>Upper bound of eval grid [default RVALS(N)]</p>
+<p>Upper bound of eval grid [default RVALS(N)]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dwf~4"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dwf</strong>(:,:)</td>
+            <td>
+<p>The NR_WF × NWF derivatives ψ'(R)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+    </ul>
+  </div>
+
+              <div class="card">
+    <div class="card-header bg-light codesum">
+      <span class="anchor" id="interface-solve_curve"></span>
+      <h3>public        interface <a href='../interface/solve_curve.html'>solve_curve</a> 
+      </h3>
+    </div>
+    <ul class="list-group">
+          <li class="list-group-item">
+                <h3>
+    public  subroutine <a href='../proc/solve_curve_real.html'>solve_curve_real</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates)  
+
+    </h3>
+    
+  <p>Solve the TISE on a real-valued potential energy curve on an existing
+basis of B-splines and return the supported states.
+Energies are returned in ascending order.
+B-spline coefficients are normalized such that transpose(c) S c = 1, such
+that each state starts out positive at small R.
+This routine is only intended when ECS is not used.</p>
+<p>Returns all NACTIVE states by default. If you only want the lowest few, pass NSTATES
+Edge conditions are set by the basis:
+  NDROP(L/R) = 1 -&gt;                     ψ    = 0      at that edge
+  NDROP(L/R) = 0, b(L/R) not present -&gt; ψ'   = 0      at that edge
+  NDROP(L/R) = 0, b(L/R) yes present -&gt; ψ'/ψ =-b(L/R) at that edge</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~14"></span>
+              type(<a href='../type/basis_type.html'>basis_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+<p>The basis from <code>make_basis</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+<p>R-value grid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+<p>V(R)-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-redmass~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>redmass</strong></td>
+            <td>
+<p>Reduced mass (electron atomic units NOT AMU)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jrot~4"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jrot</strong></td>
+            <td>
+<p>Rotational quantum number</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energies~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>energies</strong>(:)</td>
+            <td>
+<p>NSTATES energies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeffs~9"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>coeffs</strong>(:,:)</td>
+            <td>
+<p>NACTIVE × NSTATES coefficients</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bl~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bl</strong></td>
+            <td>
+<p>-ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-br~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>br</strong></td>
+            <td>
+<p>-ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nstates"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nstates</strong></td>
+            <td>
+<p>Number of lowest states to compute; default=NACTIVE</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public  subroutine <a href='../proc/solve_curve_cplx.html'>solve_curve_cplx</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates)  
+
+    </h3>
+    
+  <p>Solve the TISE on a real-valued potential energy curve on an existing
+basis of B-splines and return the supported states.
+Energies are returned in ascending order by their real part.
+B-spline coefficients are normalized such that transpose(c) S c = 1, such that
+the wavefunctions are positive as small R
+This routine is only intended when ECS is not used.
+If the basis carries an ECS contour, then it is used. Otherwise, this is just
+the unscaled problem with complex arithmetic.</p>
+<p>By default all NACTIVE states are returned. NSTATES returns only the lowest (by real energy) ones.</p>
+<p>Edge conditions are set by the basis:
+  NDROP(R/L) = 1 -&gt;                     ψ    = 0      at that edge
+  NDROP(R/L) = 0, b(L/R) not present -&gt; ψ'   = 0      at that edge
+  NDROP(R/L) = 0, b(L/R) yes present -&gt; ψ'/ψ =-b(L/R) at that edge</p>
+<p>Logderivatives on the countour should probably not be supplied when doing ECS.
+I won't stop you, but I will warn you because probably most people don't want this.
+If you really really want to do this, set do_warn to false and the code
+won't say a word.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~15"></span>
+              type(<a href='../type/basis_type.html'>basis_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+<p>The basis from <code>make_basis</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+<p>R-value grid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+<p>V(R)-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-redmass~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>redmass</strong></td>
+            <td>
+<p>Reduced mass (electron atomic units NOT AMU)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jrot~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jrot</strong></td>
+            <td>
+<p>Rotational quantum number</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energies~6"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>energies</strong>(:)</td>
+            <td>
+<p>NACTIVE energies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeffs~10"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>coeffs</strong>(:,:)</td>
+            <td>
+<p>NACTIVE × NACTIVE coefficients</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bl~5"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bl</strong></td>
+            <td>
+<p>-ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-br~5"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>br</strong></td>
+            <td>
+<p>-ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-do_warn"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>do_warn</strong></td>
+            <td>
+<p>Warn if using ECS with logderivative BC ?</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nstates~2"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nstates</strong></td>
+            <td>
+<p>Number of lowest states to compute; default=NACTIVE</p>
             </td>
         </tr>
     </tbody>
@@ -769,7 +1228,1248 @@ When RMIN/RMAX are not supplied, they are taken as the endpoints of the input gr
 
 
 
+        <section>
+          <h2>Functions</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-resolve_nstates"></span> <h3>public  function <a href='../proc/resolve_nstates.html'>resolve_nstates</a>(basis, nstates) result(n)  
+</h3></div>
+    <div class="card-body">
+          
+  <a href="../proc/resolve_nstates.html" class="pull-right"><emph>Read more&hellip;</emph></a>
 
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~16"></span>
+              type(<a href='../type/basis_type.html'>basis_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nstates~3"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nstates</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+        <section>
+          <h2>Subroutines</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-solve_curve_real"></span> <h3>public  subroutine <a href='../proc/solve_curve_real.html'>solve_curve_real</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Solve the TISE on a real-valued potential energy curve on an existing
+basis of B-splines and return the supported states.
+Energies are returned in ascending order.
+B-spline coefficients are normalized such that transpose(c) S c = 1, such
+that each state starts out positive at small R.
+This routine is only intended when ECS is not used.</p><a href="../proc/solve_curve_real.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~14"></span>
+              type(<a href='../type/basis_type.html'>basis_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+<p>The basis from <code>make_basis</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+<p>R-value grid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+<p>V(R)-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-redmass~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>redmass</strong></td>
+            <td>
+<p>Reduced mass (electron atomic units NOT AMU)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jrot~4"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jrot</strong></td>
+            <td>
+<p>Rotational quantum number</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energies~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>energies</strong>(:)</td>
+            <td>
+<p>NSTATES energies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeffs~9"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>coeffs</strong>(:,:)</td>
+            <td>
+<p>NACTIVE × NSTATES coefficients</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bl~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bl</strong></td>
+            <td>
+<p>-ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-br~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>br</strong></td>
+            <td>
+<p>-ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nstates"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nstates</strong></td>
+            <td>
+<p>Number of lowest states to compute; default=NACTIVE</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-solve_curve_cplx"></span> <h3>public  subroutine <a href='../proc/solve_curve_cplx.html'>solve_curve_cplx</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Solve the TISE on a real-valued potential energy curve on an existing
+basis of B-splines and return the supported states.
+Energies are returned in ascending order by their real part.
+B-spline coefficients are normalized such that transpose(c) S c = 1, such that
+the wavefunctions are positive as small R
+This routine is only intended when ECS is not used.
+If the basis carries an ECS contour, then it is used. Otherwise, this is just
+the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cplx.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~15"></span>
+              type(<a href='../type/basis_type.html'>basis_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+<p>The basis from <code>make_basis</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+<p>R-value grid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+<p>V(R)-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-redmass~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>redmass</strong></td>
+            <td>
+<p>Reduced mass (electron atomic units NOT AMU)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jrot~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jrot</strong></td>
+            <td>
+<p>Rotational quantum number</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energies~6"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>energies</strong>(:)</td>
+            <td>
+<p>NACTIVE energies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeffs~10"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>coeffs</strong>(:,:)</td>
+            <td>
+<p>NACTIVE × NACTIVE coefficients</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bl~5"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bl</strong></td>
+            <td>
+<p>-ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-br~5"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>br</strong></td>
+            <td>
+<p>-ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-do_warn"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>do_warn</strong></td>
+            <td>
+<p>Warn if using ECS with logderivative BC ?</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nstates~2"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nstates</strong></td>
+            <td>
+<p>Number of lowest states to compute; default=NACTIVE</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-check_curve"></span> <h3>public  subroutine <a href='../proc/check_curve.html'>check_curve</a>(basis, rvals, vvals, hasbl, hasbr)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Make sure the inputs are okidoki</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis~17"></span>
+              type(<a href='../type/basis_type.html'>basis_type</a>),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>basis</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hasbl"></span>
+              logical,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>hasbl</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-hasbr"></span>
+              logical,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>hasbr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-rvsolve_noecs"></span> <h3>public  subroutine <a href='../proc/rvsolve_noecs.html'>rvsolve_noecs</a>(rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, wf, energies, brv, nR_wf, R_wf, rmin, rmax, dwf)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Real-valued driver (no ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
+solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
+level JROT. No ECS means that this only calculates bound/box states only.</p><a href="../proc/rvsolve_noecs.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~6"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+<p>Grid of R-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~6"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+<p>Grid of V(R)-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jrot~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jrot</strong></td>
+            <td>
+<p>Rotational quantum number j/N</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~31"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>B-spline order (kx = p + 1)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nelem~8"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nelem</strong></td>
+            <td>
+<p>Number of knot intervals (should be &gt;&gt; NWF)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-redmass~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>redmass</strong></td>
+            <td>
+<p>Reduced mass μ in atomic (electron-mass) units</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndropl~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndropl</strong></td>
+            <td>
+<p>Number of B-spline functions dropped on the left (small R) edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndropr~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndropr</strong></td>
+            <td>
+<p>Number of B-spline functions dropped on the right (large R) edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nwf~4"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nwf</strong></td>
+            <td>
+<p>Number of wavefunctions/energies to return (lowest first)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wf~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>wf</strong>(:,:)</td>
+            <td>
+<p>The NR_WF x NWF wavefunctions ψ(R), evaluated on R_WF</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energies~7"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>energies</strong>(:)</td>
+            <td>
+<p>The NWF energies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-brv~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>brv</strong>(:)</td>
+            <td>
+<p>Rotational constant B per state</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nr_wf~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nR_wf</strong></td>
+            <td>
+<p>Number of wavefunction evaluation points</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-r_wf~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>R_wf</strong>(:)</td>
+            <td>
+<p>The NR_WF uniform evaluation grid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmin~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmin</strong></td>
+            <td>
+<p>Lower bound of eval grid [default RVALS(1)]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmax~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmax</strong></td>
+            <td>
+<p>Upper bound of eval grid [default RVALS(N)]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dwf~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dwf</strong>(:,:)</td>
+            <td>
+<p>The NR_WF × NWF derivatives ψ'(R), evaluated on R_WF</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-rvsolve_ecs"></span> <h3>public  subroutine <a href='../proc/rvsolve_ecs.html'>rvsolve_ecs</a>(rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, R0, theta, wf, energies, brv, nR_wf, R_wf, rmin, rmax, dwf)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Complex-valued driver (allows ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
+solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
+level JROT. ECS means that this can calculate bound states in the continuum that are not just
+box states.</p><a href="../proc/rvsolve_ecs.html" class="pull-right"><emph>Read more&hellip;</emph></a>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~7"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+<p>Grid of R-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vvals~7"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vvals</strong>(:)</td>
+            <td>
+<p>Grid of V(R)-values</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jrot~7"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jrot</strong></td>
+            <td>
+<p>Rotational quantum number j/N</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~32"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>B-spline order (kx = p + 1)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nelem~9"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nelem</strong></td>
+            <td>
+<p>Number of knot intervals (should be &gt;&gt; NWF)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-redmass~6"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>redmass</strong></td>
+            <td>
+<p>Reduced mass μ in atomic (electron-mass) units</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndropl~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndropl</strong></td>
+            <td>
+<p>Number of B-spline functions dropped on the left (small R) edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndropr~6"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndropr</strong></td>
+            <td>
+<p>Number of B-spline functions dropped on the right (large R) edge</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nwf~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nwf</strong></td>
+            <td>
+<p>Number of wavefunctions/energies to return (lowest first)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-r0~8"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>R0</strong></td>
+            <td>
+<p>ECS scaling radius (snapped to nearest interior knot)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-theta~7"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>theta</strong></td>
+            <td>
+<p>ECS scaling angle, in radians</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wf~4"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>wf</strong>(:,:)</td>
+            <td>
+<p>The NR_WF x NWF wavefunctions ψ(R), evaluated on R_WF</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energies~8"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>energies</strong>(:)</td>
+            <td>
+<p>The NWF energies</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-brv~4"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>brv</strong>(:)</td>
+            <td>
+<p>Rotational constant B per state.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nr_wf~4"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nR_wf</strong></td>
+            <td>
+<p>Number of wavefunction evaluation points</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-r_wf~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>R_wf</strong>(:)</td>
+            <td>
+<p>The NR_WF uniform evaluation grid</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmin~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmin</strong></td>
+            <td>
+<p>Lower bound of eval grid [default RVALS(1)]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmax~5"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmax</strong></td>
+            <td>
+<p>Upper bound of eval grid [default RVALS(N)]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dwf~4"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(out),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dwf</strong>(:,:)</td>
+            <td>
+<p>The NR_WF × NWF derivatives ψ'(R)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-build_eval_grid~2"></span> <h3>public  subroutine <a href='../proc/build_eval_grid~2.html'>build_eval_grid</a>(rvals, nR_wf, R_wf, rmin, rmax)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Build the NR_WF-point wavefunction evaluation grid on [RMIN, RMAX]. RMIN/RMAX are optional and
+default to the endpoints of the input grid RVALS.</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rvals~8"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rvals</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nr_wf~5"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nR_wf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-r_wf~6"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>R_wf</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmin~6"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmin</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmax~6"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmax</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+        </section>
+        <br>
 
 
 

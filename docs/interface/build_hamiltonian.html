@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.2% of total for procedures.</p>Including implementation: 149 statements,  6.1% of total for procedures.">4 statements</a>
+                 title="<p> 0.1% of total for procedures.</p>Including implementation: 146 statements,  3.0% of total for procedures.">4 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -175,10 +175,11 @@
 
         <h2>Module Procedures</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-build_hamiltonian_real"></span> <h3>private  subroutine build_hamiltonian_real(kx, tx, mu, j, nq, xq, wq, Vspline_data, w0, H, S)  
+    <div class="card-header codesum"><span class="anchor" id="proc-build_hamiltonian_real"></span> <h3>public  subroutine <a href='../proc/build_hamiltonian_real.html'>build_hamiltonian_real</a>(kx, tx, mu, j, nq, xq, wq, Vspline_data, w0, H, S)  
 </h3></div>
     <div class="card-body">
-        <p>Build the real and symmetric matrices H and S, i.e. no ECS for real-valued bound/box states only</p>
+          
+  <p>Build the real and symmetric matrices H and S, i.e. no ECS for real-valued bound/box states only</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -193,7 +194,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~27"></span>
+              <span class="anchor" id="variable-kx~30"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -203,196 +204,7 @@
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>B-spline order kx = p+1</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tx~25"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>tx</strong>(:)</td>
-            <td>
-                <p>the knot vector</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-mu~2"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>mu</strong></td>
-            <td>
-                <p>the reduced mass in atomic units (not atomic mass units)</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-j~20"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>j</strong></td>
-            <td>
-                <p>the rotational quantum number</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-nq~13"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>nq</strong></td>
-            <td>
-                <p>number of Gauss-Legendre points per element</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-xq~6"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>xq</strong>(nq)</td>
-            <td>
-                <p>Gauss-Legendre nodes on [-1,1]</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-wq~6"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>wq</strong>(nq)</td>
-            <td>
-                <p>Gauss-Legendre weights on [-1,1]</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-vspline_data~5"></span>
-              type(<a href='../type/spline_data_type.html'>spline_data_type</a>),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>Vspline_data</strong></td>
-            <td>
-                <p>the inteprolated internuclear potential</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-w0~15"></span>
-              real(kind=dp),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>w0</strong>(3*kx)</td>
-            <td>
-                <p>workspace array for spline evaluation</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-h~4"></span>
-              real(kind=dp),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>H</strong>(:,:)</td>
-            <td>
-                <p>The Hamiltonian</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-s~4"></span>
-              real(kind=dp),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>S</strong>(:,:)</td>
-            <td>
-                <p>The overlap integrals</p>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-    </div>
-  </div>
-
-            <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-build_hamiltonian_ecs"></span> <h3>private module subroutine build_hamiltonian_ecs(kx, tx, mu, j, nq, xq, wq, R0, theta, Vspline_data, w0, H, S)  
-</h3></div>
-    <div class="card-body">
-        <p>Build the complex-valued matrices H and S, i.e. the general case of ECS</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kx~26"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kx</strong></td>
-            <td>
-                <p>B-spline order kx = p+1</p>
+<p>B-spline order kx = p+1</p>
             </td>
         </tr>
         <tr>
@@ -407,12 +219,12 @@
             <td>::</td>
             <td><strong>tx</strong>(:)</td>
             <td>
-                <p>the knot vector</p>
+<p>the knot vector</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-mu"></span>
+              <span class="anchor" id="variable-mu~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -422,12 +234,12 @@
             <td>::</td>
             <td><strong>mu</strong></td>
             <td>
-                <p>the reduced mass in atomic units (not atomic mass units)</p>
+<p>the reduced mass in atomic units (not atomic mass units)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-j~19"></span>
+              <span class="anchor" id="variable-j~18"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -437,12 +249,12 @@
             <td>::</td>
             <td><strong>j</strong></td>
             <td>
-                <p>the rotational quantum number</p>
+<p>the rotational quantum number</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nq~12"></span>
+              <span class="anchor" id="variable-nq~10"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -452,12 +264,12 @@
             <td>::</td>
             <td><strong>nq</strong></td>
             <td>
-                <p>number of Gauss-Legendre points per element</p>
+<p>number of Gauss-Legendre points per element</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-xq~5"></span>
+              <span class="anchor" id="variable-xq~3"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -467,7 +279,7 @@
             <td>::</td>
             <td><strong>xq</strong>(nq)</td>
             <td>
-                <p>Gauss-Legendre nodes on [-1,1]</p>
+<p>Gauss-Legendre nodes on [-1,1]</p>
             </td>
         </tr>
         <tr>
@@ -482,7 +294,197 @@
             <td>::</td>
             <td><strong>wq</strong>(nq)</td>
             <td>
-                <p>Gauss-Legendre weights on [-1,1]</p>
+<p>Gauss-Legendre weights on [-1,1]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vspline_data~5"></span>
+              type(<a href='../type/spline_data_type.html'>spline_data_type</a>),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Vspline_data</strong></td>
+            <td>
+<p>the inteprolated internuclear potential</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w0~11"></span>
+              real(kind=dp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>w0</strong>(3*kx)</td>
+            <td>
+<p>workspace array for spline evaluation</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-h~2"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>H</strong>(:,:)</td>
+            <td>
+<p>The Hamiltonian</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s~2"></span>
+              real(kind=dp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>S</strong>(:,:)</td>
+            <td>
+<p>The overlap integrals</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+            <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-build_hamiltonian_ecs"></span> <h3>public  subroutine <a href='../proc/build_hamiltonian_ecs.html'>build_hamiltonian_ecs</a>(kx, tx, mu, j, nq, xq, wq, R0, theta, Vspline_data, H, S)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Build the complex-valued matrices H and S, i.e. the general case of ECS</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~29"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>B-spline order kx = p+1</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~23"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong>(:)</td>
+            <td>
+<p>the knot vector</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mu"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mu</strong></td>
+            <td>
+<p>the reduced mass in atomic units (not atomic mass units)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-j~17"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>j</strong></td>
+            <td>
+<p>the rotational quantum number</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nq~9"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nq</strong></td>
+            <td>
+<p>number of Gauss-Legendre points per element</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xq~2"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xq</strong>(nq)</td>
+            <td>
+<p>Gauss-Legendre nodes on [-1,1]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-wq~4"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>wq</strong>(nq)</td>
+            <td>
+<p>Gauss-Legendre weights on [-1,1]</p>
             </td>
         </tr>
         <tr>
@@ -497,7 +499,7 @@
             <td>::</td>
             <td><strong>R0</strong></td>
             <td>
-                <p>The scaling radius <script type="math/tex">R_0</script>
+<p>The scaling radius <script type="math/tex">R_0</script>
 </p>
             </td>
         </tr>
@@ -513,7 +515,7 @@
             <td>::</td>
             <td><strong>theta</strong></td>
             <td>
-                <p>The scaling angle <script type="math/tex">\theta</script>
+<p>The scaling angle <script type="math/tex">\theta</script>
 </p>
             </td>
         </tr>
@@ -522,34 +524,19 @@
               <span class="anchor" id="variable-vspline_data~4"></span>
               type(<a href='../type/spline_data_type.html'>spline_data_type</a>),
             </td>
-<td>intent(inout)</td>
+<td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
             <td><strong>Vspline_data</strong></td>
             <td>
-                <p>the inteprolated internuclear potential</p>
+<p>the interpolated internuclear potential</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w0~14"></span>
-              real(kind=dp),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>w0</strong>(3*kx)</td>
-            <td>
-                <p>workspace array for spline evaluation</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-h~3"></span>
+              <span class="anchor" id="variable-h"></span>
               complex(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -559,12 +546,12 @@
             <td>::</td>
             <td><strong>H</strong>(:,:)</td>
             <td>
-                <p>The Hamiltonian</p>
+<p>The Hamiltonian</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~3"></span>
+              <span class="anchor" id="variable-s"></span>
               complex(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -574,7 +561,7 @@
             <td>::</td>
             <td><strong>S</strong>(:,:)</td>
             <td>
-                <p>The overlap integrals</p>
+<p>The overlap integrals</p>
             </td>
         </tr>
     </tbody>

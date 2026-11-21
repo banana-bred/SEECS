@@ -170,7 +170,8 @@
 
     implicit none
 
-    private
+    public
+    private :: wp, ip, error_unit
 
     abstract interface
         function b1fqad_func(x) result(f)

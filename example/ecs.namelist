@@ -13,13 +13,25 @@
   R0 = 6.0         ! <-- scaling radius
   theta = 15.0     ! <-- scaling angle (degrees)
 
-  ! rmin   = ...   ! <-- R-grid override (minimum)
-  ! rmax   = ...   ! <-- R-grid override (maximum)
+  ! -- evaluation grid bounds (omitted -> default to the input-grid endpoints)
+  ! rmin   = ...
+  ! rmax   = ...
+
+  ! -- B-spline box (omitted -> ends of potential grid)
+  ! box_rmin = ...
+  ! box_rmax = ...
+
+  ! -- optional: log-derivative boundary conditions [1/runits_in]
+  !    ψ'/ψ = bl at Rmin, ψ'/ψ = -br at Rmax
+  ! bl = ...
+  ! br = ...
 
   ! -- files
   potential_input_file = "example/V.dat"
   energies_output_file = "example/output/ecs_energies.dat"
   wfs_output_file      = "example/output/ecs_wfs.dat"
+  ! -- evaluation grid from a file (one R per line); replaces nR_wf/rmin/rmax
+  ! rgrid_input_file = "..."
 
   ! -- input units
   runits_in  = "bohr"      ! R column units
@@ -30,4 +42,8 @@
   runits_out = "bohr"
   eunits_out = "eV"
   bunits_out = "invcm"
+  ! -- optional outputs
+  ! dwfs_output_file  = "output/ecs_dwfs.dat"   !! ψ'(R)
+  ! edges_output_file = "output/ecs_edges.dat" !! ψ, ψ' at box edges
+  ! basis_output_file = "output/ecs_basis.dat" !! B-spline basis information
 /

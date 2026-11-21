@@ -2,7 +2,9 @@
 module seecs__kinds
 
   use iso_fortran_env, only: real64
-  private
+
+  public
+  private :: real64
 
   ! integer, parameter, public :: sp = selected_real_kind(6)
   ! integer, parameter, public :: dp = selected_real_kind(15)

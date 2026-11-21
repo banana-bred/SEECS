@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 3.9% of total for modules and submodules.">175 statements</a>
+                 title=" 3.7% of total for modules and submodules.">172 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -175,6 +175,10 @@
       <div id="subs-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/seecs__units.html#proc-convert_length">convert_length</a>
+            <a class="list-group-item" href="../module/seecs__units.html#proc-convert_energy_real">convert_energy_real</a>
+            <a class="list-group-item" href="../module/seecs__units.html#proc-convert_energy_cmplx">convert_energy_cmplx</a>
+            <a class="list-group-item" href="../module/seecs__units.html#proc-convert_brot_real">convert_brot_real</a>
+            <a class="list-group-item" href="../module/seecs__units.html#proc-convert_brot_cmplx">convert_brot_cmplx</a>
             <a class="list-group-item" href="../module/seecs__units.html#proc-convert_mass">convert_mass</a>
         </div>
       </div>
@@ -201,8 +205,8 @@
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='seecs__characters.html'>seecs__characters</a></li>
                   <li class="list-inline-item"><a href='seecs__kinds.html'>seecs__kinds</a></li>
+                  <li class="list-inline-item"><a href='seecs__characters.html'>seecs__characters</a></li>
                   <li class="list-inline-item"><a href='seecs__system.html'>seecs__system</a></li>
               </ul>
             </li>
@@ -329,9 +333,10 @@ parameter
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure elemental subroutine convert_energy_real(energy, units_in, units_out)  
+    public pure elemental subroutine <a href='../proc/convert_energy_real.html'>convert_energy_real</a>(energy, units_in, units_out)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -357,12 +362,12 @@ parameter
             <td>::</td>
             <td><strong>energy</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-units_in~2"></span>
+              <span class="anchor" id="variable-units_in~3"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -372,7 +377,7 @@ parameter
             <td>::</td>
             <td><strong>units_in</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -387,7 +392,7 @@ parameter
             <td>::</td>
             <td><strong>units_out</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -397,9 +402,10 @@ parameter
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure elemental subroutine convert_energy_cmplx(energy, units_in, units_out)  
+    public pure elemental subroutine <a href='../proc/convert_energy_cmplx.html'>convert_energy_cmplx</a>(energy, units_in, units_out)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -425,12 +431,12 @@ parameter
             <td>::</td>
             <td><strong>energy</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-units_in~3"></span>
+              <span class="anchor" id="variable-units_in~4"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -440,7 +446,7 @@ parameter
             <td>::</td>
             <td><strong>units_in</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -455,7 +461,7 @@ parameter
             <td>::</td>
             <td><strong>units_out</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -475,9 +481,10 @@ parameter
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure elemental subroutine convert_brot_real(brot, units_in, units_out)  
+    public pure elemental subroutine <a href='../proc/convert_brot_real.html'>convert_brot_real</a>(brot, units_in, units_out)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -503,12 +510,12 @@ parameter
             <td>::</td>
             <td><strong>brot</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-units_in~4"></span>
+              <span class="anchor" id="variable-units_in~5"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -518,7 +525,7 @@ parameter
             <td>::</td>
             <td><strong>units_in</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -533,7 +540,7 @@ parameter
             <td>::</td>
             <td><strong>units_out</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -543,9 +550,10 @@ parameter
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure elemental subroutine convert_brot_cmplx(brot, units_in, units_out)  
+    public pure elemental subroutine <a href='../proc/convert_brot_cmplx.html'>convert_brot_cmplx</a>(brot, units_in, units_out)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -571,12 +579,12 @@ parameter
             <td>::</td>
             <td><strong>brot</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-units_in~5"></span>
+              <span class="anchor" id="variable-units_in~6"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -586,7 +594,7 @@ parameter
             <td>::</td>
             <td><strong>units_in</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -601,7 +609,7 @@ parameter
             <td>::</td>
             <td><strong>units_out</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -655,7 +663,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-units_in"></span>
+              <span class="anchor" id="variable-units_in~2"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -671,6 +679,286 @@ parameter
         <tr>
             <td>
               <span class="anchor" id="variable-units_out"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_out</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-convert_energy_real"></span> <h3>public pure elemental subroutine <a href='../proc/convert_energy_real.html'>convert_energy_real</a>(energy, units_in, units_out)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energy"></span>
+              real(kind=dp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>energy</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_in~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_in</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_out~2"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_out</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-convert_energy_cmplx"></span> <h3>public pure elemental subroutine <a href='../proc/convert_energy_cmplx.html'>convert_energy_cmplx</a>(energy, units_in, units_out)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-energy~2"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>energy</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_in~4"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_in</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_out~3"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_out</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-convert_brot_real"></span> <h3>public pure elemental subroutine <a href='../proc/convert_brot_real.html'>convert_brot_real</a>(brot, units_in, units_out)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-brot"></span>
+              real(kind=dp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>brot</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_in~5"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_in</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_out~4"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_out</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-convert_brot_cmplx"></span> <h3>public pure elemental subroutine <a href='../proc/convert_brot_cmplx.html'>convert_brot_cmplx</a>(brot, units_in, units_out)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-brot~2"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>brot</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_in~6"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>units_in</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-units_out~5"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -725,7 +1013,7 @@ parameter
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-units_in~6"></span>
+              <span class="anchor" id="variable-units_in~7"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>

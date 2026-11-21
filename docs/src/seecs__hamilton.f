@@ -2,18 +2,12 @@
 module seecs__hamilton
 
   use seecs__kinds,  only: dp
-  use seecs__system, only: die
+  use seecs__system, only: die, stderr
 
   implicit none (type, external)
 
-  private
-
-  save
-
-  public :: build_hamiltonian
-  public :: solve_schrodinger
-  public :: Vinterp
-  public :: Vspline
+  public
+  private :: dp, die, stderr
 
   interface build_hamiltonian
     module procedure :: build_hamiltonian_real
@@ -30,12 +24,17 @@ module seecs__hamilton
     module procedure :: solve_schrodinger_cmplx
   end interface solve_schrodinger
 
+  interface fix_sign
+    module procedure :: fix_sign_real
+    module procedure :: fix_sign_cplx
+  end interface fix_sign
+
 ! ================================================================================================================================ !
 contains
 ! ================================================================================================================================ !
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module subroutine Vinterp(xarr, Varr, k, Vspline_data)
+  subroutine Vinterp(xarr, Varr, k, Vspline_data)
     !! Interpolate the potential V(x) with a degree-k interpolant
 
     use seecs__arrays,  only: realloc
@@ -77,7 +76,7 @@ contains
   end subroutine Vinterp
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module function Vspline_real(R, Vspline_data, w0) result(VR)
+  function Vspline_real(R, Vspline_data, w0) result(VR)
     !! Return the potential at point R after it has been interpolated
     use seecs__splines, only: spline_data_type, db1val
     implicit none (type, external)
@@ -102,10 +101,9 @@ contains
   end function Vspline_real
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module function Vspline_cmplx(z, Vspline_data, w0) result(Vz)
+  function Vspline_cmplx(z, Vspline_data) result(Vz)
     !! Return the potential V(z) for complex z after the potential has been
     !! interpolated on a real-valued grid
-    use seecs__system,  only: die
     use seecs__splines, only: spline_data_type, dintrv
     implicit none (type, external)
     complex(dp),          intent(in)    :: z
@@ -113,21 +111,19 @@ contains
       !! \(z  = R_0 + (x_0 - R_0)e^{i\theta}\),
       !! where \(x_0\) is the physical quadrature point inside the current knot element
       !! and \(R_0\) is the scaling radius for the ECS grid
-    type(spline_data_type), intent(inout) :: Vspline_data
-    real(dp),          intent(inout) :: w0(3*Vspline_data%kx)
+    type(spline_data_type), intent(in) :: Vspline_data
     complex(dp) :: Vz
     integer :: kx, nt
     integer :: r, j, lidx, ridx, ileft, ilo, mflag
     real(dp) :: tl, tr
     complex(dp) :: a
-    complex(dp), allocatable :: d(:)
+    complex(dp) :: d(Vspline_data % kx)
     kx = Vspline_data % kx
 
     ! -- allocation checks
     if(.not. allocated(Vspline_data % tx)) call die("Vspline knot array TX has not been initialized,&
       & but we're trying to evaluate the potential at a complex point z. Make sure that the potential is&
       & interpolated before it is evaluated.")
-    nt = size(Vspline_data % tx, 1)
     if(.not. allocated(Vspline_data % bcoef)) call die("Vspline coefficient array BCOEF has not been initialized,&
       & but somehow its know array TX has been. Something is very strange")
 
@@ -165,9 +161,8 @@ contains
   end function Vspline_cmplx
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module subroutine  build_hamiltonian_ecs(kx, tx, mu, j, nq, xq, wq, R0, theta, Vspline_data, w0, H, S)
+  subroutine build_hamiltonian_ecs(kx, tx, mu, j, nq, xq, wq, R0, theta, Vspline_data, H, S)
     !! Build the complex-valued matrices H and S, i.e. the general case of ECS
-    use seecs__system,    only: die
     use seecs__arrays,    only: size_check
     use seecs__splines,   only: spline_data_type, dintrv, dbspvd
     use seecs__constants, only: im
@@ -190,10 +185,8 @@ contains
       !! The scaling radius \(R_0\)
     real(dp), intent(in) :: theta
       !! The scaling angle \(\theta\)
-    type(spline_data_type), intent(inout) :: Vspline_data
-      !! the inteprolated internuclear potential
-    real(dp), intent(inout) :: w0(3*kx)
-      !! workspace array for spline evaluation
+    type(spline_data_type), intent(in) :: Vspline_data
+      !! the interpolated internuclear potential
     complex(dp), intent(out) :: H(:,:)
       !! The Hamiltonian
     complex(dp), intent(out) :: S(:,:)
@@ -268,7 +261,7 @@ contains
         if(iflag .ne. 0) call die("Failed in spline evaluation while building the complex Hamiltonian")
 
         ! -- V(r) + j(j+1)/r² at z = r + iy
-        Vz = Vspline(z, Vspline_data, w0) + j*(j+1)/(2*mu*z*z)
+        Vz = Vspline(z, Vspline_data) + j*(j+1)/(2*mu*z*z)
 
         g0 = ileft - kx
         do k=1, ldvnik
@@ -296,7 +289,6 @@ contains
   ! ------------------------------------------------------------------------------------------------------------------------------ !
   subroutine build_hamiltonian_real(kx, tx, mu, j, nq, xq, wq, Vspline_data, w0, H, S)
     !! Build the real and symmetric matrices H and S, i.e. no ECS for real-valued bound/box states only
-    use seecs__system,  only: die
     use seecs__arrays,  only: size_check
     use seecs__splines, only: spline_data_type, dintrv, dbspvd
 
@@ -351,8 +343,6 @@ contains
 
     call size_check(H, [nbasis, nbasis], "H")
     call size_check(S, [nbasis, nbasis], "S")
-    ! if( any(shape(H) .ne. [nbasis, nbasis]) ) call die("Hamiltonian array H has the wrong size")
-    ! if( any(shape(S) .ne. [nbasis, nbasis]) ) call die("Overlap array S has the wrong size")
 
     H = 0 ; S = 0
     allocate(vnikx(ldvnik, 2))
@@ -411,15 +401,15 @@ contains
   end subroutine build_hamiltonian_real
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module subroutine solve_schrodinger_real(H, S, idx, energies, wfcoeffs)
+  subroutine solve_schrodinger_real(H, S, idx, energies, wfcoeffs)
     !! Solve the real-valued time-independent rovibrational schrödinger equation
     !! for the bound-state wavefunctions and energies given the Hamiltonian matrix H and the
     !! B-spline overlap matrix S.
+    !! Energies are returned in ascending order and the coefficients are normalized
+    !! such that c^T S c = 1 with the convention defined in [[fix_sign]]
 
-    use seecs__system,     only: die
-    use seecs__arrays,     only: size_check
-    use seecs__linalg,     only: dsygv
-    use seecs__characters, only: i2c => int2char
+    use seecs__arrays, only: size_check
+    use seecs__linalg, only: dsygvd, dsygvx
 
     implicit none (type, external)
 
@@ -432,50 +422,91 @@ contains
       !! reduces the full basis to a smaller effective basis  that is used to solve
       !! the reduced problem
     real(dp), intent(out) :: energies(:)
-      !! The n bound-state energies
+      !! The m lowest energies, 1 ≤ m ≤ n
     real(dp), intent(out) :: wfcoeffs(:,:)
-      !! The n x n bound-state wavefunction coefficients in the B-spline basis.
+      !! The n x m wavefunction coefficients in the B-spline basis. One state per column
       !! To be evaluated later for ψ(R)
 
-    integer :: n
-    integer :: info, lwork
-    real(dp), allocatable :: work(:)
+    integer  :: n, m, mfound, info, lwork, liwork
+    integer  :: iwork_query(1)
+    real(dp) :: work_query(1)
+    integer,  allocatable :: iwork(:), ifail(:)
+    real(dp), allocatable :: work(:), w(:)
     real(dp), allocatable :: Heff(:,:), Seff(:,:)
 
     n = size(idx, 1)
-    lwork = 3*n-1
+    m = size(energies, 1)
 
     ! -- size checks
-    call size_check(energies, n, "ENERGIES")
-    call size_check(wfcoeffs, [n,n], "WFCOEFFS")
-
-    allocate(work(lwork))
+    if(m .lt. 1 .OR. m .gt. n) then
+      write(stderr, '("requested states: ", I0)') m
+      write(stderr, '("active B-splines: ", I0)') n
+      call die("The number of requested states must be between 1 and the number of active B-splines !")
+    endif
+    call size_check(wfcoeffs, [n,m], "WFCOEFFS")
 
     ! -- build the effective matrices
-    Heff = H(idx(:), idx(:))
     Seff = S(idx(:), idx(:))
 
-    ! -- solve the generalized eigenvalue problem Hc = ESc
-    call dsygv(1, "V", "U", n, Heff, n, Seff, n, energies, work, lwork, info)
+    howmany2solve: if(m .eq. n) then
+      wfcoeffs = H(idx(:), idx(:))
+      ! -- workspace size query
+      call dsygvd(1, "V", "U", n, wfcoeffs, n, Seff, n, energies, work_query, -1, iwork_query, -1, info)
+      if(info .ne. 0) then
+        write(stderr, '("INFO: " ,I0)') info
+        call die("DSYGVD workspace query has nonzero INFO !")
+      endif
+      lwork  = nint(work_query(1))
+      liwork = iwork_query(1)
+      allocate(work(lwork), iwork(liwork))
 
-    if(info .ne. 0) call die("DSYGV returned a nonzero value for INFO")
+      call dsygvd(1, "V", "U", n, wfcoeffs, n, Seff, n, energies, work, lwork, iwork, liwork, info)
+      if(info .ne. 0) then
+        write(stderr, '("INFO: ", I0)') info
+        call die("DSYGVD returned a nonzero INFO !")
+      endif
+      else
 
-    wfcoeffs = Heff
+      Heff = H(idx(:), idx(:))
+      allocate(w(n), iwork(5*n), ifail(n))
 
-    deallocate(work, Heff, Seff)
+      call dsygvx( 1, "V", "I", "U", n, Heff, n, Seff, n, 0.0_dp, 0.0_dp, 1, m, 2*tiny(1.0_dp) &
+                 , mfound, w , wfcoeffs, n, work_query, -1, iwork, ifail, info)
+      if(info .ne. 0) then
+        write(stderr, '("INFO: ", I0)') info
+        call die("DSYGVX workspace query returned a nonzero INFO !")
+      endif
+      lwork = nint(work_query(1))
+      allocate(work(lwork))
+
+      call dsygvx( 1, "V", "I", "U", n, Heff, n, Seff, n, 0.0_dp, 0.0_dp, 1, m, 2*tiny(1.0_dp) &
+                  , mfound, w, wfcoeffs, n, work, lwork, iwork, ifail, info)
+      if(info .ne. 0) then
+        write(stderr, '("INFO: ", I0)') info
+        call die("DSYGVX returned a nonzero INFO !")
+      endif
+      if(mfound .ne. m) then
+        write(stderr, '("m:      ", I0)') m
+        write(stderr, '("mfound: ", I0)') mfound
+        call die("DSYGVX did not find the desired # of states !")
+      endif
+
+      energies = w(1:m)
+
+    endif howmany2solve
+
+    call fix_sign(wfcoeffs)
 
   end subroutine solve_schrodinger_real
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module subroutine solve_schrodinger_cmplx(H, S, idx, energies, reigvecs)
+  subroutine solve_schrodinger_cmplx(H, S, idx, energies, reigvecs)
     !! Solve the complex-valued time-independent rovibrational schrödinger equation
     !! for the bound-state wavefunctions and energies given the Hamiltonian matrix H and the
     !! B-spline overlap matrix S.
 
-    use seecs__system,     only: die, stderr, stdout
-    use seecs__arrays,     only: size_check, is_symmetric, realloc, sort_index
-    use seecs__linalg,     only: zggev
-    use seecs__characters, only: i2c => int2char
+    use seecs__arrays,     only: size_check, is_symmetric, sort_index
+    use seecs__linalg,     only: zgesv, zgeev
 
     implicit none (type, external)
 
@@ -488,43 +519,35 @@ contains
       !! reduces the full basis to a smaller effective basis  that is used to solve
       !! the reduced problem
     complex(dp), intent(out) :: energies(:)
-      !! The n bound-state energies
+      !! The m lowest (by real part) energies
     complex(dp), intent(out) :: reigvecs(:,:)
-      !! The n x n right eigenvectors; the coefficients of the wavefunctions in the B-spline basis.
+      !! The n x m right eigenvectors; the coefficients of the wavefunctions in the B-spline basis.
       !! The Hamiltonian is complex-symmetric, so these double as the left eigenvectors too
 
-    logical :: S_is_symmetric
-    integer :: n
-    integer :: info, lwork
-    integer, allocatable :: perm(:)
+    integer :: n, m, info, lwork
+    integer, allocatable :: perm(:), ipiv(:)
     real(dp), allocatable :: rwork(:)
-    complex(dp), allocatable :: alpha(:), beta(:)
-    complex(dp), allocatable :: work(:)
-    complex(dp), allocatable :: Heff(:,:), Seff(:,:)
-    complex(dp), allocatable :: A(:,:), B(:,:)
-    complex(dp), allocatable :: leigvecs(:,:)
-    character(1), parameter :: jobvr = "V"
-    character(1), parameter :: jobvl = "N"
+    complex(dp), allocatable :: work(:), w(:)
+    complex(dp), allocatable :: A(:,:), Seff(:,:), LU(:,:), vr(:,:)
+    complex(dp) :: work_query(1), vl_unused(1,1)
 
     n = size(idx, 1)
-    lwork = 3*n-1
+    m = size(energies, 1)
 
     ! -- size checks
-    call size_check(energies, n, "ENERGIES")
-    call size_check(reigvecs, [n,n], "REIGVECS")
-    allocate(leigvecs(n,n))
-
-    lwork = -1
-    allocate(work(abs(lwork)))
-    allocate(rwork(8*n))
-    allocate(alpha(n), beta(n))
+    if(m .lt. 1 .OR. m .gt. n) then
+      write(stderr, '("requested states: ", I0)') m
+      write(stderr, '("active B-splines: ", I0)') n
+      call die("The number of requested states must be between 1 and the number of active B-splines !")
+    endif
+    call size_check(reigvecs, [n,m], "REIGVECS")
 
     ! -- build the effective matrices
-    Heff = H(idx(:), idx(:)) ; A = Heff
-    Seff = S(idx(:), idx(:)) ; B = Seff
+    A    = H(idx(:), idx(:))
+    Seff = S(idx(:), idx(:))
 
-    if(is_symmetric(Heff) .eqv. .false.) then
-      write(stderr, '(A, ES15.5)') "maxval(abs(Heff - transpose(Heff))): ", maxval(abs(Heff - transpose(Heff)))
+    if(is_symmetric(A) .eqv. .false.) then
+      write(stderr, '(A, ES15.5)') "maxval(abs(Heff - transpose(Heff))): ", maxval(abs(A - transpose(A)))
       call die("The Hamiltonian is not symmetric")
     endif
     if(is_symmetric(Seff) .eqv. .false.) then
@@ -532,88 +555,103 @@ contains
       call die("The overlap matrix is not symmetric")
     endif
 
-    ! -- determine the optimal LWORK
-    call zggev(jobvl, jobvr, n, A, n, B, n, alpha, beta, leigvecs, n, reigvecs, n, work, lwork, rwork, info)
-    lwork = nint(work(1) % re)
+    ! -- A <-- S⁻¹ H
+    LU = Seff
+    allocate(ipiv(n))
+    call zgesv(n, n, LU, n, ipiv, A, n, info)
+    if(info .ne. 0) then
+      write(stderr, '("INFO: ", I0)') info
+      call die("ZGESV returned a nonzero value for INFO. Make sure the overlap matrix is diagonalizable !")
+    endif
+    deallocate(LU, ipiv)
+    ! -- determine the optimal LWORK, solve (S⁻¹H)c = Ec
+    allocate(w(n), vr(n,n), rwork(2*n))
+    call zgeev("N", "V", n, A, n, w, vl_unused, 1, vr, n, work_query, -1, rwork, info)
+    if(info .ne. 0) then
+      write(stderr, '("INFO: ", I0)') info
+     call die("ZGEEV workspace query returned a nonzero INFO !")
+    endif
+    lwork = nint(work_query(1) % re)
+    allocate(work(lwork))
 
-    call realloc(work, lwork)
+    call zgeev("N", "V", n, A, n, w, vl_unused, 1, vr, n, work, lwork, rwork, info)
+    if(info .ne. 0) then
+      write(stderr, '("INFO: ", I0)') info
+     call die("ZGEEV returned a nonzero INFO !")
+   endif
 
-    ! -- solve the generalized eigenvalue problem Hc = ESc
-    call zggev(jobvl, jobvr, n, A, n, B, n, alpha, beta, leigvecs, n, reigvecs, n, work, lwork, rwork, info)
+    ! -- sort the ECS energies/states
+    allocate(perm(n))
+    call sort_index(w, perm)
+    energies = w(perm(1:m))
+    reigvecs = vr(:, perm(1:m))
 
-    if(info .ne. 0) call die("ZGGEV returned a nonzero value for INFO")
-
-    energies = alpha/beta
-
-    call biorthonormalize_R(Seff, reigvecs)
-    ! if(is_symmetric(Seff)) then
-    !   write(stdout, '(A)') "Detected complex-symmetric B-spline overlap matrix.&
-    !     & Normalizing right eigenvectors because they are the left eigenvectors."
-    !   call biorthonormalize_R(Seff, reigvecs)
-    ! else
-    !   write(stdout, '(A)') "Detected complex-nonsymmetric B-spline overlap matrix.&
-    !     & Normalizing left eigenvectors."
-    !   call biorthonormalize_LR(Seff, leigvecs, reigvecs)
-    ! endif
-
-    ! -- sort the ECS energies/states because they are unordered from ZGGEV
-    allocate(perm(n)) ; perm = 0
-    call sort_index(energies, perm)
-    energies = energies(perm)
-    reigvecs = reigvecs(:, perm)
-
-    deallocate(work, Heff, Seff, leigvecs)
+    call normalize_cprod(Seff, reigvecs)
+    call fix_sign(reigvecs)
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
   contains
   ! ------------------------------------------------------------------------------------------------------------------------------ !
 
     ! ---------------------------------------------------------------------------------------------------------------------------- !
-    pure subroutine biorthonormalize_R(M, rvecs)
+    subroutine normalize_cprod(M, rvecs)
       !! Given the right eigenvectors of a complex-symmetric eigenvalue problem,
-      !! scale the right eigenvectors such that
-      !!   \(R^T_i M R_j = \delta_{ij}\)
-      use seecs__system,     only: die
+      !! scale them such that
+      !!   \(R^T_k M R_k = 1\)
       use seecs__characters, only: i2c => int2char
       implicit none (type, external)
-      complex(dp), intent(in) :: M(:,:)
+      complex(dp), intent(in)    :: M(:,:)
       complex(dp), intent(inout) :: rvecs(:,:)
-      integer :: n, k
+      integer :: k
       complex(dp) :: prod
       complex(dp), allocatable :: MR(:,:)
-      n = size(M, 1)
-      MR = matmul(M,  rvecs)
-      do concurrent (k=1:n)
+      MR = matmul(M, rvecs)
+      do k=1, size(rvecs, 2)
         prod = sum(rvecs(:,k) * MR(:,k))
-        if(abs(prod) .eq. 0) call die("Identically zero biorthogonal norm for mode " // i2c(k))
+        if(abs(prod) .eq. 0) call die("Identically zero complex-product norm for state " // i2c(k))
         rvecs(:,k) = rvecs(:,k) / sqrt(prod)
       enddo
-    end subroutine biorthonormalize_R
-    ! ---------------------------------------------------------------------------------------------------------------------------- !
-    pure subroutine biorthonormalize_LR(M, lvecs, rvecs)
-      !! Given the left and right eigenvectors of a generalized eigenvalue problem,
-      !! scale the left eigenvectors such that
-      !!   \(L^\dagger_i M R_j = \delta_{ij}\)
-      use seecs__system,     only: die
-      use seecs__characters, only: i2c => int2char
-      implicit none (type, external)
-      complex(dp), intent(in) :: M(:,:)
-      complex(dp), intent(inout) :: lvecs(:,:)
-      complex(dp), intent(in) :: rvecs(:,:)
-      integer :: n, k
-      complex(dp) :: prod
-      complex(dp), allocatable :: MR(:,:)
-      n = size(M, 1)
-      MR = matmul(M,  rvecs)
-      do concurrent (k=1:n)
-        ! -- dot_product of complex arrays is acutally the inner product. confusing name !
-        prod = dot_product(lvecs(:,k), MR(:,k))
-        if(abs(prod) .eq. 0) call die("Identically zero biorthogonal norm for mode " // i2c(k))
-        lvecs(:,k) = lvecs(:,k) / sqrt(prod)
-      enddo
-    end subroutine biorthonormalize_LR
+    end subroutine normalize_cprod
 
-  end subroutine solve_schrodinger_cmplx
+    end subroutine solve_schrodinger_cmplx
+
+    ! ---------------------------------------------------------------------------------------------------------------------------- !
+    pure subroutine fix_sign_real(coeffs)
+      !! Define the eigenvector sign such that each state starts out at small R
+      !! as positive.
+      implicit none(type, external)
+      real(dp), intent(inout) :: coeffs(:,:)
+      integer :: k, i
+      real(dp) :: thresh
+      do k=1, size(coeffs, 2)
+        thresh = sqrt(epsilon(1.0_dp)) * maxval(abs(coeffs(:,k)))
+        do i = 1, size(coeffs, 1)
+          if(abs(coeffs(i,k)) .le. thresh) cycle
+          if(coeffs(i,k) .lt. 0) coeffs(:,k) = -coeffs(:,k)
+          exit
+        enddo
+      enddo
+    end subroutine fix_sign_real
+
+    ! ---------------------------------------------------------------------------------------------------------------------------- !
+    pure subroutine fix_sign_cplx(coeffs)
+      !! Define the eigenvector sign such that each state starts out at small R
+      !! as positive (real part).
+      implicit none(type, external)
+      complex(dp), intent(inout) :: coeffs(:,:)
+      integer :: k, i
+      real(dp) :: thresh, x
+      do k=1, size(coeffs, 2)
+        thresh = sqrt(epsilon(1.0_dp)) * maxval(abs(coeffs(:,k)))
+        do i = 1, size(coeffs, 1)
+          if(abs(coeffs(i,k)) .le. thresh) cycle
+          x = coeffs(i,k) % re
+          if(abs(coeffs(i,k) % im) .gt. abs(x)) x = coeffs(i,k) % im
+          if(x .lt. 0) coeffs(:,k) = - coeffs(:,k)
+          exit
+        enddo
+      enddo
+    end subroutine fix_sign_cplx
 
 ! ================================================================================================================================ !
 end module seecs__hamilton

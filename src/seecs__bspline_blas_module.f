@@ -147,9 +147,9 @@ module seecs__bspline_blas_module
    use seecs__bspline_kinds_module, only: wp, ip
 
    implicit none
-   private
 
-   public :: daxpy,dcopy,dscal,dswap,ddot,dnrm2,dasum,idamax,drotm,drotmg
+   public
+   private :: wp, ip
 
 contains
 

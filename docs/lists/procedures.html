@@ -90,10 +90,18 @@
 			 <thead><tr><th>Procedure</th><th>Location</th><th>Procedure Type</th><th>Description</th></tr></thead>
 			 <tbody>
 			   <tr>
-                 <td><a href='../interface/adjoint.html'>adjoint</a></td>
-                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
-                 <td>Interface</td>
-                 <td></td>
+                 <td><a href='../proc/build_eval_grid.html'>build_eval_grid</a></td>
+                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build the grid on which ψ and ψ' are evaluated and written, in au.
+Read RGRID_INPUT_FILE if given, otherwise just use uniform spacing on [RMIN,RMAX]</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/build_eval_grid~2.html'>build_eval_grid</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build the NR_WF-point wavefunction evaluation grid on [RMIN, RMAX]. RMIN/RMAX are optional and
+default to the endpoints of the input grid RVALS.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/build_hamiltonian.html'>build_hamiltonian</a></td>
@@ -102,16 +110,46 @@
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/build_hamiltonian_ecs.html'>build_hamiltonian_ecs</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build the complex-valued matrices H and S, i.e. the general case of ECS</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/build_hamiltonian_real.html'>build_hamiltonian_real</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build the real and symmetric matrices H and S, i.e. no ECS for real-valued bound/box states only</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/build_knots.html'>build_knots</a></td>
                  <td><a href='../module/seecs__splines.html'>seecs__splines</a></td>
                  <td>Subroutine</td>
                  <td><p>Build clamped B-spline knots on [xmin,xmax]</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../interface/build_overlap_matrix.html'>build_overlap_matrix</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/build_overlap_matrix_cplx.html'>build_overlap_matrix_cplx</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Builds the weighted B-spline overlap matrix</p><a href="../proc/build_overlap_matrix_cplx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/build_overlap_matrix_real.html'>build_overlap_matrix_real</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Builds the weighted B-spline overlap matrix</p><a href="../proc/build_overlap_matrix_real.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/check.html'>check</a></td>
                  <td><a href='../program/seecs_program.html'>seecs_program</a></td>
                  <td>Subroutine</td>
-                 <td></td>
+                 <td><p>If COMPARISON is FALSE, print MESSSAGE and make flag TRUE</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/check_bunit.html'>check_bunit</a></td>
@@ -120,8 +158,20 @@
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/check_curve.html'>check_curve</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Make sure the inputs are okidoki</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/check_eunit.html'>check_eunit</a></td>
                  <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/check_inputs.html'>check_inputs</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
                  <td>Subroutine</td>
                  <td></td>
                </tr>
@@ -138,15 +188,45 @@
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/check_value.html'>check_value</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/convert_brot.html'>convert_brot</a></td>
                  <td><a href='../module/seecs__units.html'>seecs__units</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/convert_brot_cmplx.html'>convert_brot_cmplx</a></td>
+                 <td><a href='../module/seecs__units.html'>seecs__units</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/convert_brot_real.html'>convert_brot_real</a></td>
+                 <td><a href='../module/seecs__units.html'>seecs__units</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/convert_energy.html'>convert_energy</a></td>
                  <td><a href='../module/seecs__units.html'>seecs__units</a></td>
                  <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/convert_energy_cmplx.html'>convert_energy_cmplx</a></td>
+                 <td><a href='../module/seecs__units.html'>seecs__units</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/convert_energy_real.html'>convert_energy_real</a></td>
+                 <td><a href='../module/seecs__units.html'>seecs__units</a></td>
+                 <td>Subroutine</td>
                  <td></td>
                </tr>
 			   <tr>
@@ -187,6 +267,24 @@ uses unrolled loops for increments equal to one.</p></td>
                  <td><p>1D initialization routines.</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/db1ink_alt.html'>db1ink_alt</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/db1ink_alt_2.html'>db1ink_alt_2</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/db1ink_default.html'>db1ink_default</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/db1sqad.html'>db1sqad</a></td>
                  <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
                  <td>Subroutine</td>
@@ -197,6 +295,18 @@ uses unrolled loops for increments equal to one.</p></td>
                  <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
                  <td>Interface</td>
                  <td><p>1D evaluation routines.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/db1val_alt.html'>db1val_alt</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/db1val_default.html'>db1val_default</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/db2ink.html'>db2ink</a></td>
@@ -259,7 +369,73 @@ uses unrolled loops for increments equal to one.</p></td>
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/dbfqad.html'>dbfqad</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbint4.html'>dbint4</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbintk.html'>dbintk</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbknot.html'>dbknot</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbnfac.html'>dbnfac</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbnslv.html'>dbnslv</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbsgq8.html'>dbsgq8</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/dbspvd.html'>dbspvd</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbspvn.html'>dbspvn</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbsqad.html'>dbsqad</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbtpcf.html'>dbtpcf</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/dbvalu.html'>dbvalu</a></td>
                  <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
                  <td>Subroutine</td>
                  <td></td>
@@ -329,16 +505,63 @@ uses unrolled loops for increment equal to 1.</p></td>
 uses unrolled loops for increments equal to 1.</p></td>
                </tr>
 			   <tr>
-                 <td><a href='../interface/dsygv.html'>dsygv</a></td>
+                 <td><a href='../interface/dsygvd.html'>dsygvd</a></td>
                  <td><a href='../module/seecs__linalg.html'>seecs__linalg</a></td>
                  <td>Interface</td>
                  <td></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/eye.html'>eye</a></td>
-                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
-                 <td>Function</td>
-                 <td><p>Return an n x n identity matrix</p></td>
+                 <td><a href='../interface/dsygvx.html'>dsygvx</a></td>
+                 <td><a href='../module/seecs__linalg.html'>seecs__linalg</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/evaluate_splines_at.html'>evaluate_splines_at</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Evaluates the nonzero splines at R with NDERIV derivatives</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/evaluate_wf.html'>evaluate_wf</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/evaluate_wf_cplx.html'>evaluate_wf_cplx</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Evaluate complex wavefunctions and optionally their first deritvatives
+on an R-grid. In the case of ECS at R &gt; R0, the wavefunction is evaluated
+on the contour [ ψ(z(R)) ] and its derivative is given by e^{-iθ} dψ/dR</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/evaluate_wf_real.html'>evaluate_wf_real</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Evaluate the real-valued wavefunctions on a real-valued
+R-grid (and optionally their derivatives)</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/fix_sign.html'>fix_sign</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fix_sign_cplx.html'>fix_sign_cplx</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Define the eigenvector sign such that each state starts out at small R
+as positive (real part).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/fix_sign_real.html'>fix_sign_real</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Define the eigenvector sign such that each state starts out at small R
+as positive.</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/gauss_legendre.html'>gauss_legendre</a></td>
@@ -347,7 +570,44 @@ uses unrolled loops for increments equal to 1.</p></td>
                  <td><p>n-point Golub-Welsch Gauss-Legendre quadrature on [-1,1]</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/get_active_row_idx.html'>get_active_row_idx</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Function</td>
+                 <td><p>Returns the row of coefficients holding B-spline <code>ig</code>, or 0
+if the B-spline was dropped</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/get_edge_vals.html'>get_edge_vals</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/get_edge_vals_cplx.html'>get_edge_vals_cplx</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Get the value and derivative of each state at the left and right boundaries:</p><a href="../proc/get_edge_vals_cplx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/get_edge_vals_real.html'>get_edge_vals_real</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Get the value and derivative of each state at the left and right boundaries:</p><a href="../proc/get_edge_vals_real.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/get_nodes_and_weights.html'>get_nodes_and_weights</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Get the quadrature nodes Rq, weights wq, and optionally the contour zq</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/get_status_message.html'>get_status_message</a></td>
+                 <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
+                 <td>Function</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/get_temp_x_for_extrap.html'>get_temp_x_for_extrap</a></td>
                  <td><a href='../module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></td>
                  <td>Function</td>
                  <td></td>
@@ -371,16 +631,17 @@ uses unrolled loops for increments equal to 1.</p></td>
                  <td><p>Determine whether a matrix is symmetric</p></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/is_unitary.html'>is_unitary</a></td>
-                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
-                 <td>Function</td>
-                 <td><p>Determine whether a matrix is unitary w.r.t the Frobenius norm</p></td>
-               </tr>
-			   <tr>
                  <td><a href='../proc/lower.html'>lower</a></td>
                  <td><a href='../module/seecs__characters.html'>seecs__characters</a></td>
                  <td>Function</td>
                  <td><p>returns a lower case character</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/make_basis.html'>make_basis</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build a B-spline basis of order KX with NELEM knot intervals in the interval [RMIN, RMAX].
+If R0 and theta are both present, the basis carries the ECS contour</p><a href="../proc/make_basis.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/ndigits.html'>ndigits</a></td>
@@ -395,18 +656,34 @@ uses unrolled loops for increments equal to 1.</p></td>
                  <td></td>
                </tr>
 			   <tr>
-                 <td><a href='../interface/operator(.aprx.).html'>operator(.aprx.)</a></td>
-                 <td><a href='../module/seecs__utils.html'>seecs__utils</a></td>
-                 <td>Interface</td>
-                 <td></td>
+                 <td><a href='../proc/norm_frob_c.html'>norm_frob_c</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Function</td>
+                 <td><p>Returns the Frobenius norm for a matrix A</p></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/read_commented_file.html'>read_commented_file</a></td>
+                 <td><a href='../proc/norm_frob_i.html'>norm_frob_i</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Function</td>
+                 <td><p>Returns the Frobenius norm for a matrix A</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/norm_frob_r.html'>norm_frob_r</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Function</td>
+                 <td><p>Returns the Frobenius norm for a matrix A</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/open_output.html'>open_output</a></td>
                  <td><a href='../program/seecs_program.html'>seecs_program</a></td>
                  <td>Subroutine</td>
-                 <td><p>Read a file's contents into arrays a and b, with the capability to skip lines that are properly commented.
-The comment character defaults to "!", but can be set to anything not in the character 'numeric' from the 'characters' module and
-also not whitespace. This version reads real numbers.</p></td>
+                 <td><p>Opens an output file for writing</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/read_columns.html'>read_columns</a></td>
+                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Read the first NCOL numeric entries from a file that may contain comments, determined by COMMENT_CHAR</p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/read_namelist.html'>read_namelist</a></td>
@@ -430,10 +707,57 @@ be resolved against the input grid by MAIN. They are in the same units as the in
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/realloc_1d_cmplx.html'>realloc_1d_cmplx</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/realloc_1d_real.html'>realloc_1d_real</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Subroutine</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/resolve_length.html'>resolve_length</a></td>
+                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Convert a length to au; give unset optionals their default values</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/resolve_nstates.html'>resolve_nstates</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Function</td>
+                 <td><a href="../proc/resolve_nstates.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/rvsolve.html'>rvsolve</a></td>
                  <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
                  <td>Interface</td>
                  <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rvsolve_ecs.html'>rvsolve_ecs</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Complex-valued driver (allows ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
+solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
+level JROT. ECS means that this can calculate bound states in the continuum that are not just
+box states.</p><a href="../proc/rvsolve_ecs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rvsolve_noecs.html'>rvsolve_noecs</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Real-valued driver (no ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
+solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
+level JROT. No ECS means that this only calculates bound/box states only.</p><a href="../proc/rvsolve_noecs.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/scalar_int2char.html'>scalar_int2char</a></td>
+                 <td><a href='../module/seecs__characters.html'>seecs__characters</a></td>
+                 <td>Function</td>
+                 <td><p>Writes the value i to a character as I0</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/size_check.html'>size_check</a></td>
@@ -442,10 +766,76 @@ be resolved against the input grid by MAIN. They are in the same units as the in
                  <td></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/size_check_1d.html'>size_check_1d</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Check that the size of the array arr is of length larr</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/size_check_2d.html'>size_check_2d</a></td>
+                 <td><a href='../module/seecs__arrays.html'>seecs__arrays</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Check that the size of the array arr is of length larr</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/snap2knot.html'>snap2knot</a></td>
+                 <td><a href='../module/seecs__basis.html'>seecs__basis</a></td>
+                 <td>Function</td>
+                 <td><p>Snap ECS scaling radius R0 to the nearest interior knot</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/solve_curve.html'>solve_curve</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/solve_curve_cplx.html'>solve_curve_cplx</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Solve the TISE on a real-valued potential energy curve on an existing
+basis of B-splines and return the supported states.
+Energies are returned in ascending order by their real part.
+B-spline coefficients are normalized such that transpose(c) S c = 1, such that
+the wavefunctions are positive as small R
+This routine is only intended when ECS is not used.
+If the basis carries an ECS contour, then it is used. Otherwise, this is just
+the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cplx.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/solve_curve_real.html'>solve_curve_real</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Solve the TISE on a real-valued potential energy curve on an existing
+basis of B-splines and return the supported states.
+Energies are returned in ascending order.
+B-spline coefficients are normalized such that transpose(c) S c = 1, such
+that each state starts out positive at small R.
+This routine is only intended when ECS is not used.</p><a href="../proc/solve_curve_real.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
                  <td><a href='../interface/solve_schrodinger.html'>solve_schrodinger</a></td>
                  <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
                  <td>Interface</td>
                  <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/solve_schrodinger_cmplx.html'>solve_schrodinger_cmplx</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Solve the complex-valued time-independent rovibrational schrödinger equation
+for the bound-state wavefunctions and energies given the Hamiltonian matrix H and the
+B-spline overlap matrix S.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/solve_schrodinger_real.html'>solve_schrodinger_real</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Solve the real-valued time-independent rovibrational schrödinger equation
+for the bound-state wavefunctions and energies given the Hamiltonian matrix H and the
+B-spline overlap matrix S.
+Energies are returned in ascending order and the coefficients are normalized
+such that c^T S c = 1 with the convention defined in <a href="../interface/fix_sign.html">fix_sign</a></p></td>
                </tr>
 			   <tr>
                  <td><a href='../proc/sort_index.html'>sort_index</a></td>
@@ -467,6 +857,12 @@ Skip returns .true. if the line is all whitespace afterwards</p></td>
                  <td><p>converts a character to lower case</p></td>
                </tr>
 			   <tr>
+                 <td><a href='../proc/vector_int2char.html'>vector_int2char</a></td>
+                 <td><a href='../module/seecs__characters.html'>seecs__characters</a></td>
+                 <td>Function</td>
+                 <td><p>Writes the value i to a character as I0</p></td>
+               </tr>
+			   <tr>
                  <td><a href='../proc/vinterp.html'>Vinterp</a></td>
                  <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
                  <td>Subroutine</td>
@@ -479,37 +875,55 @@ Skip returns .true. if the line is all whitespace afterwards</p></td>
                  <td></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/wf_eval.html'>wf_eval</a></td>
-                 <td><a href='../module/seecs__splines.html'>seecs__splines</a></td>
-                 <td>Subroutine</td>
-                 <td><p>Evaluate the wavefunctions ψ(R) on a real/complex grid using the B-spline coefficients</p></td>
+                 <td><a href='../proc/vspline_cmplx.html'>Vspline_cmplx</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Function</td>
+                 <td><p>Return the potential V(z) for complex z after the potential has been
+interpolated on a real-valued grid</p></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/write_energies_cmplx.html'>write_energies_cmplx</a></td>
+                 <td><a href='../proc/vspline_real.html'>Vspline_real</a></td>
+                 <td><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></td>
+                 <td>Function</td>
+                 <td><p>Return the potential at point R after it has been interpolated</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/write_basis.html'>write_basis</a></td>
+                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Write everything that we could need to rebuild the wavefunctions somewhere else:
+- basis parameters
+- knot vectors
+- B-spline coefficients
+(atomic units)</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/write_edges.html'>write_edges</a></td>
+                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Write ψ and ψ' for each state at both box edges (atomic units)</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/write_energies.html'>write_energies</a></td>
                  <td><a href='../program/seecs_program.html'>seecs_program</a></td>
                  <td>Subroutine</td>
                  <td></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/write_energies_real.html'>write_energies_real</a></td>
+                 <td><a href='../proc/write_wfs.html'>write_wfs</a></td>
                  <td><a href='../program/seecs_program.html'>seecs_program</a></td>
                  <td>Subroutine</td>
+                 <td><p>Writes wavefunctions (WHO="ψ") or their derivatives (WHO="ψ'") on the grid R_WF.
+One state per column of the output file</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/zgeev.html'>zgeev</a></td>
+                 <td><a href='../module/seecs__linalg.html'>seecs__linalg</a></td>
+                 <td>Interface</td>
                  <td></td>
                </tr>
 			   <tr>
-                 <td><a href='../proc/write_wfs_cmplx.html'>write_wfs_cmplx</a></td>
-                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
-                 <td>Subroutine</td>
-                 <td></td>
-               </tr>
-			   <tr>
-                 <td><a href='../proc/write_wfs_real.html'>write_wfs_real</a></td>
-                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
-                 <td>Subroutine</td>
-                 <td></td>
-               </tr>
-			   <tr>
-                 <td><a href='../interface/zggev.html'>zggev</a></td>
+                 <td><a href='../interface/zgesv.html'>zgesv</a></td>
                  <td><a href='../module/seecs__linalg.html'>seecs__linalg</a></td>
                  <td>Interface</td>
                  <td></td>

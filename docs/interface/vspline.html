@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.2% of total for procedures.</p>Including implementation: 59 statements,  2.4% of total for procedures.">4 statements</a>
+                 title="<p> 0.1% of total for procedures.</p>Including implementation: 56 statements,  1.1% of total for procedures.">4 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -175,10 +175,11 @@
 
         <h2>Module Procedures</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-vspline_real"></span> <h3>private module function Vspline_real(R, Vspline_data, w0) result(VR)  
+    <div class="card-header codesum"><span class="anchor" id="proc-vspline_real"></span> <h3>public  function <a href='../proc/vspline_real.html'>Vspline_real</a>(R, Vspline_data, w0) result(VR)  
 </h3></div>
     <div class="card-body">
-        <p>Return the potential at point R after it has been interpolated</p>
+          
+  <p>Return the potential at point R after it has been interpolated</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -193,7 +194,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-r"></span>
+              <span class="anchor" id="variable-r~4"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -203,7 +204,7 @@
             <td>::</td>
             <td><strong>R</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -218,12 +219,12 @@
             <td>::</td>
             <td><strong>Vspline_data</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-w0~12"></span>
+              <span class="anchor" id="variable-w0~10"></span>
               real(kind=dp),
             </td>
 <td>intent(inout)</td>
@@ -233,7 +234,7 @@
             <td>::</td>
             <td><strong>w0</strong>(3*Vspline_data%kx)</td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -249,10 +250,11 @@
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-vspline_cmplx"></span> <h3>private module function Vspline_cmplx(z, Vspline_data, w0) result(Vz)  
+    <div class="card-header codesum"><span class="anchor" id="proc-vspline_cmplx"></span> <h3>public  function <a href='../proc/vspline_cmplx.html'>Vspline_cmplx</a>(z, Vspline_data) result(Vz)  
 </h3></div>
     <div class="card-body">
-        <p>Return the potential V(z) for complex z after the potential has been
+          
+  <p>Return the potential V(z) for complex z after the potential has been
 interpolated on a real-valued grid</p>
 
   <h4>Arguments</h4>
@@ -278,7 +280,7 @@ interpolated on a real-valued grid</p>
             <td>::</td>
             <td><strong>z</strong></td>
             <td>
-                <p>The complex-valued evaluation point of the potential,
+<p>The complex-valued evaluation point of the potential,
 <script type="math/tex">z  = R_0 + (x_0 - R_0)e^{i\theta}</script>,
 where <script type="math/tex">x_0</script> is the physical quadrature point inside the current knot element
 and <script type="math/tex">R_0</script> is the scaling radius for the ECS grid</p>
@@ -289,29 +291,14 @@ and <script type="math/tex">R_0</script> is the scaling radius for the ECS grid<
               <span class="anchor" id="variable-vspline_data~3"></span>
               type(<a href='../type/spline_data_type.html'>spline_data_type</a>),
             </td>
-<td>intent(inout)</td>
+<td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
             <td><strong>Vspline_data</strong></td>
             <td>
-                
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-w0~13"></span>
-              real(kind=dp),
-            </td>
-<td>intent(inout)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>w0</strong>(3*Vspline_data%kx)</td>
-            <td>
-                
+
             </td>
         </tr>
     </tbody>

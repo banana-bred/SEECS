@@ -5,28 +5,22 @@ module seecs__constants
 
   implicit none (type, external)
 
-  private
+  public
+  private :: dp
 
-  real(dp),    parameter, public :: zero  = 0.0_dp
-  real(dp),    parameter, public :: one   = 1.0_dp
-  real(dp),    parameter, public :: two   = 2.0_dp
-  real(dp),    parameter, public :: three = 3.0_dp
-  real(dp),    parameter, public :: five  = 5.0_dp
-  real(dp),    parameter, public :: six   = 6.0_dp
-  real(dp),    parameter, public :: pi = acos(-1.0_dp)
-  complex(dp), parameter, public :: im = (zero, one)
+  real(dp),    parameter :: zero  = 0.0_dp
+  real(dp),    parameter :: one   = 1.0_dp
+  real(dp),    parameter :: two   = 2.0_dp
+  real(dp),    parameter :: pi = acos(-1.0_dp)
+  complex(dp), parameter :: im = (zero, one)
     !! $\sqrt{-1}$
-  character(13), parameter, public :: numeric = "0123456789.+-"
-    !! characters considered "numeric"
 
-  real(dp), parameter, public :: macheps = epsilon(1._dp)
+  real(dp), parameter :: macheps = epsilon(1._dp)
     !! Machine epsilon
 
   ! -- ASCII constants
-  integer, parameter, public :: uppercase_a = ichar('A')
-  integer, parameter, public :: uppercase_z = ichar('Z')
-  integer, parameter, public :: lowercase_a = ichar('a')
-  integer, parameter, public :: lowercase_z = ichar('z')
+  integer, parameter :: uppercase_a = ichar('A')
+  integer, parameter :: uppercase_z = ichar('Z')
 
 ! ================================================================================================================================ !
 end module seecs__constants

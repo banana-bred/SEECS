@@ -7,12 +7,8 @@ module seecs__units
 
   implicit none (type, external)
 
-  private
-
-  public :: convert_length
-  public :: convert_mass
-  public :: convert_energy
-  public :: convert_brot
+  public
+  private :: dp, die, lower
 
   interface convert_energy
     module procedure convert_energy_real
@@ -25,15 +21,15 @@ module seecs__units
   end interface convert_brot
 
 
-  real(dp), parameter, public :: au2invcm = 219474.63136320_dp
+  real(dp), parameter :: au2invcm = 219474.63136320_dp
     !! Atomic units of energy -> cm¯¹
-  real(dp), parameter, public :: au2ev = 27.211386245988_dp
+  real(dp), parameter :: au2ev = 27.211386245988_dp
     !! Atomic units of energy -> electron volts
-  real(dp), parameter, public :: au2amu = 5.48579909065e-4_dp
+  real(dp), parameter :: au2amu = 5.48579909065e-4_dp
     !! Atomic units of (electron) mass -> atomic mass units (Daltons)
-  real(dp), parameter, public :: au2ang = 0.529177210903_dp
+  real(dp), parameter :: au2ang = 0.529177210903_dp
     !! Atomic units of legth (Bohr) -> Angstrom
-  real(dp), parameter, public :: au2mhz = 6579683920.502_dp
+  real(dp), parameter :: au2mhz = 6579683920.502_dp
     !! Atomic units of energy -> Mhz
 
 ! ================================================================================================================================ !

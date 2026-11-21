@@ -3,12 +3,7 @@ module seecs__characters
 
   implicit none (type, external)
 
-  private
-
-  public :: int2char
-  public :: ndigits
-  public :: to_lower
-  public :: lower
+  public
 
   character(13), parameter, public :: numeric = "0123456789.+-"
 
@@ -52,7 +47,7 @@ contains
     implicit none (type, external)
     integer, intent(in) :: i(:)
     character(:), allocatable :: res
-    integer :: j, n
+    integer :: n
     if(size(i,1) .eq. 0) then
       res = "()"
       return

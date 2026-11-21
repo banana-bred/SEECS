@@ -6,32 +6,227 @@ module seecs__drivers
 
   implicit none (type, external)
 
-  private
-
-  public :: rvsolve
+  public
+  private :: dp, die, stdout, stderr
 
   interface rvsolve
     module procedure :: rvsolve_noecs
     module procedure :: rvsolve_ecs
   end interface rvsolve
 
+  interface solve_curve
+    module procedure :: solve_curve_real
+    module procedure :: solve_curve_cplx
+  end interface solve_curve
+
 ! ================================================================================================================================ !
 contains
 ! ================================================================================================================================ !
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module subroutine rvsolve_noecs( rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, wf &
-                                 , energies, brv, nR_wf, R_wf, rmin, rmax)
+  subroutine solve_curve_real(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates)
+    !! Solve the TISE on a real-valued potential energy curve on an existing
+    !! basis of B-splines and return the supported states.
+    !! Energies are returned in ascending order.
+    !! B-spline coefficients are normalized such that transpose(c) S c = 1, such
+    !! that each state starts out positive at small R.
+    !! This routine is only intended when ECS is not used.
+    !!
+    !! Returns all NACTIVE states by default. If you only want the lowest few, pass NSTATES
+    !! Edge conditions are set by the basis:
+    !!   NDROP(L/R) = 1 ->                     ψ    = 0      at that edge
+    !!   NDROP(L/R) = 0, b(L/R) not present -> ψ'   = 0      at that edge
+    !!   NDROP(L/R) = 0, b(L/R) yes present -> ψ'/ψ =-b(L/R) at that edge
+
+    use seecs__basis,    only: basis_type
+    use seecs__splines,  only: spline_data_type
+    use seecs__hamilton, only: build_hamiltonian, solve_schrodinger, Vinterp
+
+    implicit none(type, external)
+
+    type(basis_type),      intent(in)           :: basis       !! The basis from `make_basis`
+    real(dp),              intent(in)           :: rvals(:)    !! R-value grid
+    real(dp),              intent(in)           :: vvals(:)    !! V(R)-values
+    real(dp),              intent(in)           :: redmass     !! Reduced mass (electron atomic units NOT AMU)
+    integer,               intent(in)           :: jrot        !! Rotational quantum number
+    real(dp), intent(out), allocatable          :: energies(:) !! NSTATES energies
+    real(dp), intent(out), allocatable          :: coeffs(:,:) !! NACTIVE × NSTATES coefficients
+    real(dp),              intent(in), optional :: bl          !! -ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0
+    real(dp),              intent(in), optional :: br          !! -ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0
+    integer,               intent(in), optional :: nstates     !! Number of lowest states to compute; default=NACTIVE
+
+    integer  :: n
+    real(dp) :: w0(3*basis%kx)
+    real(dp), allocatable :: H(:,:), S(:,:)
+    type(spline_data_type) :: vspline_data
+
+    if(basis % do_ecs) call die("ECS basis incompatible with real-valued TISE solver !")
+    call check_curve(basis, rvals, vvals, present(bl), present(br))
+    n = resolve_nstates(basis, nstates)
+
+    call Vinterp(rvals, vvals, basis%kx, vspline_data)
+
+    allocate(H(basis%nbasis, basis%nbasis), S(basis%nbasis, basis%nbasis))
+    call build_hamiltonian(basis%kx, basis%tx, redmass, jrot, basis%nq, basis%xq, basis%wq, vspline_data, w0, H, S)
+
+    if(present(bl)) H(1,1)                        = H(1,1)                        + bl / (2*redmass)
+    if(present(br)) H(basis%nbasis, basis%nbasis) = H(basis%nbasis, basis%nbasis) + br / (2*redmass)
+
+    ! -- compute as many states as energies can hold
+    allocate(energies(n))
+    allocate(coeffs(basis%nactive, n))
+
+    call solve_schrodinger(H, S, basis%idx, energies, coeffs)
+
+  end subroutine solve_curve_real
+
+  ! ------------------------------------------------------------------------------------------------------------------------------ !
+  subroutine solve_curve_cplx(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates)
+    !! Solve the TISE on a real-valued potential energy curve on an existing
+    !! basis of B-splines and return the supported states.
+    !! Energies are returned in ascending order by their real part.
+    !! B-spline coefficients are normalized such that transpose(c) S c = 1, such that
+    !! the wavefunctions are positive as small R
+    !! This routine is only intended when ECS is not used.
+    !! If the basis carries an ECS contour, then it is used. Otherwise, this is just
+    !! the unscaled problem with complex arithmetic.
+    !!
+    !! By default all NACTIVE states are returned. NSTATES returns only the lowest (by real energy) ones.
+    !!
+    !! Edge conditions are set by the basis:
+    !!   NDROP(R/L) = 1 ->                     ψ    = 0      at that edge
+    !!   NDROP(R/L) = 0, b(L/R) not present -> ψ'   = 0      at that edge
+    !!   NDROP(R/L) = 0, b(L/R) yes present -> ψ'/ψ =-b(L/R) at that edge
+    !!
+    !! Logderivatives on the countour should probably not be supplied when doing ECS.
+    !! I won't stop you, but I will warn you because probably most people don't want this.
+    !! If you really really want to do this, set do_warn to false and the code
+    !! won't say a word.
+
+    use seecs__basis,    only: basis_type
+    use seecs__splines,  only: spline_data_type
+    use seecs__hamilton, only: build_hamiltonian, solve_schrodinger, Vinterp
+
+    implicit none(type, external)
+
+    type(basis_type), intent(in)               :: basis       !! The basis from `make_basis`
+    real(dp),         intent(in)               :: rvals(:)    !! R-value grid
+    real(dp),         intent(in)               :: vvals(:)    !! V(R)-values
+    real(dp),         intent(in)               :: redmass     !! Reduced mass (electron atomic units NOT AMU)
+    integer,          intent(in)               :: jrot        !! Rotational quantum number
+    complex(dp),      intent(out), allocatable :: energies(:) !! NACTIVE energies
+    complex(dp),      intent(out), allocatable :: coeffs(:,:) !! NACTIVE × NACTIVE coefficients
+    complex(dp),      intent(in), optional     :: bl          !! -ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0
+    complex(dp),      intent(in), optional     :: br          !! -ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0
+    logical,          intent(in), optional     :: do_warn     !! Warn if using ECS with logderivative BC ?
+    integer,          intent(in), optional     :: nstates     !! Number of lowest states to compute; default=NACTIVE
+
+    integer :: n
+    real(dp) :: R0, theta
+    complex(dp), allocatable :: H(:,:), S(:,:)
+    logical :: do_warn_
+    type(spline_data_type) :: vspline_data
+
+    do_warn_ = .true. ; if(present(do_warn)) do_warn_ = do_warn
+
+    associate(do_warn => do_warn_)
+
+      call check_curve(basis, rvals, vvals, present(bl), present(br))
+      n = resolve_nstates(basis, nstates)
+      if(basis % do_ecs .AND. do_warn .AND. present(br)) then
+        write(stderr, '("WARN: You have requested ECS while specifying a logderivative value on the contour.&
+          & This might not be what you meant to do. If it is, pass do_warn=.false. to this routine to suppress&
+          & this message.")')
+      endif
+
+      ! -- without ECS, place R0 on the box edge to avoid rotating nodes
+      R0    = basis%tx(size(basis%tx, 1))
+      theta = 0.0_dp
+      if(basis%do_ecs) then
+        R0 = basis%R0
+        theta = basis%theta
+      endif
+      call Vinterp(rvals, vvals, basis%kx, vspline_data)
+
+      allocate(H(basis%nbasis, basis%nbasis), S(basis%nbasis, basis%nbasis))
+      call build_hamiltonian(basis%kx, basis%tx, redmass, jrot, basis%nq, basis%xq, basis%wq, R0, theta, vspline_data, H, S)
+
+      if(present(bl)) H(1,1)                        = H(1,1)                        + bl / (2*redmass)
+      if(present(br)) H(basis%nbasis, basis%nbasis) = H(basis%nbasis, basis%nbasis) + br / (2*redmass)
+
+    ! -- compute as many states as energies can hold
+      allocate(energies(n))
+      allocate(coeffs(basis%nactive, n))
+
+      call solve_schrodinger(H, S, basis%idx, energies, coeffs)
+
+    end associate
+
+  end subroutine solve_curve_cplx
+
+  ! ------------------------------------------------------------------------------------------------------------------------------ !
+  function resolve_nstates(basis, nstates) result(n)
+    !! # of states to return. NSTATES if given, otherwise all of em
+    use seecs__basis, only: basis_type
+    implicit none(type, external)
+    type(basis_type), intent(in)           :: basis
+    integer,          intent(in), optional :: nstates
+    integer :: n
+    n = basis%nactive
+    if(present(nstates) .eqv. .false.) return
+    if(nstates .lt. 1 .OR. nstates .gt. basis%nactive) then
+      write(stderr, '("NSTATES: ", I0)') nstates
+      write(stderr, '("NACTIVE: ", I0)') basis%nactive
+      call die("1 ≤ NSTATES ≤ NACTIVE must be true !")
+    endif
+    n = nstates
+    end function resolve_nstates
+
+  ! ---------------------------------------------------------------------------------------------- !
+  subroutine check_curve(basis, rvals, vvals, hasbl, hasbr)
+    !! Make sure the inputs are okidoki
+
+    use seecs__basis,  only: basis_type
+    use seecs__arrays, only: size_check
+
+    implicit none(type, external)
+
+    type(basis_type), intent(in) :: basis
+    real(dp),         intent(in) :: rvals(:), vvals(:)
+    logical,          intent(in) :: hasbl, hasbr
+
+    integer :: nrvals
+
+    if(.not. allocated(basis%tx)) call die("The basis has not even been built yet !&
+      & Did you forget to call `make_basis` ?")
+
+    nrvals = size(rvals, 1)
+    call size_check(vvals, nrvals, "VVALS")
+
+    if(basis%tx(1) .lt. rvals(1) .OR. basis%tx(size(basis%tx, 1)) .gt. rvals(nrvals)) then
+      write(stderr, '("B-spline boundary: ", 2ES25.15)') basis%tx(1), basis%tx(size(basis%tx, 1))
+      write(stderr, '("R-grid   boundary: ", 2ES25.15)') rvals(1), rvals(nrvals)
+      call die("The potential R-grid does not cover the B-spline box basis")
+    endif
+
+    if(hasbl .AND. basis%ndropl .ne. 0) call die("BL needs the edge B-spline ! Use NDROPL = 0")
+    if(hasbr .AND. basis%ndropr .ne. 0) call die("BR needs the edge B-spline ! Use NDROPR = 0")
+
+  end subroutine check_curve
+
+  ! ---------------------------------------------------------------------------------------------- !
+  subroutine rvsolve_noecs( rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, wf &
+                                 , energies, brv, nR_wf, R_wf, rmin, rmax, dwf)
     !! Real-valued driver (no ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
     !! solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
     !! level JROT. No ECS means that this only calculates bound/box states only.
     !!
     !! Wavefunctions are evaluated on a uniform grid R_WF of NR_WF points on [RMIN, RMAX].
     !! When RMIN/RMAX are not supplied, they are taken as the endpoints of the input grid.
+    !!
 
-    use seecs__arrays,    only: size_check
-    use seecs__splines,   only: spline_data_type, wf_eval
-    use seecs__hamilton,  only: build_hamiltonian, solve_schrodinger
+    use seecs__arrays, only: size_check
+    use seecs__basis,  only: basis_type, make_basis, evaluate_wf, get_nodes_and_weights, build_overlap_matrix
 
     implicit none (type, external)
 
@@ -49,18 +244,14 @@ contains
     real(dp), intent(out) :: brv(:)         !! Rotational constant B per state
     integer,  intent(in)  :: nR_wf          !! Number of wavefunction evaluation points
     real(dp), intent(out) :: R_wf(:)        !! The NR_WF uniform evaluation grid
-    real(dp), intent(in), optional :: rmin  !! Lower bound of eval grid [default RVALS(1)]
-    real(dp), intent(in), optional :: rmax  !! Upper bound of eval grid [default RVALS(N)]
+    real(dp), intent(in),  optional :: rmin     !! Lower bound of eval grid [default RVALS(1)]
+    real(dp), intent(in),  optional :: rmax     !! Upper bound of eval grid [default RVALS(N)]
+    real(dp), intent(out), optional :: dwf(:,:) !! The NR_WF × NWF derivatives ψ'(R), evaluated on R_WF
 
-    integer  :: nrvals, nbasis, nbasis_actual, nq, iv
-    real(dp) :: w0(3*kx)
-    integer,  allocatable :: idx(:)
-    real(dp), allocatable :: tx(:), xq(:), wq(:)
-    real(dp), allocatable :: H(:,:), S(:,:), energies_full(:), wfcoeffs(:,:)
-    real(dp), allocatable :: W(:,:)
-    complex(dp), allocatable :: Wfull(:,:)
-
-    type(spline_data_type) :: vspline_data
+    integer  :: nrvals, iv
+    real(dp),    allocatable :: energies_nwf(:), wfcoeffs(:,:)
+    real(dp),    allocatable :: Rq(:), wq(:), W(:,:)
+    type(basis_type) :: basis
 
     nrvals = size(rvals, 1)
     call size_check(vvals,    nrvals,        "VVALS")
@@ -68,28 +259,29 @@ contains
     call size_check(brv,      nwf,           "BRV")
     call size_check(wf,       [nR_wf, nwf],  "WF")
 
-    call build_basis(rvals, vvals, kx, nelem, vspline_data, tx, nbasis, nq, xq, wq)
+    call make_basis(basis, rvals(1), rvals(nrvals), kx, nelem, ndropl, ndropr)
     call build_eval_grid(rvals, nR_wf, R_wf, rmin, rmax)
-    call make_idx(nbasis, ndropl, ndropr, nwf, idx, nbasis_actual)
 
-    ! -- real, symmetric H and S
-    allocate(H(nbasis, nbasis), S(nbasis, nbasis))
-    call build_hamiltonian(kx, tx, redmass, jrot, nq, xq, wq, vspline_data, w0, H, S)
+    if(nwf .lt. 1) then
+      write(stderr, '("NWF: ", I0)') nwf
+     call die("NWF must be at least 1")
+    endif
+    if(nwf .gt. basis%nactive) then
+      write(stderr, '("NWF:     ", I0)') nwf
+      write(stderr, '("NACTIVE: ", I0)') basis % nactive
+      call die("B-spline basis is smaller than the requested number of wavefunctions ! ")
+    endif
 
-    ! -- solve Hc = ESc in the reduced subspace
-    allocate(energies_full(nbasis_actual), wfcoeffs(nbasis_actual, nbasis_actual))
-    call solve_schrodinger(H, S, idx, energies_full, wfcoeffs)
+    ! -- solve Hc = ESc in the reduced subspace for the lowest NWF states
+    call solve_curve(basis, rvals, vvals, redmass, jrot, energies_nwf, wfcoeffs, nstates=nwf)
 
-    ! -- return the NWF lowest states, evaluated on R_WF
-    energies(1:nwf) = energies_full(1:nwf)
-    call wf_eval(kx, tx, idx, wfcoeffs(:, 1:nwf), R_wf, wf)
+    ! -- evaluate on R_WF
+    energies(1:nwf) = energies_nwf
+    call evaluate_wf(basis, wfcoeffs, R_wf, wf, dwf)
 
-    ! -- rotational constant Bv= cv⁺ W cv
-    allocate(Wfull(nbasis, nbasis))
-
-    ! -- too lazy to split this up into real/cmplx
-    call centrifugal_matrix(kx, tx, redmass, nq, xq, wq, Wfull)
-    W = real(Wfull(idx, idx), kind=dp)
+    ! -- rotational constant Bv= cv⁺ W cv, W = 1/(2μR²)
+    call get_nodes_and_weights(basis, Rq, wq)
+    call build_overlap_matrix(basis, 1.0_dp/(2.0_dp*redmass*Rq**2), W)
 
     do iv=1, nwf
       brv(iv) = sum(wfcoeffs(:, iv) * matmul(W, wfcoeffs(:, iv)))
@@ -98,8 +290,8 @@ contains
   end subroutine rvsolve_noecs
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  module subroutine rvsolve_ecs( rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, R0, theta &
-                               , wf, energies, brv, nR_wf, R_wf, rmin, rmax)
+  subroutine rvsolve_ecs( rvals, vvals, jrot, kx, nelem, redmass, ndropl, ndropr, nwf, R0, theta &
+                               , wf, energies, brv, nR_wf, R_wf, rmin, rmax, dwf)
     !! Complex-valued driver (allows ECS) to return NWF (ro)vibrational wavefunctions (and their energies)
     !! solved on the grid RVALS, on which the potential VVALS was evaluated for a given rotational
     !! level JROT. ECS means that this can calculate bound states in the continuum that are not just
@@ -108,9 +300,8 @@ contains
     !! Wavefunctions are evaluated on a uniform grid R_WF of NR_WF points on [RMIN, RMAX].
     !! When RMIN/RMAX are not supplied, they are taken as the endpoints of the input grid.
 
-    use seecs__arrays,    only: size_check
-    use seecs__splines,   only: spline_data_type, wf_eval
-    use seecs__hamilton,  only: build_hamiltonian, solve_schrodinger
+    use seecs__arrays, only: size_check
+    use seecs__basis,  only: basis_type, make_basis, evaluate_wf, get_nodes_and_weights, build_overlap_matrix
 
     implicit none (type, external)
 
@@ -130,17 +321,15 @@ contains
     complex(dp), intent(out) :: brv(:)         !! Rotational constant B per state.
     integer,     intent(in)  :: nR_wf          !! Number of wavefunction evaluation points
     real(dp),    intent(out) :: R_wf(:)        !! The NR_WF uniform evaluation grid
-    real(dp),    intent(in), optional :: rmin  !! Lower bound of eval grid [default RVALS(1)]
-    real(dp),    intent(in), optional :: rmax  !! Upper bound of eval grid [default RVALS(N)]
+    real(dp),    intent(in), optional :: rmin      !! Lower bound of eval grid [default RVALS(1)]
+    real(dp),    intent(in), optional :: rmax      !! Upper bound of eval grid [default RVALS(N)]
+    complex(dp), intent(out), optional :: dwf(:,:) !! The NR_WF × NWF derivatives ψ'(R)
 
-    integer  :: nrvals, nbasis, nbasis_actual, nq, iv
-    real(dp) :: R0_use
-    real(dp) :: w0(3*kx)
-    integer,     allocatable :: idx(:)
-    real(dp),    allocatable :: tx(:), xq(:), wq(:)
-    complex(dp), allocatable :: H(:,:), S(:,:), energies_full(:), wfcoeffs(:,:)
-    complex(dp), allocatable :: W(:,:), Wfull(:,:)
-    type(spline_data_type) :: vspline_data
+    integer  :: nrvals, iv
+    real(dp),    allocatable :: Rq(:), wq(:)
+    complex(dp), allocatable :: energies_nwf(:), wfcoeffs(:,:)
+    complex(dp), allocatable :: zq(:), W(:,:)
+    type(basis_type) :: basis
 
     nrvals = size(rvals, 1)
     call size_check(vvals,    nrvals,        "VVALS")
@@ -148,40 +337,33 @@ contains
     call size_check(brv,      nwf,           "BRV")
     call size_check(wf,       [nR_wf, nwf],  "WF")
 
-    call build_basis(rvals, vvals, kx, nelem, vspline_data, tx, nbasis, nq, xq, wq)
+    call make_basis(basis, rvals(1), rvals(nrvals), kx, nelem, ndropl, ndropr, R0, theta)
     call build_eval_grid(rvals, nR_wf, R_wf, rmin, rmax)
-    call make_idx(nbasis, ndropl, ndropr, nwf, idx, nbasis_actual)
 
-    ! -- snap R0 to the nearest interior knot, and dont' be sneaky about it
-    if(R0 .le. rvals(1) .OR. R0 .ge. rvals(nrvals)) then
-      write(stderr, '("NRVALS        ",   I10)') nrvals
-      write(stderr, '("R0            ", F10.4)') R0
-      write(stderr, '("RVALS(1)      ", F10.4)') rvals(1)
-      write(stderr, '("RVALS(NRVALS) ", F10.4)') rvals(nrvals)
-      call die("Scaling radius R0 must lie STRICTLY INSIDE the potential grid, not even on the boundary.")
+    if(nwf .lt. 1) then
+      write(stderr, '("NWF: ", I0)') nwf
+     call die("NWF must be at least 1 !")
     endif
-    R0_use = snap2knot(tx, kx, nbasis, R0)
+    if(nwf .gt. basis%nactive) then
+      write(stderr, '("NWF:     ", I0)') nwf
+      write(stderr, '("NACTIVE: ", I0)') basis % nactive
+     call die("B-spline basis is smaller than the requested number of wavefunctions ! ")
+    endif
 
+    ! -- don't snap sneakily
     write(stdout, '(A, ES25.15, A, ES25.15, A)') &
-      "ECS scaling radius: requested R0 = ", R0, " bohr, got snapped to the knot at R0 = ", R0_use, " bohr"
+      "ECS scaling radius: requested R0 = ", R0, " bohr, got snapped to the knot at R0 = ", basis % R0, " bohr"
 
-    ! -- complex H and S
-    allocate(H(nbasis, nbasis), S(nbasis, nbasis))
-    call build_hamiltonian(kx, tx, redmass, jrot, nq, xq, wq, R0_use, theta, vspline_data, w0, H, S)
+    ! -- solve the complex generalized problem Hc = ESc in the reduced subspace, keep the lowest NWF states
+    call solve_curve(basis, rvals, vvals, redmass, jrot, energies_nwf, wfcoeffs, nstates=nwf)
 
-    ! -- solve the complex generalized problem Hc = ESc in the reduced subspace
-    allocate(energies_full(nbasis_actual), wfcoeffs(nbasis_actual, nbasis_actual))
-    call solve_schrodinger(H, S, idx, energies_full, wfcoeffs)
+    ! -- evaluate them on R_WF
+    energies(1:nwf) = energies_nwf
+    call evaluate_wf(basis, wfcoeffs, R_wf, wf, dwf)
 
-    ! -- return the NWF lowest states, evaluated on R_WF
-    energies(1:nwf) = energies_full(1:nwf)
-    call wf_eval(kx, tx, idx, wfcoeffs(:, 1:nwf), R_wf, wf, R0_use, theta)
-
-    ! -- rotational constant Bv= cv⁺ W cv
-    allocate(Wfull(nbasis, nbasis))
-
-    call centrifugal_matrix(kx, tx, redmass, nq, xq, wq, Wfull, R0_use, theta)
-    W = Wfull(idx, idx)
+    ! -- rotational constant Bv= cv⁺ W cv, W = 1/(2μz²) on the contour
+    call get_nodes_and_weights(basis, Rq, wq, zq)
+    call build_overlap_matrix(basis, 1.0_dp/(2.0_dp*redmass*zq**2), W)
 
     do iv=1, nwf
       ! -- NOT the inner product
@@ -189,47 +371,6 @@ contains
     enddo
 
   end subroutine rvsolve_ecs
-
-  ! ------------------------------------------------------------------------------------------------------------------------------ !
-  subroutine build_basis(rvals, vvals, kx, nelem, vspline_data, tx, nbasis, nq, xq, wq)
-    !! Interpolate the potential, build the clamped knot vector
-    !! on the full input grid, and generate the Gauss-Legendre rule.
-
-    use seecs__splines,   only: spline_data_type, build_knots, gauss_legendre
-    use seecs__hamilton,  only: Vinterp
-
-    implicit none (type, external)
-
-    real(dp), intent(in)  :: rvals(:), vvals(:)
-    integer,  intent(in)  :: kx, nelem
-    type(spline_data_type), intent(out) :: vspline_data
-      !! The interpolated potential
-    real(dp), allocatable, intent(out) :: tx(:)
-      !! Knot vector
-    integer,  intent(out) :: nbasis
-      !! Number of B-spline basis functions
-    integer,  intent(out) :: nq
-      !! Number of Gauss-Legendre nodes
-    real(dp), allocatable, intent(out) :: xq(:), wq(:)
-      !! Gauss-Legendre nodes and weights on [-1,1]
-
-    integer :: px, nrvals
-
-    nrvals = size(rvals, 1)
-    px     = kx - 1
-
-    ! -- interpolate the potential V(R)
-    call Vinterp(rvals, vvals, kx, vspline_data)
-
-    ! -- clamped knots on the full input grid [rvals(1), rvals(nrvals)]
-    call build_knots(rvals(1), rvals(nrvals), kx, nelem, tx, nbasis)
-
-    ! -- Gauss-Legendre rule sufficient to integrate the kx-1 degree products exactly
-    nq = ceiling(real(3*px + 1, kind=dp)/2._dp) + 1
-    allocate(xq(nq), wq(nq))
-    call gauss_legendre(nq, xq, wq)
-
-  end subroutine build_basis
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
   subroutine build_eval_grid(rvals, nR_wf, R_wf, rmin, rmax)
@@ -274,153 +415,6 @@ contains
     end associate
 
   end subroutine build_eval_grid
-
-  ! ------------------------------------------------------------------------------------------------------------------------------ !
-  subroutine make_idx(nbasis, ndropl, ndropr, nwf, idx, nbasis_actual)
-    !! Build the index map enforcing the boundary conditions by dropping NDROPL functions on the
-    !! left and NDROPR on the right, and verify that the reduced basis can actually supply the
-    !! requested NWF wavefunctions.
-
-    use seecs__system, only: die
-
-    implicit none (type, external)
-
-    integer, intent(in)  :: nbasis, ndropl, ndropr, nwf
-    integer, allocatable, intent(out) :: idx(:)
-    integer, intent(out) :: nbasis_actual
-    integer :: i
-
-    if(nwf .lt. 1) call die("NWF must be ≥ 1")
-
-    idx           = [(i, i = 1 + ndropl, nbasis - ndropr)]
-    nbasis_actual = size(idx, 1)
-
-    if(nwf .gt. nbasis_actual) call die("B-spline basis is smaller than the desired number of wavefunctions !")
-
-  end subroutine make_idx
-
-  ! ------------------------------------------------------------------------------------------------------------------------------ !
-  function snap2knot(tx, kx, nbasis, R0) result(res)
-    !! Snap the ECS scaling radius R0 to the nearest interior knot so that the e^{iθ} kink lands on an element boundary.
-
-    implicit none (type, external)
-
-    real(dp), intent(in) :: tx(:)
-    integer,  intent(in) :: kx, nbasis
-    real(dp), intent(in) :: R0
-    real(dp) :: res
-    integer  :: m
-
-    if(nbasis .lt. kx + 1) then
-      write(stderr, '("NBASIS: ", I0)') nbasis
-      write(stderr, '("KX + 1: ", I0)') kx + 1
-      call die("NBASIS < KX + 1 => no interior knots to which R0 can snap. Increase NELEM ?")
-    endif
-
-    m   = kx + minloc(abs(tx(kx+1:nbasis) - R0), 1)
-    res = tx(m)
-
-  end function snap2knot
-
-  ! ------------------------------------------------------------------------------------------------------------------------------ !
-  subroutine centrifugal_matrix(kx, tx, redmass, nq, xq, wq, W, R0, theta)
-    !! Build the matrix  W_{ik} = ∫ B_i(R) [1/(2 μ R²)] B_k(R) dR  in the B-spline basis.
-    !! This is the rotational term without the j(j+1) factor. The rotational constant of vibrational state v is
-    !! then given by B_v = c_v⁺ W c_v. Distortion constants could be obtained with ⟨w|1/(2μR²)|v⟩ = c_wᵀ W c_v,
-    !! but we can burn that bridge when we get there.
-    !!
-    !! When R0 and THETA are both supplied, the ECS contour is used. Because 1/(2μR²) is just a multiplicative operator,
-    !! it carries the same e^{iθ} weighting as the potential, and W is complex.
-    !!
-    !! With neither R0 nor THETA are supplied, the integral is still complex-typed, but real-valued, which is exactly
-    !! what one gets when the THETA = 0.
-
-    use seecs__system,    only: die
-    use seecs__arrays,    only: size_check
-    use seecs__splines,   only: dintrv, dbspvd
-    use seecs__constants, only: im
-
-    implicit none (type, external)
-
-    integer,     intent(in)  :: kx             !! B-spline order kx = p+1
-    real(dp),    intent(in)  :: tx(:)          !! the knot vector
-    real(dp),    intent(in)  :: redmass        !! reduced mass in au
-    integer,     intent(in)  :: nq             !! number of Gauss-Legendre nodes per element
-    real(dp),    intent(in)  :: xq(nq)         !! Gauss-Legendre nodes on [-1,1]
-    real(dp),    intent(in)  :: wq(nq)         !! Gauss-Legendre weights on [-1,1]
-    complex(dp), intent(out) :: W(:,:)         !! the centrifugal matrix
-    real(dp),    intent(in), optional :: R0    !! ECS scaling radius (must be passed or omitted with THETA)
-    real(dp),    intent(in), optional :: theta !! ECS scaling angle in radians (must be passed or omitted with R0)
-
-    logical  :: use_ecs
-    integer  :: e, i, k, q, g0, gi, gk
-    integer  :: p, nt, nbasis, nelem, ldvnik, lwork, ileft, ilo, mflag, iflag
-    real(dp) :: tl, tr, jacobi, x0
-    real(dp),    allocatable :: work(:), vnikx(:,:)
-    complex(dp) :: z, crot, expo
-
-    p      = kx - 1
-    nt     = size(tx, 1)
-    nbasis = nt - kx
-    nelem  = nt - 2*kx + 1
-    ldvnik = kx
-    lwork  = kx + 1
-    ilo    = 1
-
-    call size_check(W, [nbasis, nbasis], "W")
-    W = 0
-
-    use_ecs = present(R0) .AND. present(theta)
-    if(present(R0) .neqv. present(theta)) call die("either pass both R0 and THETA, or neither")
-
-    allocate(vnikx(ldvnik, 1))   ! <-- only need B-spline values, no derivatives
-    allocate(work((lwork*(lwork+1))/2))
-
-    elements: do e = 1, nelem
-
-      tl = tx(p+e) ; tr = tx(p+e+1)
-      jacobi = (tr - tl)/2.0_dp
-
-      nodes: do q = 1, nq
-
-        x0 = (tr+tl)/2.0_dp + jacobi*xq(q)
-
-        if(use_ecs) then
-          if(x0 .gt. R0) then
-            expo = exp(im*theta)
-            z    = R0 + (x0 - R0)*expo
-          else
-            expo = 1
-            z    = x0
-          endif
-        else
-          expo = 1
-          z    = x0
-        endif
-
-        call dintrv(tx, nt, x0, ilo, ileft, mflag, extrap = .false.)
-        if(ileft .lt. kx) call die("ileft < kx")
-
-        call dbspvd(tx, kx, 1, x0, ileft, ldvnik, vnikx, work, iflag)
-        if(iflag .ne. 0) call die("dbspvd failed")
-
-        crot = 1._dp / (2*redmass*z*z)
-
-        g0 = ileft - kx
-        do k = 1, ldvnik
-          gk = g0 + k
-          do i = 1, ldvnik
-            gi = g0 + i
-            W(gi, gk) = W(gi, gk) + wq(q)*jacobi * expo * vnikx(i,1)*crot*vnikx(k,1)
-          enddo
-        enddo
-
-      enddo nodes
-    enddo elements
-
-    deallocate(vnikx, work)
-
-  end subroutine centrifugal_matrix
 
 ! ================================================================================================================================ !
 end module seecs__drivers

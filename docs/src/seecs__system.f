@@ -6,12 +6,7 @@ module seecs__system
 
   implicit none (type, external)
 
-  private
-
-  public :: die
-  public :: stdin
-  public :: stderr
-  public :: stdout
+  public
 
 ! ================================================================================================================================ !
 contains

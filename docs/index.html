@@ -95,14 +95,15 @@
 It calls a small number of driver routines from <a href="module/seecs__drivers.html">seecs__drivers</a>, which do (or call other routines that do) most of the work.
 Details on the code input are <a href="page/index.html">here</a></p>
 <h1>SEECS: (ro)vibrational Schrödinger Equation solver with Exterior Complex Scaling</h1>
-<p>As above, so implemented with a B-spline basis.</p>
+<p>As above, so implemented, with a B-spline basis.</p>
 <h2>What ?</h2>
 <p>Numerically solves the 1D Schrödinger equation for a diatomic molecule,</p>
 <p>
 <script type="math/tex; mode=display">\left[ -\frac{1}{2\mu} \frac{d^2}{dR^2} + V(R) + \frac{j(j+1)}{2\mu R^2} \right ] \psi(R) = E \psi(R)</script>
 </p>
 <p>given a tabulated internuclear potential $V(R)$, a reduced mass $\mu$, and a rotational quantum number $j$.
-Returns the energies $E$, wavefunctions $\psi(R)$ evaluated on a grid, and the rotational constant $B_v$ for each state.</p>
+Returns the energies $E$, wavefunctions $\psi(R)$ evaluated on a grid, and the rotational constant $B_v$ for each state.
+The B-spline coefficients of each state and its values and slopes at the box edges are also available.</p>
 <p><strong>Exterior Complex Scaling (ECS)</strong> makes the solutions above the dissociation threshold meaningfully different than (half-)box states.
 ECS is similar in goal and effect to other methods like Complex Absorbing Potentials (CAPs, AKA optical potentials).
 CAPs get their name from their method.
@@ -113,48 +114,152 @@ ECS differs in that the potential remains real and it is the R-grid that changes
 </p>
 <p>Waves at $R&gt;R_0$ decay, allowing the continuum to be represented in a finite basis of bound-state wavefunctions (hopefully) without reflection artifacts.</p>
 <h2>How ?</h2>
-<p>Uses a basis of clamped B-splines of order $k$ on $[R_\mathrm{min}, R_\mathrm{max}]$ with <code>nelem</code> knot intervals.
-Boundary conditions are imposed by dropping basis functions at each edge (<code>ndropl</code>, <code>ndropr</code>).
+<p>Uses a basis of clamped B-splines of order $k$ on the box $[R_\mathrm{min}, R_\mathrm{max}]$ with <code>nelem</code> knot intervals.
+By default, the box is given by the extent of the potential grid, but can be chosen independently.
 Hamiltonian ($H$) and overlap ($S$) matrices are assembled element-by-element with Gauss–Legendre quadrature.
 The generalized problem $Hc = ESc$ is solved with a real symmetric solver (no ECS) or a complex-symmetric solver (ECS).
-True bound states in the ECS case will be mostly real, while resonances will have a significant imaginary component associated with the resonance width Γ.
-The rotational constants $B_v = \langle v|1/(2\mu R^2)|v\rangle$ are computed as a quadratic forms on the eigenvectors for each vibrational state..</p>
+True bound states in the ECS case will be mostly real, while resonances will have a significant imaginary component associated with the resonance width $\Gamma$.
+The rotational constants $B_v = \langle v|1/(2\mu R^2)|v\rangle$ are computed as quadratic forms on the eigenvectors for each vibrational state.</p>
+<h3>Boundary conditions (BCs)</h3>
+<p>Each edge of the B-spline box gets one of three conditions:</p>
+<table>
+<thead>
+<tr>
+<th>edge B-spline</th>
+<th>$b$</th>
+<th>condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dropped (<code>ndropl=1</code>/<code>ndropr=1</code>)</td>
+<td>not allowed</td>
+<td>$\psi = 0$</td>
+</tr>
+<tr>
+<td>kept (<code>ndropl=0</code>/<code>ndropr=0</code>)</td>
+<td>not given</td>
+<td>$\psi' = 0$</td>
+</tr>
+<tr>
+<td>kept (<code>ndropl=0</code>/<code>ndropr=0</code>)</td>
+<td><code>bl</code>/<code>br</code> given</td>
+<td>$\psi'/\psi = +bl$ at $R_\mathrm{min}$, $\psi'/\psi = -br$ at $R_\mathrm{max}$</td>
+</tr>
+</tbody>
+</table>
+<p>In the case of ECS, $b_r$ refers to $d\psi/dz$ on the contour.</p>
 <h2>Units</h2>
-<p>If called as a library, everything is in atomic units.
-If the <code>program</code> is called, then the namelist parameters can be used to selected unit conversions.
-The scaling angle <code>theta</code> is given in degrees; <code>R0</code>, <code>rmin</code>, <code>rmax</code> are in the same units as the input $R$ grid (<code>runits_in</code>).</p>
+<p>If called as a library, everything is in Hartree atomic units.
+If the <code>program</code> is called, then the namelist parameters can be used to select unit conversions.
+The scaling angle <code>theta</code> is given in degrees; <code>R0</code>, <code>rmin</code>, <code>rmax</code>, <code>box_rmin</code>, <code>box_rmax</code> are in the same units as the input $R$ grid (<code>runits_in</code>), and <code>bl</code>, <code>br</code> in the inverse of those units because they are 1/length.
+The output files for edge values and B-spline basis are in atomic units.</p>
 <h2>Building</h2>
 <p>SEECS builds with <a href="https://fpm.fortran-lang.org/">fpm</a>:</p>
 <div class="codehilite"><pre><span></span><code>fpm<span class="w"> </span>build
+fpm<span class="w"> </span><span class="nb">test</span>
 fpm<span class="w"> </span>run<span class="w"> </span>&lt;<span class="w"> </span>input.namelist
+fpm<span class="w"> </span>install
 </code></pre></div>
 
 <p>LAPACK is required.
-By default SEECS declares the LAPACK interfaces itself and links a system LAPACK.</p>
+By default SEECS declares the LAPACK interfaces itself and links a system LAPACK.
+If instead you want to use the Fortran stdlib <a href="https://github.com/fortran-lang/stdlib">stdlib</a> version of LAPACK, then you should ensure that stdlib is a dependency in <code>fpm.toml</code>, e.g.,</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">stdlib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;https://github.com/fortran-lang/stdlib&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">branch</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;stdlib-fpm&quot;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>and set the preprocessor flag <code>USE_STDLIB_LAPACK</code>, e.g.,</p>
+<div class="codehilite"><pre><span></span><code>fpm<span class="w"> </span>build<span class="w"> </span>--flags<span class="o">=</span><span class="s2">&quot;-D USE_STDLIB_LAPACK&quot;</span>
+</code></pre></div>
+
+<p>The <code>link = ["lapack"]</code> entry in <code>fpm.toml</code> is then no longer required.</p>
+<h2>Usage</h2>
+<p>There are three main ways to use SEECS.</p>
+<ol>
+<li>Use the <code>PROGRAM</code>, i.e. run it directly by feeding it a Fortran namelist file (see <a href="#input">Input</a>)</li>
+<li>Use the <code>rvsolve</code> subroutine, available from the main <code>seecs</code> module. This is one call that will return $\psi$ (and optionally $\psi'$), energies, and rotational constants on a uniform grid.
+Here, the box is the full extent of the potential grid.
+Passing <code>R0</code> and <code>theta</code> after <code>nwf</code> opts in for ECS with complex outputs.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="k">use </span><span class="n">seecs</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">rvsolve</span>
+
+<span class="w">    </span><span class="k">call </span><span class="n">rvsolve</span><span class="p">(</span><span class="w"> </span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">V</span><span class="p">,</span><span class="w"> </span><span class="n">jrot</span><span class="p">,</span><span class="w"> </span><span class="n">kx</span><span class="p">,</span><span class="w"> </span><span class="n">nelem</span><span class="p">,</span><span class="w"> </span><span class="n">redmass</span><span class="p">,</span><span class="w"> </span><span class="n">ndropl</span><span class="p">,</span><span class="w"> </span><span class="n">ndropr</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">            </span><span class="p">,</span><span class="w"> </span><span class="n">nwf</span><span class="p">,</span><span class="w"> </span><span class="n">wf</span><span class="p">,</span><span class="w"> </span><span class="n">energies</span><span class="p">,</span><span class="w"> </span><span class="n">brv</span><span class="p">,</span><span class="w"> </span><span class="n">nR_wf</span><span class="p">,</span><span class="w"> </span><span class="n">R_wf</span><span class="p">,</span><span class="w"> </span><span class="n">rmin</span><span class="p">,</span><span class="w"> </span><span class="n">rmax</span><span class="p">,</span><span class="w"> </span><span class="n">dwf</span><span class="p">)</span>
+<span class="w">  </span><span class="err">```</span>
+<span class="mf">3.</span><span class="w"> </span><span class="n">Using</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">few</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="n">internals</span><span class="w"> </span><span class="n">directly</span><span class="p">,</span><span class="w"> </span><span class="n">which</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">also</span><span class="w"> </span><span class="n">made</span><span class="w"> </span><span class="n">accessible</span><span class="w"> </span><span class="n">through</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="err">`</span><span class="n">seecs</span><span class="err">`</span><span class="w"> </span><span class="k">module</span><span class="p">.</span>
+<span class="n">Build</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">basis</span><span class="w"> </span><span class="n">once</span><span class="p">,</span><span class="w"> </span><span class="n">solve</span><span class="w"> </span><span class="nb">any </span><span class="n">number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">potential</span><span class="w"> </span><span class="n">curves</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">it</span><span class="p">,</span><span class="w"> </span><span class="nb">and </span><span class="n">just</span><span class="w"> </span><span class="n">work</span><span class="w"> </span><span class="n">directly</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">B</span><span class="o">-</span><span class="n">spline</span><span class="w"> </span><span class="n">coefficients</span><span class="p">.</span>
+<span class="n">This</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">easily</span><span class="w"> </span><span class="n">give</span><span class="w"> </span><span class="n">Franck</span><span class="o">-</span><span class="n">Condon</span><span class="w"> </span><span class="n">factors</span><span class="p">,</span><span class="w"> </span><span class="n">matrix</span><span class="w"> </span><span class="n">elements</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">other</span><span class="w"> </span><span class="n">operators</span><span class="p">,</span><span class="w"> </span><span class="nb">or </span><span class="n">multiple</span><span class="w"> </span><span class="n">BCs</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">same</span><span class="w"> </span><span class="n">knots</span><span class="p">.</span>
+<span class="err">```</span><span class="n">fortran</span>
+<span class="w">    </span><span class="k">use </span><span class="n">iso_fortran_env</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">real64</span>
+<span class="w">    </span><span class="k">use </span><span class="n">seecs</span><span class="p">,</span><span class="w">           </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">basis_type</span><span class="p">,</span><span class="w"> </span><span class="n">make_basis</span><span class="p">,</span><span class="w"> </span><span class="n">solve_curve</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                             </span><span class="p">,</span><span class="w"> </span><span class="n">evaluate_wf</span><span class="p">,</span><span class="w"> </span><span class="n">get_edge_vals</span><span class="w">          </span><span class="p">&amp;</span>
+<span class="w">                             </span><span class="p">,</span><span class="w"> </span><span class="n">get_nodes_and_weights</span><span class="p">,</span><span class="w"> </span><span class="n">build_overlap_matrix</span>
+
+<span class="w">    </span><span class="k">type</span><span class="p">(</span><span class="n">basis_type</span><span class="p">)</span><span class="w">      </span><span class="kd">::</span><span class="w"> </span><span class="n">basis</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ex</span><span class="p">(:),</span><span class="w"> </span><span class="n">Ea</span><span class="p">(:)</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Cx</span><span class="p">(:,:),</span><span class="w"> </span><span class="n">Ca</span><span class="p">(:,:)</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">dp</span><span class="p">),</span><span class="w"> </span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Rq</span><span class="p">(:),</span><span class="w"> </span><span class="n">wq</span><span class="p">(:),</span><span class="w"> </span><span class="n">S</span><span class="p">(:,:),</span><span class="w"> </span><span class="n">K</span><span class="p">(:,:)</span>
+
+<span class="w">    </span><span class="c">! -- box [rmin,rmax]</span>
+<span class="w">    </span><span class="k">call </span><span class="n">make_basis</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="n">rmin</span><span class="p">,</span><span class="w"> </span><span class="n">rmax</span><span class="p">,</span><span class="w"> </span><span class="n">kx</span><span class="p">,</span><span class="w"> </span><span class="n">nelem</span><span class="p">,</span><span class="w"> </span><span class="n">ndropl</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">ndropr</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c">! -- energies and coefficients for two curves</span>
+<span class="w">    </span><span class="k">call </span><span class="n">solve_curve</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="n">Rx</span><span class="p">,</span><span class="w"> </span><span class="n">Vx</span><span class="p">,</span><span class="w"> </span><span class="n">redmass</span><span class="p">,</span><span class="w"> </span><span class="n">jrot</span><span class="p">,</span><span class="w"> </span><span class="n">Ex</span><span class="p">,</span><span class="w"> </span><span class="n">Cx</span><span class="p">)</span><span class="w"> </span><span class="c">! ground</span>
+<span class="w">    </span><span class="k">call </span><span class="n">solve_curve</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="n">Ra</span><span class="p">,</span><span class="w"> </span><span class="n">Va</span><span class="p">,</span><span class="w"> </span><span class="n">redmass</span><span class="p">,</span><span class="w"> </span><span class="n">jrot</span><span class="p">,</span><span class="w"> </span><span class="n">Ea</span><span class="p">,</span><span class="w"> </span><span class="n">Ca</span><span class="p">)</span><span class="w"> </span><span class="c">! excited</span>
+
+<span class="w">    </span><span class="c">! -- evaluate any f(R) at the Gauss-Legendre quadrature nodes</span>
+<span class="w">    </span><span class="k">call </span><span class="n">get_nodes_and_weights</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="n">Rq</span><span class="p">,</span><span class="w"> </span><span class="n">wq</span><span class="p">)</span>
+<span class="w">    </span><span class="k">call </span><span class="n">build_overlap_matrix</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">*</span><span class="n">Rq</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1.0_dp</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="p">)</span><span class="w">  </span><span class="c">! overlap</span>
+<span class="w">    </span><span class="k">call </span><span class="n">build_overlap_matrix</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="n">K_at</span><span class="p">(</span><span class="n">Rq</span><span class="p">),</span><span class="w">       </span><span class="n">K</span><span class="p">)</span><span class="w"> </span><span class="c">! K(R) at the nodes</span>
+
+<span class="w">    </span><span class="n">FC</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="nb">transpose</span><span class="p">(</span><span class="n">Cx</span><span class="p">),</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">Ca</span><span class="p">))</span><span class="w"> </span><span class="c">! Franck-Condon factors</span>
+<span class="w">    </span><span class="n">Kvib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="nb">transpose</span><span class="p">(</span><span class="n">Ca</span><span class="p">),</span><span class="w"> </span><span class="nb">matmul</span><span class="p">(</span><span class="n">K</span><span class="p">,</span><span class="w"> </span><span class="n">Ca</span><span class="p">))</span><span class="w"> </span><span class="c">! &lt;v|K|v&#39;&gt;</span>
+
+<span class="w">    </span><span class="c">! -- psi psi&#39; on a grid in the box, and at box edges</span>
+<span class="w">    </span><span class="k">call </span><span class="n">evaluate_wf</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w">   </span><span class="n">Ca</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">nwf</span><span class="p">),</span><span class="w"> </span><span class="n">Rgrid</span><span class="p">,</span><span class="w"> </span><span class="n">wf</span><span class="p">,</span><span class="w"> </span><span class="n">dwf</span><span class="p">)</span>
+<span class="w">    </span><span class="k">call </span><span class="n">get_edge_vals</span><span class="p">(</span><span class="n">basis</span><span class="p">,</span><span class="w"> </span><span class="n">Ca</span><span class="p">(:,</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="n">nwf</span><span class="p">),</span><span class="w"> </span><span class="n">wfl</span><span class="p">,</span><span class="w"> </span><span class="n">dwfl</span><span class="p">,</span><span class="w"> </span><span class="n">wfr</span><span class="p">,</span><span class="w"> </span><span class="n">dwfr</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The log-derivative values can be passed to <code>solve_curve</code> as the optional arguments <code>bl</code> and <code>br</code>.
+Passing complex <code>energies</code> and <code>coeffs</code> routes to the complex solver, which uses the ECS contour if <code>R0</code> and <code>theta</code> are passed.
+<strong>NOTE:</strong> complex states are NOT normalized with respect to the inner product. They are normalized as $c^T S c = 1$.
+It's also worth noting that <code>make_basis</code> will snap <code>R0</code> to the nearest interior knot.</p>
+<p>The <code>seecs</code> module exists to be the main interface.
+Everything else is public but is more likely to be changed in the future by yours truly.</p>
+<p>To use SEECS from another fpm project, add it as a dependency:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">SEECS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;../SEECS&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="c1"># or</span>
+<span class="c1"># SEECS = { git = &quot;https://github.com/banana-bred/SEECS&quot; }</span>
+</code></pre></div>
+
+<p>Or just compile it separately and link to it like you would any other library.</p>
 <h2>Utilities</h2>
-<p>Some utilities are provided in the <code>utils</code> directory:
+<p>Some utilities are provided in the <code>util</code> directory:
 - multiresonanceplot.jl: a julia script for plotting ECS energies
-- runtemplate: a <code>zsh</code> script for using the ECS template like the one in the <code>templates</code> directory and doing several runs</p>
+- runtemplate: a <code>bash</code> script for using an ECS template like the one in the <code>templates</code> directory and doing several runs</p>
 <h3>multiresonanceplot.jl</h3>
 <p>Requires the julia programming language.
 Plots the result of at least one run of SEECS, but only works for complex energies.
 It expects multiple files and can be called from your shell:</p>
-<div class="codehilite"><pre><span></span><code>julia<span class="w"> </span>utils/multiresonanceplot.jl<span class="w"> </span>output/ecs*energies*.dat
+<div class="codehilite"><pre><span></span><code>julia<span class="w"> </span>util/multiresonanceplot.jl<span class="w"> </span>output/ecs*energies*.dat
 </code></pre></div>
 
 <p>or in a julia script/REPL</p>
 <div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Glob</span>
-<span class="n">include</span><span class="p">(</span><span class="s">&quot;utils/multiresonanceplot.jl&quot;</span><span class="p">)</span>
+<span class="n">include</span><span class="p">(</span><span class="s">&quot;util/multiresonanceplot.jl&quot;</span><span class="p">)</span>
 <span class="n">plot_energies</span><span class="p">(</span><span class="n">glob</span><span class="p">(</span><span class="s">&quot;output/ecs*energies.dat&quot;</span><span class="p">);</span><span class="w"> </span><span class="n">kwargs</span><span class="o">...</span><span class="p">)</span>
 </code></pre></div>
 
 <p>where <code>kwargs...</code> are passed to <code>Plots.scatter!</code></p>
 <h3>runtemplate</h3>
-<p>Requires the Z shell (zsh).
-This script expects a template namelist containing the markers <code>&lt;&lt;R0&gt;&gt;</code> and <code>&lt;&lt;THETA&gt;&gt;</code> as its positional argument.
-This can loop over several values for the scaling radius <code>R0</code> and angle <code>THETA</code>.
+<p>Requires <code>bash</code>.
+This script expects a template namelist containing the markers <code>&lt;&lt;R0&gt;&gt;</code> and <code>&lt;&lt;THETA&gt;&gt;</code> as its positional argument,
+and optionally <code>&lt;&lt;OUTDIR&gt;&gt;</code> for the output directory.
+This loops over several values for the scaling radius <code>R0</code> and angle <code>THETA</code>.
 This is only for the ECS case. For more info, run</p>
-<div class="codehilite"><pre><span></span><code>./utils/runtemplate -h
+<div class="codehilite"><pre><span></span><code>./util/runtemplate -h
 </code></pre></div>
 
 <h2>Input</h2>
@@ -170,49 +275,76 @@ This is only for the ECS case. For more info, run</p>
 <div class="codehilite"><pre><span></span><code><span class="p">&amp;</span><span class="n">control</span>
 <span class="w">  </span><span class="n">k</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="w">           </span><span class="c">! B-spline order (k = p+1)</span>
 <span class="w">  </span><span class="n">nelem</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="w">         </span><span class="c">! knot intervals; must be &gt;&gt; nwf</span>
-<span class="w">  </span><span class="n">ndropl</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">           </span><span class="c">! drop 1 spline at small-R edge  -&gt; ψ(Rmin)=0</span>
-<span class="w">  </span><span class="n">ndropr</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">           </span><span class="c">! drop 1 spline at large-R edge  -&gt; ψ(Rmax)=0</span>
+<span class="w">  </span><span class="n">ndropl</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">           </span><span class="c">! drop 1 spline at small-R edge  -&gt; wf(Rmin)=0</span>
+<span class="w">  </span><span class="n">ndropr</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w">           </span><span class="c">! drop 1 spline at large-R edge  -&gt; wf(Rmax)=0</span>
 <span class="w">  </span><span class="n">jrot</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">           </span><span class="c">! rotational quantum number j</span>
 <span class="w">  </span><span class="n">nwf</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="w">          </span><span class="c">! number of states to return (lowest first)</span>
-<span class="w">  </span><span class="n">nR_wf</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="w">         </span><span class="c">! points at which to evaluate ψ(R)</span>
+<span class="w">  </span><span class="n">nR_wf</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="w">         </span><span class="c">! points at which to evaluate wf(R)</span>
 <span class="w">  </span><span class="n">redmass</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mf">0.9480647</span><span class="w">   </span><span class="c">! reduced mass (munits_in)</span>
 
 <span class="w">  </span><span class="c">! -- ECS</span>
-<span class="w">  </span><span class="n">do_ecs</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
-<span class="w">  </span><span class="n">R0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">6.0</span><span class="w">         </span><span class="c">! &lt;-- scaling radius (runits_in)</span>
-<span class="w">  </span><span class="n">theta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">5.0</span><span class="w">     </span><span class="c">! &lt;-- scaling angle (degrees)</span>
+<span class="w">  </span><span class="n">do_ecs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">  </span><span class="n">R0</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mf">6.0</span><span class="w">   </span><span class="c">! &lt;-- scaling radius (runits_in)</span>
+<span class="w">  </span><span class="n">theta</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">5.0</span><span class="w">  </span><span class="c">! &lt;-- scaling angle (degrees)</span>
 
-<span class="w">  </span><span class="c">! rmin   = ...   ! &lt;-- R-grid override (minimum)</span>
-<span class="w">  </span><span class="c">! rmax   = ...   ! &lt;-- R-grid override (maximum)</span>
+<span class="w">  </span><span class="c">! rmin   = ... ! &lt;-- evaluation grid minimum</span>
+<span class="w">  </span><span class="c">! rmax   = ... ! &lt;-- evaluation grid maximum</span>
+
+<span class="w">  </span><span class="c">! -- B-spline box (omitted -&gt; ends of potential grid)</span>
+<span class="w">  </span><span class="c">! box_rmin = ...</span>
+<span class="w">  </span><span class="c">! box_rmax = ...</span>
+
+<span class="w">  </span><span class="c">! -- optional: log-derivative boundary conditions [1/runits_in]</span>
+<span class="w">  </span><span class="c">!    dwf/wf = bl at Rmin, dwf/wf = -br at Rmax</span>
+<span class="w">  </span><span class="c">! bl = ...</span>
+<span class="w">  </span><span class="c">! br = ...</span>
+
+<span class="w">  </span><span class="c">! -- optional: evaluation grid from a file (one R per line); replaces nR_wf/rmin/rmax</span>
+<span class="w">  </span><span class="c">! rgrid_input_file = &quot;...&quot;</span>
 
 <span class="w">  </span><span class="c">! -- files</span>
 <span class="w">  </span><span class="n">potential_input_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example/V.dat&quot;</span>
 <span class="w">  </span><span class="n">energies_output_file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example/output/ecs_energies.dat&quot;</span>
 <span class="w">  </span><span class="n">wfs_output_file</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;example/output/ecs_wfs.dat&quot;</span>
 
+<span class="w">  </span><span class="c">! -- optional outputs</span>
+<span class="w">  </span><span class="c">! dwfs_output_file  = &quot;output/ecs_dwfs.dat&quot;   !! dwf(R)</span>
+<span class="w">  </span><span class="c">! edges_output_file = &quot;output/ecs_edges.dat&quot; !! wf, dwf at box edges</span>
+<span class="w">  </span><span class="c">! basis_output_file = &quot;output/ecs_basis.dat&quot; !! B-spline basis information</span>
 <span class="w">  </span><span class="c">! -- input units</span>
-<span class="w">  </span><span class="n">runits_in</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bohr&quot;</span><span class="w">      </span><span class="c">! R column units (bohr, au, ang)</span>
+<span class="w">  </span><span class="n">runits_in</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bohr&quot;</span><span class="w">      </span><span class="c">! R column units (bohr, au, angstrom)</span>
 <span class="w">  </span><span class="n">eunits_in</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;hartree&quot;</span><span class="w">   </span><span class="c">! V column units (hartree, au, invcm, Rydberg, eV )</span>
 <span class="w">  </span><span class="n">munits_in</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;amu&quot;</span><span class="w">       </span><span class="c">! redmass units (au, amu)</span>
 
 <span class="w">  </span><span class="c">! -- output units</span>
-<span class="w">  </span><span class="n">runits_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bohr&quot;</span><span class="w">      </span><span class="c">! (bohr, au, ang)</span>
+<span class="w">  </span><span class="n">runits_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;bohr&quot;</span><span class="w">      </span><span class="c">! (bohr, au, angstrom)</span>
 <span class="w">  </span><span class="n">eunits_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;eV&quot;</span><span class="w">        </span><span class="c">! (hartree, au, invcm, Rydberg, eV)</span>
 <span class="w">  </span><span class="n">bunits_out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;invcm&quot;</span><span class="w">     </span><span class="c">! (hartree, au, invcm, MHz)</span>
 <span class="o">/</span>
 </code></pre></div>
 
 <h2>Output</h2>
-<p>Two files are produced for each run of SEECS, given by the following variables:</p>
+<p>Two files are always produced for each run of SEECS, given by the following variables:</p>
 <ul>
-<li><code>wfs_output_file</code>: wavefunctions (solutions)</li>
+<li><code>wfs_output_file</code>: wavefunctions (solutions) evaluated on a grid of internuclear distances R</li>
 <li><code>energies_output_file</code>: energies and rotational constants of the wavefunctions</li>
 </ul>
+<p>Three more are optionally written when their names are given:</p>
+<ul>
+<li><code>dwfs_output_file</code>: $\psi'(R)$ on the R-grid (au)</li>
+<li><code>edges_output_file</code>: $\psi$ and $\psi'$ of each state at both box edges</li>
+<li><code>basis_output_file</code>: B-spline basis parameters</li>
+</ul>
+<p>Only <code>nwf</code> returned states are written.
+To get all of them, just set <code>nwf</code> to the number of active B-splines, <code>nelem + k - 1 - ndropl - ndropr</code>.</p>
+<h2>Tests</h2>
+<p>Do some basic identity and analytic-result checks by running <code>fpm test</code>.
+This basically just compares different routes in the code that should be equivalent and tests results against some analytic Morse and simple harmonic oscillator results.</p>
 <h2>Status / limitations</h2>
 <ul>
 <li>Just a 1D solver. Nothing multidimensional.</li>
-<li>No build alternative to fpm (waiting on good makefile generation)</li>
-<li>Not really tested yet</li>
+<li>No build alternative to fpm (<a href="https://en.wikipedia.org/wiki/Waiting_for_Godot">waiting on good makefile generation</a>).</li>
+<li>Tests cover analytic cases and identities only.</li>
 </ul>
 <h2>License</h2>
 <p>MIT</p>
@@ -223,7 +355,7 @@ This is only for the ECS case. For more info, run</p>
           <div class="col-xs-6 col-sm-3">
             <div>
               <h3>Source Files</h3>
-              <ul><li><a href='sourcefile/seecs.f.html'>seecs.f</a></li><li><a href='sourcefile/seecs.f~2.html'>seecs.f</a></li><li><a href='sourcefile/seecs__arrays.f.html'>seecs__arrays.f</a></li><li><a href='sourcefile/seecs__bspline_blas_module.f.html'>seecs__bspline_blas_module.f</a></li><li><a href='sourcefile/seecs__bspline_kinds_module.f.html'>seecs__bspline_kinds_module.f</a></li><li><a href='sourcefile/seecs__bspline_sub_module.f.html'>seecs__bspline_sub_module.f</a></li></ul>
+              <ul><li><a href='sourcefile/seecs.f.html'>seecs.f</a></li><li><a href='sourcefile/seecs.f~2.html'>seecs.f</a></li><li><a href='sourcefile/seecs__arrays.f.html'>seecs__arrays.f</a></li><li><a href='sourcefile/seecs__basis.f.html'>seecs__basis.f</a></li><li><a href='sourcefile/seecs__bspline_blas_module.f.html'>seecs__bspline_blas_module.f</a></li><li><a href='sourcefile/seecs__bspline_kinds_module.f.html'>seecs__bspline_kinds_module.f</a></li></ul>
             </div>
             <div>
               <ul>
@@ -234,7 +366,7 @@ This is only for the ECS case. For more info, run</p>
           <div class="col-xs-6 col-sm-3">
             <div>
               <h3>Modules</h3>
-              <ul><li><a href='module/seecs.html'>seecs</a></li><li><a href='module/seecs__arrays.html'>seecs__arrays</a></li><li><a href='module/seecs__bspline_blas_module.html'>seecs__bspline_blas_module</a></li><li><a href='module/seecs__bspline_kinds_module.html'>seecs__bspline_kinds_module</a></li><li><a href='module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></li><li><a href='module/seecs__characters.html'>seecs__characters</a></li></ul>
+              <ul><li><a href='module/seecs.html'>seecs</a></li><li><a href='module/seecs__arrays.html'>seecs__arrays</a></li><li><a href='module/seecs__basis.html'>seecs__basis</a></li><li><a href='module/seecs__bspline_blas_module.html'>seecs__bspline_blas_module</a></li><li><a href='module/seecs__bspline_kinds_module.html'>seecs__bspline_kinds_module</a></li><li><a href='module/seecs__bspline_sub_module.html'>seecs__bspline_sub_module</a></li></ul>
             </div>
             <div>
               <ul>
@@ -245,7 +377,7 @@ This is only for the ECS case. For more info, run</p>
           <div class="col-xs-6 col-sm-3">
             <div>
               <h3>Procedures</h3>
-              <ul><li><a href='interface/adjoint.html'>adjoint</a></li><li><a href='interface/build_hamiltonian.html'>build_hamiltonian</a></li><li><a href='proc/build_knots.html'>build_knots</a></li><li><a href='proc/check.html'>check</a></li><li><a href='proc/check_bunit.html'>check_bunit</a></li><li><a href='proc/check_eunit.html'>check_eunit</a></li></ul>
+              <ul><li><a href='proc/build_eval_grid.html'>build_eval_grid</a></li><li><a href='proc/build_eval_grid~2.html'>build_eval_grid</a></li><li><a href='interface/build_hamiltonian.html'>build_hamiltonian</a></li><li><a href='proc/build_hamiltonian_ecs.html'>build_hamiltonian_ecs</a></li><li><a href='proc/build_hamiltonian_real.html'>build_hamiltonian_real</a></li><li><a href='proc/build_knots.html'>build_knots</a></li></ul>
             </div>
             <div>
               <ul>
@@ -256,7 +388,7 @@ This is only for the ECS case. For more info, run</p>
           <div class="col-xs-6 col-sm-3">
             <div>
               <h3>Derived Types</h3>
-              <ul><li><a href='type/config_type.html'>config_type</a></li><li><a href='type/spline_data_type.html'>spline_data_type</a></li></ul>
+              <ul><li><a href='type/basis_type.html'>basis_type</a></li><li><a href='type/config_type.html'>config_type</a></li><li><a href='type/spline_data_type.html'>spline_data_type</a></li></ul>
             </div>
             <div>
               <ul>

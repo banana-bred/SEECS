@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.2% of total for procedures.</p>Including implementation: 125 statements,  5.1% of total for procedures.">4 statements</a>
+                 title="<p> 0.1% of total for procedures.</p>Including implementation: 144 statements,  2.9% of total for procedures.">4 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -175,12 +175,15 @@
 
         <h2>Module Procedures</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-solve_schrodinger_real"></span> <h3>private module subroutine solve_schrodinger_real(H, S, idx, energies, wfcoeffs)  
+    <div class="card-header codesum"><span class="anchor" id="proc-solve_schrodinger_real"></span> <h3>public  subroutine <a href='../proc/solve_schrodinger_real.html'>solve_schrodinger_real</a>(H, S, idx, energies, wfcoeffs)  
 </h3></div>
     <div class="card-body">
-        <p>Solve the real-valued time-independent rovibrational schrödinger equation
+          
+  <p>Solve the real-valued time-independent rovibrational schrödinger equation
 for the bound-state wavefunctions and energies given the Hamiltonian matrix H and the
-B-spline overlap matrix S.</p>
+B-spline overlap matrix S.
+Energies are returned in ascending order and the coefficients are normalized
+such that c^T S c = 1 with the convention defined in <a href="../interface/fix_sign.html">fix_sign</a></p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -195,7 +198,7 @@ B-spline overlap matrix S.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-h~5"></span>
+              <span class="anchor" id="variable-h~3"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -205,12 +208,12 @@ B-spline overlap matrix S.</p>
             <td>::</td>
             <td><strong>H</strong>(:,:)</td>
             <td>
-                <p>The full Hamiltonian matrix</p>
+<p>The full Hamiltonian matrix</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~5"></span>
+              <span class="anchor" id="variable-s~3"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -220,12 +223,12 @@ B-spline overlap matrix S.</p>
             <td>::</td>
             <td><strong>S</strong>(:,:)</td>
             <td>
-                <p>The full B-spline overlap matrix</p>
+<p>The full B-spline overlap matrix</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-idx~14"></span>
+              <span class="anchor" id="variable-idx~12"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -235,14 +238,14 @@ B-spline overlap matrix S.</p>
             <td>::</td>
             <td><strong>idx</strong>(:)</td>
             <td>
-                <p>List of n active B-spline indices. Enforcing BCs like ψ(0) = 0 or ψ'(Rmax)=0
+<p>List of n active B-spline indices. Enforcing BCs like ψ(0) = 0 or ψ'(Rmax)=0
 reduces the full basis to a smaller effective basis  that is used to solve
 the reduced problem</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~5"></span>
+              <span class="anchor" id="variable-energies~3"></span>
               real(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -252,12 +255,12 @@ the reduced problem</p>
             <td>::</td>
             <td><strong>energies</strong>(:)</td>
             <td>
-                <p>The n bound-state energies</p>
+<p>The m lowest energies, 1 ≤ m ≤ n</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-wfcoeffs~3"></span>
+              <span class="anchor" id="variable-wfcoeffs"></span>
               real(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -267,7 +270,7 @@ the reduced problem</p>
             <td>::</td>
             <td><strong>wfcoeffs</strong>(:,:)</td>
             <td>
-                <p>The n x n bound-state wavefunction coefficients in the B-spline basis.
+<p>The n x m wavefunction coefficients in the B-spline basis. One state per column
 To be evaluated later for ψ(R)</p>
             </td>
         </tr>
@@ -279,10 +282,11 @@ To be evaluated later for ψ(R)</p>
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-solve_schrodinger_cmplx"></span> <h3>private module subroutine solve_schrodinger_cmplx(H, S, idx, energies, reigvecs)  
+    <div class="card-header codesum"><span class="anchor" id="proc-solve_schrodinger_cmplx"></span> <h3>public  subroutine <a href='../proc/solve_schrodinger_cmplx.html'>solve_schrodinger_cmplx</a>(H, S, idx, energies, reigvecs)  
 </h3></div>
     <div class="card-body">
-        <p>Solve the complex-valued time-independent rovibrational schrödinger equation
+          
+  <p>Solve the complex-valued time-independent rovibrational schrödinger equation
 for the bound-state wavefunctions and energies given the Hamiltonian matrix H and the
 B-spline overlap matrix S.</p>
 
@@ -299,7 +303,7 @@ B-spline overlap matrix S.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-h~6"></span>
+              <span class="anchor" id="variable-h~4"></span>
               complex(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -309,12 +313,12 @@ B-spline overlap matrix S.</p>
             <td>::</td>
             <td><strong>H</strong>(:,:)</td>
             <td>
-                <p>The full Hamiltonian matrix</p>
+<p>The full Hamiltonian matrix</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-s~6"></span>
+              <span class="anchor" id="variable-s~4"></span>
               complex(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -324,12 +328,12 @@ B-spline overlap matrix S.</p>
             <td>::</td>
             <td><strong>S</strong>(:,:)</td>
             <td>
-                <p>The full B-spline overlap matrix</p>
+<p>The full B-spline overlap matrix</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-idx~15"></span>
+              <span class="anchor" id="variable-idx~13"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -339,14 +343,14 @@ B-spline overlap matrix S.</p>
             <td>::</td>
             <td><strong>idx</strong>(:)</td>
             <td>
-                <p>List of n active B-spline indices. Enforcing BCs like ψ(0) = 0 or ψ'(Rmax)=0
+<p>List of n active B-spline indices. Enforcing BCs like ψ(0) = 0 or ψ'(Rmax)=0
 reduces the full basis to a smaller effective basis  that is used to solve
 the reduced problem</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~6"></span>
+              <span class="anchor" id="variable-energies~4"></span>
               complex(kind=dp),
             </td>
 <td>intent(out)</td>
@@ -356,7 +360,7 @@ the reduced problem</p>
             <td>::</td>
             <td><strong>energies</strong>(:)</td>
             <td>
-                <p>The n bound-state energies</p>
+<p>The m lowest (by real part) energies</p>
             </td>
         </tr>
         <tr>
@@ -371,7 +375,7 @@ the reduced problem</p>
             <td>::</td>
             <td><strong>reigvecs</strong>(:,:)</td>
             <td>
-                <p>The n x n right eigenvectors; the coefficients of the wavefunctions in the B-spline basis.
+<p>The n x m right eigenvectors; the coefficients of the wavefunctions in the B-spline basis.
 The Hamiltonian is complex-symmetric, so these double as the left eigenvectors too</p>
             </td>
         </tr>

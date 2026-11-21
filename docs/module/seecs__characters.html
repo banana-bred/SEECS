@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 1.8% of total for modules and submodules.">78 statements</a>
+                 title=" 1.6% of total for modules and submodules.">74 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -169,6 +169,8 @@
       <div id="funcs-0" class="collapse">
         <div class="list-group list-group-flush">
             <a class="list-group-item" href="../module/seecs__characters.html#proc-ndigits">ndigits</a>
+            <a class="list-group-item" href="../module/seecs__characters.html#proc-scalar_int2char">scalar_int2char</a>
+            <a class="list-group-item" href="../module/seecs__characters.html#proc-vector_int2char">vector_int2char</a>
             <a class="list-group-item" href="../module/seecs__characters.html#proc-lower">lower</a>
         </div>
       </div>
@@ -253,9 +255,10 @@ parameter
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure function scalar_int2char(i) result(res)  
+    public pure function <a href='../proc/scalar_int2char.html'>scalar_int2char</a>(i) result(res)  
 
     </h3>
+    
   <p>Writes the value i to a character as I0</p>
 
   <h4>Arguments</h4>
@@ -271,7 +274,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-i"></span>
+              <span class="anchor" id="variable-i~39"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -281,7 +284,7 @@ parameter
             <td>::</td>
             <td><strong>i</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -296,9 +299,10 @@ parameter
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure function vector_int2char(i) result(res)  
+    public pure function <a href='../proc/vector_int2char.html'>vector_int2char</a>(i) result(res)  
 
     </h3>
+    
   <p>Writes the value i to a character as I0</p>
 
   <h4>Arguments</h4>
@@ -314,7 +318,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-i~2"></span>
+              <span class="anchor" id="variable-i~40"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -324,7 +328,7 @@ parameter
             <td>::</td>
             <td><strong>i</strong>(:)</td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -367,7 +371,7 @@ parameter
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n"></span>
+              <span class="anchor" id="variable-n~46"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -386,6 +390,96 @@ parameter
     <h4>
     Return Value
     <small>integer</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-scalar_int2char"></span> <h3>public pure function <a href='../proc/scalar_int2char.html'>scalar_int2char</a>(i) result(res)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Writes the value i to a character as I0</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i~39"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>i</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=:), allocatable</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-vector_int2char"></span> <h3>public pure function <a href='../proc/vector_int2char.html'>vector_int2char</a>(i) result(res)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Writes the value i to a character as I0</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i~40"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>i</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>character(len=:), allocatable</small>
     </h4>
     
 

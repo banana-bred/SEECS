@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p>56.2% of total for derived types.</p>Including implementation: 9 statements, 56.2% of total for derived types.">9 statements</a>
+                 title="<p>32.4% of total for derived types.</p>Including implementation: 11 statements, 32.4% of total for derived types.">11 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -137,7 +137,7 @@
       </a>
       <div id="vars-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../type/config_type.html#variable-k">k</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-k~24">k</a>
             <a class="list-group-item" href="../type/config_type.html#variable-nelem">nelem</a>
             <a class="list-group-item" href="../type/config_type.html#variable-ndropl">ndropl</a>
             <a class="list-group-item" href="../type/config_type.html#variable-ndropr">ndropr</a>
@@ -150,9 +150,17 @@
             <a class="list-group-item" href="../type/config_type.html#variable-r0">R0</a>
             <a class="list-group-item" href="../type/config_type.html#variable-rmin">rmin</a>
             <a class="list-group-item" href="../type/config_type.html#variable-rmax">rmax</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-box_rmin">box_rmin</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-box_rmax">box_rmax</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-bl">bl</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-br">br</a>
             <a class="list-group-item" href="../type/config_type.html#variable-potential_input_file">potential_input_file</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-rgrid_input_file">rgrid_input_file</a>
             <a class="list-group-item" href="../type/config_type.html#variable-energies_output_file">energies_output_file</a>
             <a class="list-group-item" href="../type/config_type.html#variable-wfs_output_file">wfs_output_file</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-dwfs_output_file">dwfs_output_file</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-edges_output_file">edges_output_file</a>
+            <a class="list-group-item" href="../type/config_type.html#variable-basis_output_file">basis_output_file</a>
             <a class="list-group-item" href="../type/config_type.html#variable-munits_in">munits_in</a>
             <a class="list-group-item" href="../type/config_type.html#variable-eunits_in">eunits_in</a>
             <a class="list-group-item" href="../type/config_type.html#variable-runits_in">runits_in</a>
@@ -207,7 +215,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-k"></span>
+              <span class="anchor" id="variable-k~24"></span>
               integer,
             </td>
               <td>public</td>
@@ -428,6 +436,74 @@
         </tr>
         <tr>
             <td>
+              <span class="anchor" id="variable-box_rmin"></span>
+              real(kind=dp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>box_rmin</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-box_rmax"></span>
+              real(kind=dp),
+            </td>
+              <td>public</td>
+            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>box_rmax</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bl"></span>
+              real(kind=dp),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>bl</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                <p>unallocated -&gt; not given</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-br"></span>
+              real(kind=dp),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>br</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                <p>unallocated -&gt; not given</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
               <span class="anchor" id="variable-potential_input_file"></span>
               character(len=:),
             </td>
@@ -437,6 +513,23 @@
             </td>
             <td>::</td>
             <td><strong>potential_input_file</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rgrid_input_file"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>rgrid_input_file</strong></td>
                 <td></td>
                 <td></td>
             <td>
@@ -471,6 +564,57 @@
             </td>
             <td>::</td>
             <td><strong>wfs_output_file</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dwfs_output_file"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>dwfs_output_file</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-edges_output_file"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>edges_output_file</strong></td>
+                <td></td>
+                <td></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-basis_output_file"></span>
+              character(len=:),
+            </td>
+              <td>public,</td>
+            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>basis_output_file</strong></td>
                 <td></td>
                 <td></td>
             <td>

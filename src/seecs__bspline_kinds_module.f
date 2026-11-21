@@ -136,7 +136,7 @@
 
     implicit none
 
-    private
+    public
 
 #ifdef REAL32
     integer,parameter,public :: wp = real32   !! Real working precision [4 bytes]

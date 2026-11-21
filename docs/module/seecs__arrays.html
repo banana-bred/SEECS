@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 5.3% of total for modules and submodules.">237 statements</a>
+                 title=" 2.9% of total for modules and submodules.">135 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -146,7 +146,6 @@
             <a class="list-group-item" href="../module/seecs__arrays.html#interface-realloc">realloc</a>
             <a class="list-group-item" href="../module/seecs__arrays.html#interface-size_check">size_check</a>
             <a class="list-group-item" href="../module/seecs__arrays.html#interface-norm_frob">norm_frob</a>
-            <a class="list-group-item" href="../module/seecs__arrays.html#interface-adjoint">adjoint</a>
         </div>
       </div>
     </div>
@@ -160,9 +159,10 @@
       </a>
       <div id="funcs-0" class="collapse">
         <div class="list-group list-group-flush">
-            <a class="list-group-item" href="../module/seecs__arrays.html#proc-is_unitary">is_unitary</a>
             <a class="list-group-item" href="../module/seecs__arrays.html#proc-is_symmetric">is_symmetric</a>
-            <a class="list-group-item" href="../module/seecs__arrays.html#proc-eye">eye</a>
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-norm_frob_i">norm_frob_i</a>
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-norm_frob_r">norm_frob_r</a>
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-norm_frob_c">norm_frob_c</a>
         </div>
       </div>
     </div>
@@ -174,6 +174,10 @@
       </a>
       <div id="subs-0" class="collapse">
         <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-realloc_1d_real">realloc_1d_real</a>
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-realloc_1d_cmplx">realloc_1d_cmplx</a>
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-size_check_1d">size_check_1d</a>
+            <a class="list-group-item" href="../module/seecs__arrays.html#proc-size_check_2d">size_check_2d</a>
             <a class="list-group-item" href="../module/seecs__arrays.html#proc-sort_index">sort_index</a>
         </div>
       </div>
@@ -225,9 +229,10 @@
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure module subroutine realloc_1d_real(arr, n)  
+    public pure subroutine <a href='../proc/realloc_1d_real.html'>realloc_1d_real</a>(arr, n)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -253,12 +258,12 @@
             <td>::</td>
             <td><strong>arr</strong>(:)</td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~33"></span>
+              <span class="anchor" id="variable-n~31"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -268,7 +273,7 @@
             <td>::</td>
             <td><strong>n</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -278,9 +283,10 @@
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure module subroutine realloc_1d_cmplx(arr, n)  
+    public pure subroutine <a href='../proc/realloc_1d_cmplx.html'>realloc_1d_cmplx</a>(arr, n)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -306,12 +312,12 @@
             <td>::</td>
             <td><strong>arr</strong>(:)</td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~34"></span>
+              <span class="anchor" id="variable-n~32"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -321,7 +327,7 @@
             <td>::</td>
             <td><strong>n</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -341,9 +347,10 @@
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure module subroutine size_check_1d(arr, larr, name)  
+    public pure subroutine <a href='../proc/size_check_1d.html'>size_check_1d</a>(arr, larr, name)  
 
     </h3>
+    
   <p>Check that the size of the array arr is of length larr</p>
 
   <h4>Arguments</h4>
@@ -369,7 +376,7 @@
             <td>::</td>
             <td><strong>arr</strong>(:)</td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -384,12 +391,12 @@
             <td>::</td>
             <td><strong>larr</strong></td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-name~5"></span>
+              <span class="anchor" id="variable-name"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -399,7 +406,7 @@
             <td>::</td>
             <td><strong>name</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -409,9 +416,10 @@
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure module subroutine size_check_2d(arr, larr, name)  
+    public pure subroutine <a href='../proc/size_check_2d.html'>size_check_2d</a>(arr, larr, name)  
 
     </h3>
+    
   <p>Check that the size of the array arr is of length larr</p>
 
   <h4>Arguments</h4>
@@ -437,7 +445,7 @@
             <td>::</td>
             <td><strong>arr</strong>(:,:)</td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
@@ -452,12 +460,12 @@
             <td>::</td>
             <td><strong>larr</strong>(:)</td>
             <td>
-                
+
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-name~6"></span>
+              <span class="anchor" id="variable-name~2"></span>
               character(len=*),
             </td>
 <td>intent(in)</td>
@@ -467,7 +475,7 @@
             <td>::</td>
             <td><strong>name</strong></td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -487,192 +495,11 @@
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure module function norm_frob_i(A) result(res)  
+    public pure function <a href='../proc/norm_frob_i.html'>norm_frob_i</a>(A) result(res)  
 
     </h3>
+    
   <p>Returns the Frobenius norm for a matrix A</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~7"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>A</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>real(kind=dp)</small>
-    </h4>
-    
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    private pure module function norm_frob_r(A) result(res)  
-
-    </h3>
-  <p>Returns the Frobenius norm for a matrix A</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~8"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>A</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>real(kind=dp)</small>
-    </h4>
-    
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    private pure module function norm_frob_c(A) result(res)  
-
-    </h3>
-  <p>Returns the Frobenius norm for a matrix A</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a~9"></span>
-              complex(kind=dp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>A</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>real(kind=dp)</small>
-    </h4>
-    
-
-          </li>
-    </ul>
-  </div>
-
-              <div class="card">
-    <div class="card-header bg-light codesum">
-      <span class="anchor" id="interface-adjoint"></span>
-      <h3>public        interface <a href='../interface/adjoint.html'>adjoint</a> 
-      </h3>
-    </div>
-    <ul class="list-group">
-          <li class="list-group-item">
-                <h3>
-    private pure module function adjoint_i(A) result(res)  
-
-    </h3>
-  <p>Returns the adjoint of an integer-valued matrix</p>
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-a"></span>
-              integer,
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>A</strong>(:,:)</td>
-            <td>
-                
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-    <h4>
-    Return Value
-    <small>integer, (size(A,2),size(A,1))</small>
-    </h4>
-    
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    private pure module function adjoint_r(A) result(res)  
-
-    </h3>
-  <p>Returns the adjoint of a real-valued matrix</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -688,7 +515,7 @@
         <tr>
             <td>
               <span class="anchor" id="variable-a~2"></span>
-              real(kind=dp),
+              integer,
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -697,7 +524,7 @@
             <td>::</td>
             <td><strong>A</strong>(:,:)</td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -705,17 +532,18 @@
 
     <h4>
     Return Value
-    <small>real(kind=dp), (size(A,2),size(A,1))</small>
+    <small>real(kind=dp)</small>
     </h4>
     
 
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure module function adjoint_c(A) result(res)  
+    public pure function <a href='../proc/norm_frob_r.html'>norm_frob_r</a>(A) result(res)  
 
     </h3>
-  <p>Returns the adjoint of a complex-valued matrix</p>
+    
+  <p>Returns the Frobenius norm for a matrix A</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -731,6 +559,50 @@
         <tr>
             <td>
               <span class="anchor" id="variable-a~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>A</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=dp)</small>
+    </h4>
+    
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public pure function <a href='../proc/norm_frob_c.html'>norm_frob_c</a>(A) result(res)  
+
+    </h3>
+    
+  <p>Returns the Frobenius norm for a matrix A</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~4"></span>
               complex(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -740,7 +612,7 @@
             <td>::</td>
             <td><strong>A</strong>(:,:)</td>
             <td>
-                
+
             </td>
         </tr>
     </tbody>
@@ -748,7 +620,7 @@
 
     <h4>
     Return Value
-    <small>complex(kind=dp), (size(A,2),size(A,1))</small>
+    <small>real(kind=dp)</small>
     </h4>
     
 
@@ -764,11 +636,11 @@
         <section>
           <h2>Functions</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-is_unitary"></span> <h3>public pure function <a href='../proc/is_unitary.html'>is_unitary</a>(A, rtol) result(res)  
+    <div class="card-header codesum"><span class="anchor" id="proc-is_symmetric"></span> <h3>public pure function <a href='../proc/is_symmetric.html'>is_symmetric</a>(A, rtol) result(res)  
 </h3></div>
     <div class="card-body">
           
-  <p>Determine whether a matrix is unitary w.r.t the Frobenius norm</p>
+  <p>Determine whether a matrix is symmetric</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -783,7 +655,7 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~5"></span>
+              <span class="anchor" id="variable-a"></span>
               class(*),
             </td>
 <td>intent(in)</td>
@@ -824,11 +696,11 @@
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-is_symmetric"></span> <h3>public pure function <a href='../proc/is_symmetric.html'>is_symmetric</a>(A, rtol) result(res)  
+    <div class="card-header codesum"><span class="anchor" id="proc-norm_frob_i"></span> <h3>public pure function <a href='../proc/norm_frob_i.html'>norm_frob_i</a>(A) result(res)  
 </h3></div>
     <div class="card-body">
           
-  <p>Determine whether a matrix is symmetric</p>
+  <p>Returns the Frobenius norm for a matrix A</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -843,8 +715,8 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-a~6"></span>
-              class(*),
+              <span class="anchor" id="variable-a~2"></span>
+              integer,
             </td>
 <td>intent(in)</td>
               <td></td>            <td>
@@ -853,22 +725,7 @@
             <td>::</td>
             <td><strong>A</strong>(:,:)</td>
             <td>
-<p>The matrix</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-rtol~2"></span>
-              real(kind=dp),
-            </td>
-<td>intent(in),</td>
-              <td>optional</td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>rtol</strong></td>
-            <td>
-<p>The optional relative tolerance, default 1e-10</p>
+
             </td>
         </tr>
     </tbody>
@@ -876,7 +733,7 @@
 
     <h4>
     Return Value
-    <small>logical</small>
+    <small>real(kind=dp)</small>
     </h4>
     
 
@@ -884,11 +741,11 @@
   </div>
 
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-eye"></span> <h3>public pure module function <a href='../proc/eye.html'>eye</a>(n) result(res)  
+    <div class="card-header codesum"><span class="anchor" id="proc-norm_frob_r"></span> <h3>public pure function <a href='../proc/norm_frob_r.html'>norm_frob_r</a>(A) result(res)  
 </h3></div>
     <div class="card-body">
           
-  <p>Return an n x n identity matrix</p>
+  <p>Returns the Frobenius norm for a matrix A</p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -903,7 +760,117 @@
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~38"></span>
+              <span class="anchor" id="variable-a~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>A</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=dp)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-norm_frob_c"></span> <h3>public pure function <a href='../proc/norm_frob_c.html'>norm_frob_c</a>(A) result(res)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Returns the Frobenius norm for a matrix A</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~4"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>A</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=dp)</small>
+    </h4>
+    
+
+    </div>
+  </div>
+
+        </section>
+        <br>
+
+        <section>
+          <h2>Subroutines</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-realloc_1d_real"></span> <h3>public pure subroutine <a href='../proc/realloc_1d_real.html'>realloc_1d_real</a>(arr, n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-arr"></span>
+              real(kind=dp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>arr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~31"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -919,22 +886,207 @@
     </tbody>
   </table>
 
-    <h4>
-    Return Value
-    <small>integer, (n,n)</small>
-    </h4>
-    
 
     </div>
   </div>
 
-        </section>
-        <br>
-
-        <section>
-          <h2>Subroutines</h2>
               <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-sort_index"></span> <h3>public pure module subroutine <a href='../proc/sort_index.html'>sort_index</a>(vals, idx)  
+    <div class="card-header codesum"><span class="anchor" id="proc-realloc_1d_cmplx"></span> <h3>public pure subroutine <a href='../proc/realloc_1d_cmplx.html'>realloc_1d_cmplx</a>(arr, n)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-arr~2"></span>
+              complex(kind=dp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              allocatable
+            </td>
+            <td>::</td>
+            <td><strong>arr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~32"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-size_check_1d"></span> <h3>public pure subroutine <a href='../proc/size_check_1d.html'>size_check_1d</a>(arr, larr, name)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Check that the size of the array arr is of length larr</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-arr~3"></span>
+              class(*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>arr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-larr"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>larr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-name"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>name</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-size_check_2d"></span> <h3>public pure subroutine <a href='../proc/size_check_2d.html'>size_check_2d</a>(arr, larr, name)  
+</h3></div>
+    <div class="card-body">
+          
+  <p>Check that the size of the array arr is of length larr</p>
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-arr~4"></span>
+              class(*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>arr</strong>(:,:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-larr~2"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>larr</strong>(:)</td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-name~2"></span>
+              character(len=*),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>name</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-sort_index"></span> <h3>public pure subroutine <a href='../proc/sort_index.html'>sort_index</a>(vals, idx)  
 </h3></div>
     <div class="card-body">
           

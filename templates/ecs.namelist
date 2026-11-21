@@ -13,21 +13,39 @@
   R0 = <<R0>>
   theta = <<THETA>>
 
+  ! -- evaluation grid bounds (omitted -> default to the input-grid endpoints)
   ! rmin   = ...
   ! rmax   = ...
 
+  ! -- evaluation grid from a file, one R per line. Replaces nR_wf/rmin/rmax
+  ! rgrid_input_file = "..."
+
+  ! -- B-spline box (omitted -> ends of potential grid)
+  ! box_rmin = ...
+  ! box_rmax = ...
+
+  ! -- optional: log-derivative boundary conditions [1/runits_in]
+  !    ψ'/ψ = bl at Rmin, ψ'/ψ = -br at Rmax
+  ! bl = ...
+  ! br = ...
+
   ! -- files
   potential_input_file = "example/V.dat"
-  energies_output_file = "output/ecs_R0<<R0>>_theta<<THETA>>.energies.dat"
-  wfs_output_file      = "output/ecs_R0<<R0>>_theta<<THETA>>.wfs.dat"
+  energies_output_file = "<<OUTDIR>>/ecs_R0<<R0>>_theta<<THETA>>.energies.dat"
+  wfs_output_file      = "<<OUTDIR>>/ecs_R0<<R0>>_theta<<THETA>>.wfs.dat"
+
+  ! -- optional outputs (atomic units)
+  ! dwfs_output_file  = "<<OUTDIR>>/ecs_R0<<R0>>_theta<<THETA>>.dwfs.dat"   ! ψ'(R)
+  ! edges_output_file = "<<OUTDIR>>/ecs_R0<<R0>>_theta<<THETA>>.edges.dat"  ! ψ, ψ' at the box edges
+  ! basis_output_file = "<<OUTDIR>>/ecs_R0<<R0>>_theta<<THETA>>.basis.dat"  ! knots and B-spline coefficients
 
   ! -- input units
-  runits_in  = "bohr"      ! R column units (bohr, au, ang)
-  eunits_in  = "hartree"   ! V column units (hartree, au, invcm, Rydberg, eV )
-  munits_in  = "amu"       ! redmass units (au, amu)
+  runits_in  = "bohr"      ! R column units
+  eunits_in  = "hartree"   ! V column units
+  munits_in  = "amu"       ! redmass units
 
   ! -- output units
-  runits_out = "bohr"      ! (bohr, au, ang)
-  eunits_out = "eV"        ! (hartree, au, invcm, Rydberg, eV)
-  bunits_out = "invcm"     ! (hartree, au, invcm, MHz)
+  runits_out = "bohr"
+  eunits_out = "eV"
+  bunits_out = "invcm"
 /

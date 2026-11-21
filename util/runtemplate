@@ -1,11 +1,12 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
+# -- Run SEECS several times for one template namelist, looping over the ECS
+# scaling radius R0 and scaling angle THETA
 
-PROGRAM="${0:t}"
+PROGRAM="${0##*/}"
 
-# -- build a numeric sequence
+# -- build a numeric sequence: start, stop, step
 seqf(){
-  local start="$1" stop="$2" step="$3"
-  seq -s ' ' "$start" "$step" "$stop"
+  LC_ALL=C seq -s ' ' "$1" "$3" "$2"
 }
 
 R0I=${R0I:-6.0}
@@ -16,7 +17,9 @@ THETAF=${THETAF:-30}
 DTHETA=${DTHETA:-2}
 R0VALS=${R0VALS:-$(seqf "$R0I" "$R0F" "$DR0")}
 THETAVALS=${THETAVALS:-$(seqf "$THETAI" "$THETAF" "$DTHETA")}
-SEECS=${SEECS:-fpm run --}
+SEECS=${SEECS:-seecs}
+# SEECS=${SEECS:-fpm run --profile release --}
+# SEECS=${SEECS:-fpm run --}
 OUTDIR=${OUTDIR:-output}
 
 usage() {
@@ -26,8 +29,10 @@ $PROGRAM
     Helper script to do several ECS runs of SEECS using multiple
     scaling radii R0 and scaling angles THETA
 
-USAGE: $PROGNAME template.namelist [--help]
+USAGE: $PROGRAM example/ecs.template.namelist [-h|--help]
 
+    The template is a SEECS namelist containing the markers <<R0>> and <<THETA>>, and
+    optionally <<OUTDIR>>. These are replaced for each run.
     Uses environmental variables to determine the values of R0 and THETA.
 
 VARIABLES
@@ -43,7 +48,7 @@ VARIABLES
     THETAVALS: space-separated scaling angle values, given by default by the above THETA values
 
     SEECS:     the command used to run SEECS
-    OUTDIR:    output directory
+    OUTDIR:    output directory, created if missing. Replaces <<OUTDIR>>
 
 EXAMPLES
 
@@ -51,7 +56,7 @@ EXAMPLES
 
         R0VALS=6.0 THETAI=12 THETAF=38 DTHETA=4 ./$PROGRAM template.namelist
 
-    Explicit R0 range, THETA range
+    Explicit R0 values, THETA range
 
         R0VALS="6.0 6.25 7.0" THETAI=12 THETAF=38 DTHETA=4 ./$PROGRAM template.namelist
 
@@ -72,27 +77,47 @@ help
 }
 
 die() {
-  message="$1"
-  usage
-  print -u2 -- "ERROR: $message"
+  usage >&2
+  echo "-- ERROR: $1" >&2
   exit 1
 }
 
-(( $# )) || die "Must supply a template"
-zmodload zsh/zutil || die "Could not load zsh/zutil" # for zparseopts
-zparseopts -D -E -F h=help -help=help
-(( $#help )) && {usage ; exit 0;}
+template=""
+for arg in "$@" ; do
+  case "$arg" in
+    -h|--help) usage; exit 0 ;;
+    -*) die "Unrecognized option $arg" ;;
+    *)
+      [[ -z "$template" ]] || die "Only one template at a time, please."
+      template="$arg" ;;
+  esac
+done
 
-template="$1"
-[[ -f "$template" ]] || die "Template $template must be a valid file"
+[[ -n "$template" ]] || die 'Please supply a template !'
+[[ -f "$template" ]] || die "Template $template must be a valid file \!"
 
-tmp="$(mktemp)"
-for R0 in ${=R0VALS} ; do
-  for THETA in ${=THETAVALS} ; do
-    sed "s/<<R0>>/$R0/g" "$template" > "$tmp"
-    sed "s/<<THETA>>/$THETA/g" -i "$tmp"
-    ${=SEECS} < "$tmp"
+mkdir -p "$OUTDIR" || die "Failed to create directory $OUTDIR"
+read -r -a cmd        <<< "$SEECS"
+read -r -a r0_vals   <<< "$R0VALS"
+read -r -a theta_vals <<< "$THETAVALS"
+
+tmp="$(mktemp)" || die 'Could not make a temporary file !'
+trap 'rm -f "$tmp"' EXIT
+
+grep '<<R0>>'    "$template" >/dev/null  || die "Could not find target <<R0>> in $template"
+grep '<<THETA>>' "$template" >/dev/null  || die "Could not find target <<THETA>> in $template"
+
+nfail=0
+for R0 in "${r0_vals[@]}" ; do
+  for THETA in "${theta_vals[@]}" ; do
+    sed -e "s|<<R0>>|$R0|g" -e "s|<<THETA>>|$THETA|g" -e "s|<<OUTDIR>>|$OUTDIR|g" "$template" > "$tmp"
+    "${cmd[@]}" < "$tmp" && continue
+    echo "-- WARN: run failed for R0 = $R0, THETA = $THETA" >&2
+    nfail=$((nfail + 1))
   done
 done
 
-rm "$tmp"
+(( nfail == 0 )) && exit 0
+
+echo "-- ERROR: $nfail run(s) failed" >&2
+exit 1

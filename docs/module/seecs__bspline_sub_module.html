@@ -96,7 +96,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="55.8% of total for modules and submodules.">2476 statements</a>
+                 title="52.8% of total for modules and submodules.">2477 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -188,6 +188,8 @@
       </a>
       <div id="funcs-0" class="collapse">
         <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-check_value">check_value</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-get_temp_x_for_extrap">get_temp_x_for_extrap</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-get_status_message">get_status_message</a>
         </div>
       </div>
@@ -200,6 +202,11 @@
       </a>
       <div id="subs-0" class="collapse">
         <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1ink_default">db1ink_default</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1ink_alt">db1ink_alt</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1ink_alt_2">db1ink_alt_2</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1val_default">db1val_default</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1val_alt">db1val_alt</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1sqad">db1sqad</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db1fqad">db1fqad</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db2ink">db2ink</a>
@@ -212,8 +219,20 @@
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db5val">db5val</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db6ink">db6ink</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-db6val">db6val</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-check_inputs">check_inputs</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbknot">dbknot</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbtpcf">dbtpcf</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbintk">dbintk</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbnfac">dbnfac</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbnslv">dbnslv</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbspvn">dbspvn</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbvalu">dbvalu</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dintrv">dintrv</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbint4">dbint4</a>
             <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbspvd">dbspvd</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbsqad">dbsqad</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbfqad">dbfqad</a>
+            <a class="list-group-item" href="../module/seecs__bspline_sub_module.html#proc-dbsgq8">dbsgq8</a>
         </div>
       </div>
     </div>
@@ -308,8 +327,8 @@
         <ul class="list-group list-group-flush">
             <li class="list-group-item">
               <ul class="list-inline">
-                  <li class="list-inline-item"><a href='seecs__bspline_kinds_module.html'>seecs__bspline_kinds_module</a></li>
                   <li class="list-inline-item"><a href='http://fortranwiki.org/fortran/show/iso_fortran_env'>iso_fortran_env</a></li>
+                  <li class="list-inline-item"><a href='seecs__bspline_kinds_module.html'>seecs__bspline_kinds_module</a></li>
               </ul>
             </li>
         </ul>
@@ -505,9 +524,158 @@ parameter
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure subroutine db1ink_default(x, nx, fcn, kx, iknot, tx, bcoef, iflag)  
+    public pure subroutine <a href='../proc/db1ink_default.html'>db1ink_default</a>(x, nx, fcn, kx, iknot, tx, bcoef, iflag)  
 
     </h3>
+    
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p><code>(nx)</code> array of <script type="math/tex">x</script> abcissae. Must be strictly increasing.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+<p>Number of <script type="math/tex">x</script> abcissae</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fcn"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fcn</strong></td>
+            <td>
+<p><code>(nx)</code> array of function values to interpolate. <code>fcn(i)</code> should
+contain the function value at the point <code>x(i)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>The order of spline pieces in <script type="math/tex">x</script>
+( <script type="math/tex"> 2 \le k_x < n_x </script> )
+(order = polynomial degree + 1)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iknot"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iknot</strong></td>
+            <td>
+<p>knot sequence flag:</p><a href="../proc/db1ink_default.html#variable-iknot" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+<p>The <code>(nx+kx)</code> knots in the <script type="math/tex">x</script> direction
+for the spline interpolant:</p><a href="../proc/db1ink_default.html#variable-tx" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p><code>(nx)</code> array of coefficients of the b-spline interpolant.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/db1ink_default.html#variable-iflag" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+          </li>
+          <li class="list-group-item">
+                <h3>
+    public pure subroutine <a href='../proc/db1ink_alt.html'>db1ink_alt</a>(x, nx, fcn, kx, ibcl, ibcr, fbcl, fbcr, kntopt, tx, bcoef, iflag)  
+
+    </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -533,12 +701,14 @@ parameter
             <td>::</td>
             <td><strong>x</strong></td>
             <td>
-                <p><code>(nx)</code> array of <script type="math/tex">x</script> abcissae. Must be strictly increasing.</p>
+<p>
+<script type="math/tex">x</script> vector of abscissae of length <code>nx</code>, distinct
+and in increasing order</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-nx"></span>
+              <span class="anchor" id="variable-nx~2"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -548,12 +718,13 @@ parameter
             <td>::</td>
             <td><strong>nx</strong></td>
             <td>
-                <p>Number of <script type="math/tex">x</script> abcissae</p>
+<p>number of data points, <script type="math/tex"> n_x \ge 2 </script>
+</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-fcn"></span>
+              <span class="anchor" id="variable-fcn~2"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -563,8 +734,8 @@ parameter
             <td>::</td>
             <td><strong>fcn</strong></td>
             <td>
-                <p><code>(nx)</code> array of function values to interpolate. <code>fcn(i)</code> should
-contain the function value at the point <code>x(i)</code></p>
+<p>
+<script type="math/tex">y</script> vector of ordinates of length <code>nx</code></p>
             </td>
         </tr>
         <tr>
@@ -579,14 +750,12 @@ contain the function value at the point <code>x(i)</code></p>
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>The order of spline pieces in <script type="math/tex">x</script>
-( <script type="math/tex"> 2 \le k_x < n_x </script> )
-(order = polynomial degree + 1)</p>
+<p>spline order (Currently, this must be <code>4</code>)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iknot"></span>
+              <span class="anchor" id="variable-ibcl"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -594,39 +763,89 @@ contain the function value at the point <code>x(i)</code></p>
               
             </td>
             <td>::</td>
-            <td><strong>iknot</strong></td>
+            <td><strong>ibcl</strong></td>
             <td>
-                <p>knot sequence flag:</p>
-<ul>
-<li>0 = knot sequence chosen by <a href="../interface/db1ink.html">db1ink</a>.</li>
-<li>1 = knot sequence chosen by user.</li>
-</ul>
+<p>selection parameter for left boundary condition:</p><a href="../proc/db1ink_alt.html#variable-ibcl" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-tx"></span>
+              <span class="anchor" id="variable-ibcr"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcr</strong></td>
+            <td>
+<p>selection parameter for right boundary condition:</p><a href="../proc/db1ink_alt.html#variable-ibcr" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcl"></span>
               real(kind=wp),
             </td>
-<td>intent(inout),</td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcl</strong></td>
+            <td>
+<p>left boundary values governed by <code>ibcl</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcr"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcr</strong></td>
+            <td>
+<p>right boundary values governed by <code>ibcr</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kntopt"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kntopt</strong></td>
+            <td>
+<p>knot selection parameter:</p><a href="../proc/db1ink_alt.html#variable-kntopt" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
               <td></td>            <td>
               dimension(:)
             </td>
             <td>::</td>
             <td><strong>tx</strong></td>
             <td>
-                <p>The <code>(nx+kx)</code> knots in the <script type="math/tex">x</script> direction
-for the spline interpolant:</p>
-<ul>
-<li>If <code>iknot=0</code> these are chosen by <a href="../interface/db1ink.html">db1ink</a>.</li>
-<li>If <code>iknot=1</code> these are specified by the user.</li>
-</ul>
-<p>Must be non-decreasing.</p>
+<p>knot array of length <code>nx+6</code></p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bcoef"></span>
+              <span class="anchor" id="variable-bcoef~2"></span>
               real(kind=wp),
             </td>
 <td>intent(out),</td>
@@ -636,12 +855,12 @@ for the spline interpolant:</p>
             <td>::</td>
             <td><strong>bcoef</strong></td>
             <td>
-                <p><code>(nx)</code> array of coefficients of the b-spline interpolant.</p>
+<p>b spline coefficient array of length <code>nx+2</code></p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-iflag"></span>
+              <span class="anchor" id="variable-iflag~2"></span>
               integer(kind=ip),
             </td>
 <td>intent(out)</td>
@@ -651,23 +870,7 @@ for the spline interpolant:</p>
             <td>::</td>
             <td><strong>iflag</strong></td>
             <td>
-                <p>status flag:</p>
-<ul>
-<li>0 = successful execution.</li>
-<li>2 = <code>iknot</code> out of range.</li>
-<li>3 = <code>nx</code> out of range.</li>
-<li>4 = <code>kx</code> out of range.</li>
-<li>5 = <code>x</code> not strictly increasing.</li>
-<li>6 = <code>tx</code> not non-decreasing.</li>
-<li>700 = <code>size(x)</code> <script type="math/tex"> \ne </script>
-<code>size(fcn,1)</code>.</li>
-<li>706 = <code>size(x)</code> <script type="math/tex"> \ne </script>
-<code>nx</code>.</li>
-<li>712 = <code>size(tx)</code> <script type="math/tex"> \ne </script>
-<code>nx+kx</code>.</li>
-<li>800 = <code>size(x)</code> <script type="math/tex"> \ne </script>
-<code>size(bcoef,1)</code>.</li>
-</ul>
+<p>status flag:</p><a href="../proc/db1ink_alt.html#variable-iflag~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
     </tbody>
@@ -677,9 +880,10 @@ for the spline interpolant:</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure subroutine db1ink_alt(x, nx, fcn, kx, ibcl, ibcr, fbcl, fbcr, kntopt, tx, bcoef, iflag)  
+    public pure subroutine <a href='../proc/db1ink_alt_2.html'>db1ink_alt_2</a>(x, nx, fcn, kx, ibcl, ibcr, fbcl, fbcr, tleft, tright, tx, bcoef, iflag)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -705,232 +909,7 @@ for the spline interpolant:</p>
             <td>::</td>
             <td><strong>x</strong></td>
             <td>
-                <p>
-<script type="math/tex">x</script> vector of abscissae of length <code>nx</code>, distinct
-and in increasing order</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-nx~2"></span>
-              integer(kind=ip),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>nx</strong></td>
-            <td>
-                <p>number of data points, <script type="math/tex"> n_x \ge 2 </script>
-</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-fcn~2"></span>
-              real(kind=wp),
-            </td>
-<td>intent(in),</td>
-              <td></td>            <td>
-              dimension(:)
-            </td>
-            <td>::</td>
-            <td><strong>fcn</strong></td>
-            <td>
-                <p>
-<script type="math/tex">y</script> vector of ordinates of length <code>nx</code></p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kx~3"></span>
-              integer(kind=ip),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kx</strong></td>
-            <td>
-                <p>spline order (Currently, this must be <code>4</code>)</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ibcl"></span>
-              integer(kind=ip),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ibcl</strong></td>
-            <td>
-                <p>selection parameter for left boundary condition:</p>
-<ul>
-<li><code>ibcl = 1</code> constrain the first derivative at <code>x(1)</code> to <code>fbcl</code></li>
-<li><code>ibcl = 2</code> constrain the second derivative at <code>x(1)</code> to <code>fbcl</code></li>
-</ul>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-ibcr"></span>
-              integer(kind=ip),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>ibcr</strong></td>
-            <td>
-                <p>selection parameter for right boundary condition:</p>
-<ul>
-<li><code>ibcr = 1</code> constrain first derivative at <code>x(nx)</code> to <code>fbcr</code></li>
-<li><code>ibcr = 2</code> constrain second derivative at <code>x(nx)</code> to <code>fbcr</code></li>
-</ul>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-fbcl"></span>
-              real(kind=wp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>fbcl</strong></td>
-            <td>
-                <p>left boundary values governed by <code>ibcl</code></p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-fbcr"></span>
-              real(kind=wp),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>fbcr</strong></td>
-            <td>
-                <p>right boundary values governed by <code>ibcr</code></p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-kntopt"></span>
-              integer(kind=ip),
-            </td>
-<td>intent(in)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>kntopt</strong></td>
-            <td>
-                <p>knot selection parameter:</p>
-<ul>
-<li><code>kntopt = 1</code> sets knot multiplicity at <code>t(4)</code> and
-  <code>t(nx+3)</code> to 4</li>
-<li><code>kntopt = 2</code> sets a symmetric placement of knots
-  about <code>t(4)</code> and <code>t(nx+3)</code></li>
-</ul>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-tx~2"></span>
-              real(kind=wp),
-            </td>
-<td>intent(out),</td>
-              <td></td>            <td>
-              dimension(:)
-            </td>
-            <td>::</td>
-            <td><strong>tx</strong></td>
-            <td>
-                <p>knot array of length <code>nx+6</code></p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-bcoef~2"></span>
-              real(kind=wp),
-            </td>
-<td>intent(out),</td>
-              <td></td>            <td>
-              dimension(:)
-            </td>
-            <td>::</td>
-            <td><strong>bcoef</strong></td>
-            <td>
-                <p>b spline coefficient array of length <code>nx+2</code></p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-iflag~2"></span>
-              integer(kind=ip),
-            </td>
-<td>intent(out)</td>
-              <td></td>            <td>
-              
-            </td>
-            <td>::</td>
-            <td><strong>iflag</strong></td>
-            <td>
-                <p>status flag:</p>
-<ul>
-<li>0: no errors</li>
-<li>806: <a>dbint4</a> can only be used when <code>k=4</code></li>
-</ul>
-            </td>
-        </tr>
-    </tbody>
-  </table>
-
-
-          </li>
-          <li class="list-group-item">
-                <h3>
-    private pure subroutine db1ink_alt_2(x, nx, fcn, kx, ibcl, ibcr, fbcl, fbcr, tleft, tright, tx, bcoef, iflag)  
-
-    </h3>
-  
-
-  <h4>Arguments</h4>
-      <table class="table table-striped varlist">
-    <thead>
-      <tr>
-        <th scope="col">Type</th>
-<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
-        <th scope="col"></th>
-        <th scope="col">Name</th>
-        <th scope="col"></th>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-              <span class="anchor" id="variable-x~5"></span>
-              real(kind=wp),
-            </td>
-<td>intent(in),</td>
-              <td></td>            <td>
-              dimension(:)
-            </td>
-            <td>::</td>
-            <td><strong>x</strong></td>
-            <td>
-                <p>
+<p>
 <script type="math/tex">x</script> vector of abscissae of length <code>nx</code>, distinct
 and in increasing order</p>
             </td>
@@ -947,7 +926,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>nx</strong></td>
             <td>
-                <p>number of data points, <script type="math/tex"> n_x \ge 2 </script>
+<p>number of data points, <script type="math/tex"> n_x \ge 2 </script>
 </p>
             </td>
         </tr>
@@ -963,13 +942,13 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>fcn</strong></td>
             <td>
-                <p>
+<p>
 <script type="math/tex">y</script> vector of ordinates of length <code>nx</code></p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~4"></span>
+              <span class="anchor" id="variable-kx~3"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -979,7 +958,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>spline order (Currently, this must be <code>4</code>)</p>
+<p>spline order (Currently, this must be <code>4</code>)</p>
             </td>
         </tr>
         <tr>
@@ -994,11 +973,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>ibcl</strong></td>
             <td>
-                <p>selection parameter for left boundary condition:</p>
-<ul>
-<li><code>ibcl = 1</code> constrain the first derivative at <code>x(1)</code> to <code>fbcl</code></li>
-<li><code>ibcl = 2</code> constrain the second derivative at <code>x(1)</code> to <code>fbcl</code></li>
-</ul>
+<p>selection parameter for left boundary condition:</p><a href="../proc/db1ink_alt_2.html#variable-ibcl~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
@@ -1013,11 +988,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>ibcr</strong></td>
             <td>
-                <p>selection parameter for right boundary condition:</p>
-<ul>
-<li><code>ibcr = 1</code> constrain first derivative at <code>x(nx)</code> to <code>fbcr</code></li>
-<li><code>ibcr = 2</code> constrain second derivative at <code>x(nx)</code> to <code>fbcr</code></li>
-</ul>
+<p>selection parameter for right boundary condition:</p><a href="../proc/db1ink_alt_2.html#variable-ibcr~2" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
@@ -1032,7 +1003,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>fbcl</strong></td>
             <td>
-                <p>left boundary values governed by <code>ibcl</code></p>
+<p>left boundary values governed by <code>ibcl</code></p>
             </td>
         </tr>
         <tr>
@@ -1047,7 +1018,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>fbcr</strong></td>
             <td>
-                <p>right boundary values governed by <code>ibcr</code></p>
+<p>right boundary values governed by <code>ibcr</code></p>
             </td>
         </tr>
         <tr>
@@ -1062,7 +1033,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>tleft</strong></td>
             <td>
-                <p><code>t(1:3)</code> in increasing order supplied by the user.</p>
+<p><code>t(1:3)</code> in increasing order supplied by the user.</p>
             </td>
         </tr>
         <tr>
@@ -1077,7 +1048,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>tright</strong></td>
             <td>
-                <p><code>t(nx+4:nx+6)</code> in increasing order supplied by the user.</p>
+<p><code>t(nx+4:nx+6)</code> in increasing order supplied by the user.</p>
             </td>
         </tr>
         <tr>
@@ -1092,7 +1063,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>tx</strong></td>
             <td>
-                <p>knot array of length <code>nx+6</code></p>
+<p>knot array of length <code>nx+6</code></p>
             </td>
         </tr>
         <tr>
@@ -1107,7 +1078,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>bcoef</strong></td>
             <td>
-                <p>b spline coefficient array of length <code>nx+2</code></p>
+<p>b spline coefficient array of length <code>nx+2</code></p>
             </td>
         </tr>
         <tr>
@@ -1122,11 +1093,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>iflag</strong></td>
             <td>
-                <p>status flag:</p>
-<ul>
-<li>0: no errors</li>
-<li>806: <a>dbint4</a> can only be used when k=4</li>
-</ul>
+<p>status flag:</p><a href="../proc/db1ink_alt_2.html#variable-iflag~3" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
     </tbody>
@@ -1149,9 +1116,10 @@ and in increasing order</p>
     <ul class="list-group">
           <li class="list-group-item">
                 <h3>
-    private pure subroutine db1val_default(xval, idx, tx, nx, kx, bcoef, f, iflag, inbvx, w0, extrap)  
+    public pure subroutine <a href='../proc/db1val_default.html'>db1val_default</a>(xval, idx, tx, nx, kx, bcoef, f, iflag, inbvx, w0, extrap)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -1177,7 +1145,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>xval</strong></td>
             <td>
-                <p>
+<p>
 <script type="math/tex">x</script> coordinate of evaluation point.</p>
             </td>
         </tr>
@@ -1193,7 +1161,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>idx</strong></td>
             <td>
-                <p>
+<p>
 <script type="math/tex">x</script> derivative of piecewise polynomial to evaluate.</p>
             </td>
         </tr>
@@ -1209,7 +1177,7 @@ and in increasing order</p>
             <td>::</td>
             <td><strong>tx</strong></td>
             <td>
-                <p>sequence of knots defining the piecewise polynomial
+<p>sequence of knots defining the piecewise polynomial
 in the <script type="math/tex">x</script> direction. (same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
             </td>
         </tr>
@@ -1225,13 +1193,13 @@ in the <script type="math/tex">x</script> direction. (same as in last call to <a
             <td>::</td>
             <td><strong>nx</strong></td>
             <td>
-                <p>the number of interpolation points in <script type="math/tex">x</script>.
+<p>the number of interpolation points in <script type="math/tex">x</script>.
 (same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~5"></span>
+              <span class="anchor" id="variable-kx~4"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -1241,7 +1209,7 @@ in the <script type="math/tex">x</script> direction. (same as in last call to <a
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>order of polynomial pieces in <script type="math/tex">x</script>.
+<p>order of polynomial pieces in <script type="math/tex">x</script>.
 (same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
             </td>
         </tr>
@@ -1257,7 +1225,7 @@ in the <script type="math/tex">x</script> direction. (same as in last call to <a
             <td>::</td>
             <td><strong>bcoef</strong></td>
             <td>
-                <p>the b-spline coefficients computed by <a href="../interface/db1ink.html">db1ink</a>.</p>
+<p>the b-spline coefficients computed by <a href="../interface/db1ink.html">db1ink</a>.</p>
             </td>
         </tr>
         <tr>
@@ -1272,7 +1240,7 @@ in the <script type="math/tex">x</script> direction. (same as in last call to <a
             <td>::</td>
             <td><strong>f</strong></td>
             <td>
-                <p>interpolated value</p>
+<p>interpolated value</p>
             </td>
         </tr>
         <tr>
@@ -1287,13 +1255,7 @@ in the <script type="math/tex">x</script> direction. (same as in last call to <a
             <td>::</td>
             <td><strong>iflag</strong></td>
             <td>
-                <p>status flag:</p>
-<ul>
-<li>
-<script type="math/tex"> = 0 </script>   : no errors</li>
-<li>
-<script type="math/tex"> \ne 0 </script> : error</li>
-</ul>
+<p>status flag:</p><a href="../proc/db1val_default.html#variable-iflag~4" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
@@ -1308,7 +1270,7 @@ in the <script type="math/tex">x</script> direction. (same as in last call to <a
             <td>::</td>
             <td><strong>inbvx</strong></td>
             <td>
-                <p>initialization parameter which must be set
+<p>initialization parameter which must be set
 to 1 the first time this routine is called,
 and must not be changed by the user.</p>
             </td>
@@ -1325,7 +1287,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>w0</strong></td>
             <td>
-                <p>work array</p>
+<p>work array</p>
             </td>
         </tr>
         <tr>
@@ -1340,7 +1302,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>extrap</strong></td>
             <td>
-                <p>if extrapolation is allowed
+<p>if extrapolation is allowed
 (if not present, default is False)</p>
             </td>
         </tr>
@@ -1351,9 +1313,10 @@ and must not be changed by the user.</p>
           </li>
           <li class="list-group-item">
                 <h3>
-    private pure subroutine db1val_alt(xval, idx, tx, nx, n, kx, bcoef, f, iflag, inbvx, w0, extrap)  
+    public pure subroutine <a href='../proc/db1val_alt.html'>db1val_alt</a>(xval, idx, tx, nx, n, kx, bcoef, f, iflag, inbvx, w0, extrap)  
 
     </h3>
+    
   
 
   <h4>Arguments</h4>
@@ -1379,7 +1342,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>xval</strong></td>
             <td>
-                <p>
+<p>
 <script type="math/tex">x</script> coordinate of evaluation point.</p>
             </td>
         </tr>
@@ -1395,7 +1358,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>idx</strong></td>
             <td>
-                <p>
+<p>
 <script type="math/tex">x</script> derivative of piecewise polynomial to evaluate.</p>
             </td>
         </tr>
@@ -1411,7 +1374,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>tx</strong></td>
             <td>
-                <p>sequence of knots defining the piecewise polynomial
+<p>sequence of knots defining the piecewise polynomial
 in the <script type="math/tex">x</script> direction.</p>
             </td>
         </tr>
@@ -1427,12 +1390,12 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>nx</strong></td>
             <td>
-                <p>the number of interpolation points in <script type="math/tex">x</script>.</p>
+<p>the number of interpolation points in <script type="math/tex">x</script>.</p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-n~19"></span>
+              <span class="anchor" id="variable-n~3"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -1442,12 +1405,12 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>n</strong></td>
             <td>
-                <p>length of <code>bcoef</code>: <code>nx+2</code></p>
+<p>length of <code>bcoef</code>: <code>nx+2</code></p>
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~6"></span>
+              <span class="anchor" id="variable-kx~5"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -1457,7 +1420,7 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>kx</strong></td>
             <td>
-                <p>order of polynomial pieces in <script type="math/tex">x</script>.
+<p>order of polynomial pieces in <script type="math/tex">x</script>.
 (same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
             </td>
         </tr>
@@ -1473,7 +1436,7 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>bcoef</strong></td>
             <td>
-                <p>the b-spline coefficients computed by <a href="../interface/db1ink.html">db1ink</a>.</p>
+<p>the b-spline coefficients computed by <a href="../interface/db1ink.html">db1ink</a>.</p>
             </td>
         </tr>
         <tr>
@@ -1488,7 +1451,7 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>f</strong></td>
             <td>
-                <p>interpolated value</p>
+<p>interpolated value</p>
             </td>
         </tr>
         <tr>
@@ -1503,13 +1466,7 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>iflag</strong></td>
             <td>
-                <p>status flag:</p>
-<ul>
-<li>
-<script type="math/tex"> = 0 </script>   : no errors</li>
-<li>
-<script type="math/tex"> \ne 0 </script> : error</li>
-</ul>
+<p>status flag:</p><a href="../proc/db1val_alt.html#variable-iflag~5" class="pull-right"><emph>Read more&hellip;</emph></a>
             </td>
         </tr>
         <tr>
@@ -1524,7 +1481,7 @@ in the <script type="math/tex">x</script> direction.</p>
             <td>::</td>
             <td><strong>inbvx</strong></td>
             <td>
-                <p>initialization parameter which must be set
+<p>initialization parameter which must be set
 to 1 the first time this routine is called,
 and must not be changed by the user.</p>
             </td>
@@ -1541,7 +1498,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>w0</strong></td>
             <td>
-                <p>work array</p>
+<p>work array</p>
             </td>
         </tr>
         <tr>
@@ -1556,7 +1513,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>extrap</strong></td>
             <td>
-                <p>if extrapolation is allowed
+<p>if extrapolation is allowed
 (if not present, default is False)</p>
             </td>
         </tr>
@@ -1583,7 +1540,7 @@ and must not be changed by the user.</p>
     public  function b1fqad_func(x) result(f)  
 
     </h3>
-  <p>interface for the input function in <a>dbfqad</a></p>
+  <p>interface for the input function in <a href="../proc/dbfqad.html">dbfqad</a></p>
 
   <h4>Arguments</h4>
       <table class="table table-striped varlist">
@@ -1598,7 +1555,7 @@ and must not be changed by the user.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~2"></span>
+              <span class="anchor" id="variable-x"></span>
               real(kind=wp),
             </td>
 <td>intent(in)</td>
@@ -1630,6 +1587,189 @@ and must not be changed by the user.</p>
 
         <section>
           <h2>Functions</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-check_value"></span> <h3>public pure function <a href='../proc/check_value.html'>check_value</a>(x, t, i, extrap) result(iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~10"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>the value to check</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>the knot vector</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-i~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>i</strong></td>
+            <td>
+<p>1=x, 2=y, 3=z, 4=q, 5=r, 6=s</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-extrap~8"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>extrap</strong></td>
+            <td>
+<p>if extrapolation is allowed
+(if not present, default is False)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>integer(kind=ip)</small>
+    </h4>
+    <p>returns 0 if value is OK, otherwise returns <code>600+i</code></p>
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-get_temp_x_for_extrap"></span> <h3>public pure function <a href='../proc/get_temp_x_for_extrap.html'>get_temp_x_for_extrap</a>(x, tmin, tmax, extrap) result(xt)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~25"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>variable value</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tmin"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tmin</strong></td>
+            <td>
+<p>first knot vector element for b-splines</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tmax"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tmax</strong></td>
+            <td>
+<p>last knot vector element for b-splines</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-extrap~11"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>extrap</strong></td>
+            <td>
+<p>if extrapolation is allowed
+(if not present, default is False)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h4>
+    Return Value
+    <small>real(kind=wp)</small>
+    </h4>
+    <p>The value returned (it will either
+be <code>tmin</code>, <code>x</code>, or <code>tmax</code>)</p>
+
+    </div>
+  </div>
+
               <div class="card">
     <div class="card-header codesum"><span class="anchor" id="proc-get_status_message"></span> <h3>public pure function <a href='../proc/get_status_message.html'>get_status_message</a>(iflag) result(msg)  
 </h3></div>
@@ -1680,6 +1820,998 @@ and must not be changed by the user.</p>
 
         <section>
           <h2>Subroutines</h2>
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-db1ink_default"></span> <h3>public pure subroutine <a href='../proc/db1ink_default.html'>db1ink_default</a>(x, nx, fcn, kx, iknot, tx, bcoef, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p><code>(nx)</code> array of <script type="math/tex">x</script> abcissae. Must be strictly increasing.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+<p>Number of <script type="math/tex">x</script> abcissae</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fcn"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fcn</strong></td>
+            <td>
+<p><code>(nx)</code> array of function values to interpolate. <code>fcn(i)</code> should
+contain the function value at the point <code>x(i)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>The order of spline pieces in <script type="math/tex">x</script>
+( <script type="math/tex"> 2 \le k_x < n_x </script> )
+(order = polynomial degree + 1)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iknot"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iknot</strong></td>
+            <td>
+<p>knot sequence flag:</p><a href="../proc/db1ink_default.html#variable-iknot" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+<p>The <code>(nx+kx)</code> knots in the <script type="math/tex">x</script> direction
+for the spline interpolant:</p><a href="../proc/db1ink_default.html#variable-tx" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p><code>(nx)</code> array of coefficients of the b-spline interpolant.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/db1ink_default.html#variable-iflag" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-db1ink_alt"></span> <h3>public pure subroutine <a href='../proc/db1ink_alt.html'>db1ink_alt</a>(x, nx, fcn, kx, ibcl, ibcr, fbcl, fbcr, kntopt, tx, bcoef, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>
+<script type="math/tex">x</script> vector of abscissae of length <code>nx</code>, distinct
+and in increasing order</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+<p>number of data points, <script type="math/tex"> n_x \ge 2 </script>
+</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fcn~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fcn</strong></td>
+            <td>
+<p>
+<script type="math/tex">y</script> vector of ordinates of length <code>nx</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>spline order (Currently, this must be <code>4</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcl"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcl</strong></td>
+            <td>
+<p>selection parameter for left boundary condition:</p><a href="../proc/db1ink_alt.html#variable-ibcl" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcr"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcr</strong></td>
+            <td>
+<p>selection parameter for right boundary condition:</p><a href="../proc/db1ink_alt.html#variable-ibcr" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcl"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcl</strong></td>
+            <td>
+<p>left boundary values governed by <code>ibcl</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcr"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcr</strong></td>
+            <td>
+<p>right boundary values governed by <code>ibcr</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kntopt"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kntopt</strong></td>
+            <td>
+<p>knot selection parameter:</p><a href="../proc/db1ink_alt.html#variable-kntopt" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+<p>knot array of length <code>nx+6</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>b spline coefficient array of length <code>nx+2</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/db1ink_alt.html#variable-iflag~2" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-db1ink_alt_2"></span> <h3>public pure subroutine <a href='../proc/db1ink_alt_2.html'>db1ink_alt_2</a>(x, nx, fcn, kx, ibcl, ibcr, fbcl, fbcr, tleft, tright, tx, bcoef, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>
+<script type="math/tex">x</script> vector of abscissae of length <code>nx</code>, distinct
+and in increasing order</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+<p>number of data points, <script type="math/tex"> n_x \ge 2 </script>
+</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fcn~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fcn</strong></td>
+            <td>
+<p>
+<script type="math/tex">y</script> vector of ordinates of length <code>nx</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>spline order (Currently, this must be <code>4</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcl~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcl</strong></td>
+            <td>
+<p>selection parameter for left boundary condition:</p><a href="../proc/db1ink_alt_2.html#variable-ibcl~2" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcr~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcr</strong></td>
+            <td>
+<p>selection parameter for right boundary condition:</p><a href="../proc/db1ink_alt_2.html#variable-ibcr~2" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcl~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcl</strong></td>
+            <td>
+<p>left boundary values governed by <code>ibcl</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcr~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcr</strong></td>
+            <td>
+<p>right boundary values governed by <code>ibcr</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tleft~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(3)
+            </td>
+            <td>::</td>
+            <td><strong>tleft</strong></td>
+            <td>
+<p><code>t(1:3)</code> in increasing order supplied by the user.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tright~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(3)
+            </td>
+            <td>::</td>
+            <td><strong>tright</strong></td>
+            <td>
+<p><code>t(nx+4:nx+6)</code> in increasing order supplied by the user.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+<p>knot array of length <code>nx+6</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>b spline coefficient array of length <code>nx+2</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/db1ink_alt_2.html#variable-iflag~3" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-db1val_default"></span> <h3>public pure subroutine <a href='../proc/db1val_default.html'>db1val_default</a>(xval, idx, tx, nx, kx, bcoef, f, iflag, inbvx, w0, extrap)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xval"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xval</strong></td>
+            <td>
+<p>
+<script type="math/tex">x</script> coordinate of evaluation point.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-idx"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>idx</strong></td>
+            <td>
+<p>
+<script type="math/tex">x</script> derivative of piecewise polynomial to evaluate.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(nx+kx)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+<p>sequence of knots defining the piecewise polynomial
+in the <script type="math/tex">x</script> direction. (same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx~4"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+<p>the number of interpolation points in <script type="math/tex">x</script>.
+(same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~4"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>order of polynomial pieces in <script type="math/tex">x</script>.
+(same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(nx)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>the b-spline coefficients computed by <a href="../interface/db1ink.html">db1ink</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>f</strong></td>
+            <td>
+<p>interpolated value</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~4"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/db1val_default.html#variable-iflag~4" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-inbvx"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>inbvx</strong></td>
+            <td>
+<p>initialization parameter which must be set
+to 1 the first time this routine is called,
+and must not be changed by the user.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w0"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(3_ip*kx)
+            </td>
+            <td>::</td>
+            <td><strong>w0</strong></td>
+            <td>
+<p>work array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-extrap"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>extrap</strong></td>
+            <td>
+<p>if extrapolation is allowed
+(if not present, default is False)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-db1val_alt"></span> <h3>public pure subroutine <a href='../proc/db1val_alt.html'>db1val_alt</a>(xval, idx, tx, nx, n, kx, bcoef, f, iflag, inbvx, w0, extrap)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xval~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xval</strong></td>
+            <td>
+<p>
+<script type="math/tex">x</script> coordinate of evaluation point.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-idx~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>idx</strong></td>
+            <td>
+<p>
+<script type="math/tex">x</script> derivative of piecewise polynomial to evaluate.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n+kx)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+<p>sequence of knots defining the piecewise polynomial
+in the <script type="math/tex">x</script> direction.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx~5"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+<p>the number of interpolation points in <script type="math/tex">x</script>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>length of <code>bcoef</code>: <code>nx+2</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~5"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+<p>order of polynomial pieces in <script type="math/tex">x</script>.
+(same as in last call to <a href="../interface/db1ink.html">db1ink</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>the b-spline coefficients computed by <a href="../interface/db1ink.html">db1ink</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>f</strong></td>
+            <td>
+<p>interpolated value</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~5"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/db1val_alt.html#variable-iflag~5" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-inbvx~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>inbvx</strong></td>
+            <td>
+<p>initialization parameter which must be set
+to 1 the first time this routine is called,
+and must not be changed by the user.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w0~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(3_ip*kx)
+            </td>
+            <td>::</td>
+            <td><strong>w0</strong></td>
+            <td>
+<p>work array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-extrap~2"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>extrap</strong></td>
+            <td>
+<p>if extrapolation is allowed
+(if not present, default is False)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
               <div class="card">
     <div class="card-header codesum"><span class="anchor" id="proc-db1sqad"></span> <h3>public pure subroutine <a href='../proc/db1sqad.html'>db1sqad</a>(tx, bcoef, nx, kx, x1, x2, f, iflag, w0)  
 </h3></div>
@@ -1745,7 +2877,7 @@ and must not be changed by the user.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~7"></span>
+              <span class="anchor" id="variable-kx~6"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -1830,7 +2962,7 @@ and must not be changed by the user.</p>
             <td>::</td>
             <td><strong>w0</strong></td>
             <td>
-<p>work array for <a>dbsqad</a></p>
+<p>work array for <a href="../proc/dbsqad.html">dbsqad</a></p>
             </td>
         </tr>
     </tbody>
@@ -1921,7 +3053,7 @@ integrand <code>bf(x)=fun(x)*dbvalu(tx,bcoef,nx,kx,id,x,inbv,work)</code></p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~8"></span>
+              <span class="anchor" id="variable-kx~7"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -2040,7 +3172,7 @@ the machine</p>
             <td>::</td>
             <td><strong>w0</strong></td>
             <td>
-<p>work array for <a>dbfqad</a></p>
+<p>work array for <a href="../proc/dbfqad.html">dbfqad</a></p>
             </td>
         </tr>
     </tbody>
@@ -2070,7 +3202,7 @@ the machine</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~6"></span>
+              <span class="anchor" id="variable-x~5"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -2147,7 +3279,7 @@ point (<code>x(i)</code>,<code>y(j)</code>)</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~9"></span>
+              <span class="anchor" id="variable-kx~8"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -2164,7 +3296,7 @@ point (<code>x(i)</code>,<code>y(j)</code>)</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~2"></span>
+              <span class="anchor" id="variable-ky"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -2413,7 +3545,7 @@ polynomial in the <script type="math/tex">y</script> direction.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~10"></span>
+              <span class="anchor" id="variable-kx~9"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -2429,7 +3561,7 @@ polynomial in the <script type="math/tex">y</script> direction.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~3"></span>
+              <span class="anchor" id="variable-ky~2"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -2612,7 +3744,7 @@ and must not be changed by the user.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~7"></span>
+              <span class="anchor" id="variable-x~6"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -2672,7 +3804,7 @@ and must not be changed by the user.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~2"></span>
+              <span class="anchor" id="variable-z"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -2718,7 +3850,7 @@ contain the function value at the point (<code>x(i)</code>,<code>y(j)</code>,<co
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~11"></span>
+              <span class="anchor" id="variable-kx~10"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -2735,7 +3867,7 @@ contain the function value at the point (<code>x(i)</code>,<code>y(j)</code>,<co
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~4"></span>
+              <span class="anchor" id="variable-ky~3"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -3079,7 +4211,7 @@ in the <script type="math/tex">z</script> direction. (same as in last call to <a
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~12"></span>
+              <span class="anchor" id="variable-kx~11"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -3095,7 +4227,7 @@ in the <script type="math/tex">z</script> direction. (same as in last call to <a
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~5"></span>
+              <span class="anchor" id="variable-ky~4"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -3343,7 +4475,7 @@ and must not be changed by the user.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~8"></span>
+              <span class="anchor" id="variable-x~7"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -3403,7 +4535,7 @@ and must not be changed by the user.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~3"></span>
+              <span class="anchor" id="variable-z~2"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -3480,7 +4612,7 @@ and must not be changed by the user.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~13"></span>
+              <span class="anchor" id="variable-kx~12"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -3497,7 +4629,7 @@ and must not be changed by the user.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~6"></span>
+              <span class="anchor" id="variable-ky~5"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -3943,7 +5075,7 @@ in the <script type="math/tex">q</script> direction. (same as in last call to
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~14"></span>
+              <span class="anchor" id="variable-kx~13"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -3959,7 +5091,7 @@ in the <script type="math/tex">q</script> direction. (same as in last call to
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~7"></span>
+              <span class="anchor" id="variable-ky~6"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -4272,7 +5404,7 @@ and must not be changed by the user.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~9"></span>
+              <span class="anchor" id="variable-x~8"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -4332,7 +5464,7 @@ and must not be changed by the user.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~4"></span>
+              <span class="anchor" id="variable-z~3"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -4439,7 +5571,7 @@ point (<code>x(i)</code>,<code>y(j)</code>,<code>z(k)</code>,<code>q(l)</code>,<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~15"></span>
+              <span class="anchor" id="variable-kx~14"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -4456,7 +5588,7 @@ point (<code>x(i)</code>,<code>y(j)</code>,<code>z(k)</code>,<code>q(l)</code>,<
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~8"></span>
+              <span class="anchor" id="variable-ky~7"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -5000,7 +6132,7 @@ in the <script type="math/tex">r</script> direction.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~16"></span>
+              <span class="anchor" id="variable-kx~15"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -5016,7 +6148,7 @@ in the <script type="math/tex">r</script> direction.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~9"></span>
+              <span class="anchor" id="variable-ky~8"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -5394,7 +6526,7 @@ and must not be changed by the user.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~10"></span>
+              <span class="anchor" id="variable-x~9"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -5456,7 +6588,7 @@ must be strictly increasing.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-z~5"></span>
+              <span class="anchor" id="variable-z~4"></span>
               real(kind=wp),
             </td>
 <td>intent(in),</td>
@@ -5598,7 +6730,7 @@ function value at the point
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~17"></span>
+              <span class="anchor" id="variable-kx~16"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -5615,7 +6747,7 @@ function value at the point
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~10"></span>
+              <span class="anchor" id="variable-ky~9"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -6257,7 +7389,7 @@ in the <script type="math/tex">s</script> direction.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-kx~18"></span>
+              <span class="anchor" id="variable-kx~17"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -6273,7 +7405,7 @@ in the <script type="math/tex">s</script> direction.
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-ky~11"></span>
+              <span class="anchor" id="variable-ky~10"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -6697,6 +7829,1680 @@ and must not be changed by the user.</p>
   </div>
 
               <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-check_inputs"></span> <h3>public pure subroutine <a href='../proc/check_inputs.html'>check_inputs</a>(iknot, iflag, nx, ny, nz, nq, nr, ns, kx, ky, kz, kq, kr, ks, x, y, z, q, r, s, tx, ty, tz, tq, tr, ts, f1, f2, f3, f4, f5, f6, bcoef1, bcoef2, bcoef3, bcoef4, bcoef5, bcoef6, alt, status_ok)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iknot~7"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iknot</strong></td>
+            <td>
+<p>= 0 if the <code>INK</code> routine is computing the knots.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~19"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nx~18"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ny~11"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ny</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nz~9"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nz</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nq~7"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nq</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nr~5"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ns~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ns</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~18"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ky~11"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ky</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kz~9"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kz</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kq~7"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kq</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kr~5"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ks~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ks</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~11"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-y~6"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>y</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-z~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>z</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-q~7"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>q</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-r~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>r</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-s~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>s</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tx~18"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tx</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ty~11"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>ty</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tz~9"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tz</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tq~7"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tq</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tr~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tr</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ts~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>ts</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f1"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>f1</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:)
+            </td>
+            <td>::</td>
+            <td><strong>f2</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>f3</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>f4</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>f5</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f6"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:,:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>f6</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef1"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef1</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef2</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef3</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef4</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef5</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef6"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td>optional,</td>            <td>
+              dimension(:,:,:,:,:,:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef6</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-alt"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>alt</strong></td>
+            <td>
+<p>using the alt routine where 1st or
+2nd deriv is fixed at endpoints
+[default is False]</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-status_ok~9"></span>
+              logical,
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>status_ok</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbknot"></span> <h3>public pure subroutine <a href='../proc/dbknot.html'>dbknot</a>(x, n, k, t)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~15"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~9"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>dimension of <code>x</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~13"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbtpcf"></span> <h3>public pure subroutine <a href='../proc/dbtpcf.html'>dbtpcf</a>(x, n, fcn, ldf, nf, t, k, bcoef, work, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~16"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~10"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>dimension of <code>x</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fcn~9"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(ldf,nf)
+            </td>
+            <td>::</td>
+            <td><strong>fcn</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ldf"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ldf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nf"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nf</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~14"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~18"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(nf,n)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~7"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>work array of size &gt;= <code>2*k*(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~25"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/dbtpcf.html#variable-iflag~25" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbintk"></span> <h3>public pure subroutine <a href='../proc/dbintk.html'>dbintk</a>(x, y, t, n, k, bcoef, q, work, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~17"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>vector of length n containing data point abscissa
+in strictly increasing order.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-y~7"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>y</strong></td>
+            <td>
+<p>corresponding vector of length n containing data
+point ordinates.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~6"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>knot vector of length n+k
+since t(1),..,t(k) &lt;= x(1) and t(n+1),..,t(n+k)</p><a href="../proc/dbintk.html#variable-t~6" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~11"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>number of data points, n &gt;= k</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~15"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+<p>order of the spline, k &gt;= 1</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~19"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>a vector of length n containing the b-spline coefficients</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-q~8"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>q</strong></td>
+            <td>
+<p>a work vector of length (2<em>k-1)</em>n, containing
+the triangular factorization of the coefficient
+matrix of the linear system being solved.  the
+coefficients for the interpolant of an
+additional data set (x(i),yy(i)), i=1,...,n
+with the same abscissa can be obtained by loading
+yy into bcoef and then executing
+call dbnslv(q,2k-1,n,k-1,k-1,bcoef)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~8"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>work vector of length 2*k</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~26"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<a href="../proc/dbintk.html#variable-iflag~26" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbnfac"></span> <h3>public pure subroutine <a href='../proc/dbnfac.html'>dbnfac</a>(w, nroww, nrow, nbandl, nbandu, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(nroww,nrow)
+            </td>
+            <td>::</td>
+            <td><strong>w</strong></td>
+            <td>
+<p>work array. See header for details.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nroww"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nroww</strong></td>
+            <td>
+<p>row dimension of the work array w. must be &gt;= nbandl + 1 + nbandu.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nrow"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nrow</strong></td>
+            <td>
+<p>matrix order</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbandl"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nbandl</strong></td>
+            <td>
+<p>number of bands of a below the main diagonal</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbandu"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nbandu</strong></td>
+            <td>
+<p>number of bands of a above the main diagonal</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~27"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>indicating success(=1) or failure (=2)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbnslv"></span> <h3>public pure subroutine <a href='../proc/dbnslv.html'>dbnslv</a>(w, nroww, nrow, nbandl, nbandu, b)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(nroww,nrow)
+            </td>
+            <td>::</td>
+            <td><strong>w</strong></td>
+            <td>
+<p>describes the lu-factorization of a banded matrix a of
+order <code>nrow</code> as constructed in <a href="../proc/dbnfac.html">dbnfac</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nroww~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nroww</strong></td>
+            <td>
+<p>describes the lu-factorization of a banded matrix a of order <code>nrow</code>
+as constructed in <a href="../proc/dbnfac.html">dbnfac</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nrow~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nrow</strong></td>
+            <td>
+<p>describes the lu-factorization of a banded matrix a of order <code>nrow</code>
+as constructed in <a href="../proc/dbnfac.html">dbnfac</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbandl~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nbandl</strong></td>
+            <td>
+<p>describes the lu-factorization of a banded matrix a of order <code>nrow</code>
+as constructed in <a href="../proc/dbnfac.html">dbnfac</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbandu~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nbandu</strong></td>
+            <td>
+<p>describes the lu-factorization of a banded matrix a of order <code>nrow</code>
+as constructed in <a href="../proc/dbnfac.html">dbnfac</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(nrow)
+            </td>
+            <td>::</td>
+            <td><strong>b</strong></td>
+            <td>
+<a href="../proc/dbnslv.html#variable-b" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbspvn"></span> <h3>public pure subroutine <a href='../proc/dbspvn.html'>dbspvn</a>(t, jhigh, k, index, x, ileft, vnikx, work, iwork, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~7"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>knot vector of length <code>n+k</code>, where
+<code>n</code> = number of b-spline basis functions
+<code>n</code> = sum of knot multiplicities-<code>k</code>
+dimension <code>t(ileft+jhigh)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-jhigh"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>jhigh</strong></td>
+            <td>
+<p>order of b-spline, <code>1 &lt;= jhigh &lt;= k</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~17"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+<p>highest possible order</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-index"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>index</strong></td>
+            <td>
+<p>index = 1 gives basis functions of order <code>jhigh</code>
+      = 2 denotes previous entry with <code>work</code>, <code>iwork</code>
+        values saved for subsequent calls to
+        dbspvn.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~18"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>argument of basis functions, <code>t(k) &lt;= x &lt;= t(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ileft"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ileft</strong></td>
+            <td>
+<p>largest integer such that <code>t(ileft) &lt;= x &lt; t(ileft+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vnikx"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(k)
+            </td>
+            <td>::</td>
+            <td><strong>vnikx</strong></td>
+            <td>
+<p>vector of length <code>k</code> for spline values.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~9"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>a work vector of length <code>2*k</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwork~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iwork</strong></td>
+            <td>
+<p>a work parameter.  both <code>work</code> and <code>iwork</code> contain
+information necessary to continue for <code>index = 2</code>.
+when <code>index = 1</code> exclusively, these are scratch
+variables and can be used for other purposes.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~28"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<a href="../proc/dbspvn.html#variable-iflag~28" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbvalu"></span> <h3>public pure subroutine <a href='../proc/dbvalu.html'>dbvalu</a>(t, a, n, k, ideriv, x, inbv, work, iflag, val, extrap)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~8"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>knot vector of length <code>n+k</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>a</strong></td>
+            <td>
+<p>b-spline coefficient vector of length <code>n</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~12"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>number of b-spline coefficients.
+(sum of knot multiplicities-<code>k</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~18"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+<p>order of the b-spline, <code>k &gt;= 1</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ideriv"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ideriv</strong></td>
+            <td>
+<p>order of the derivative, <code>0 &lt;= ideriv &lt;= k-1</code>.
+<code>ideriv = 0</code> returns the b-spline value</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~19"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>argument, <code>t(k) &lt;= x &lt;= t(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-inbv"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>inbv</strong></td>
+            <td>
+<p>an initialization parameter which must be set
+to 1 the first time <a href="../proc/dbvalu.html">dbvalu</a> is called.
+<code>inbv</code> contains information for efficient processing
+after the initial call and <code>inbv</code> must not
+be changed by the user.  distinct splines require
+distinct <code>inbv</code> parameters.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~10"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>work vector of length at least <code>3*k</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~29"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/dbvalu.html#variable-iflag~29" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-val"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>val</strong></td>
+            <td>
+<p>the interpolated value</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-extrap~9"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>extrap</strong></td>
+            <td>
+<p>if extrapolation is allowed
+(if not present, default is False)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
     <div class="card-header codesum"><span class="anchor" id="proc-dintrv"></span> <h3>public pure subroutine <a href='../proc/dintrv.html'>dintrv</a>(xt, lxt, xx, ilo, ileft, mflag, extrap)  
 </h3></div>
     <div class="card-body">
@@ -6834,6 +9640,274 @@ require distinct <code>ilo</code> parameters.</p>
   </div>
 
               <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbint4"></span> <h3>public pure subroutine <a href='../proc/dbint4.html'>dbint4</a>(x, y, ndata, ibcl, ibcr, fbcl, fbcr, kntopt, tleft, tright, t, bcoef, n, k, w, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~21"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+<p>x vector of abscissae of length <code>ndata</code>, distinct
+and in increasing order</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-y~8"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>y</strong></td>
+            <td>
+<p>y vector of ordinates of length ndata</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndata"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndata</strong></td>
+            <td>
+<p>number of data points, <code>ndata &gt;= 2</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcl~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcl</strong></td>
+            <td>
+<p>selection parameter for left boundary condition:</p><a href="../proc/dbint4.html#variable-ibcl~3" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcr~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ibcr</strong></td>
+            <td>
+<p>selection parameter for right boundary condition:</p><a href="../proc/dbint4.html#variable-ibcr~3" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcl~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcl</strong></td>
+            <td>
+<p>left boundary values governed by <code>ibcl</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcr~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fbcr</strong></td>
+            <td>
+<p>right boundary values governed by <code>ibcr</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kntopt~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kntopt</strong></td>
+            <td>
+<p>knot selection parameter:</p><a href="../proc/dbint4.html#variable-kntopt~3" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tleft~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(3)
+            </td>
+            <td>::</td>
+            <td><strong>tleft</strong></td>
+            <td>
+<p>when <code>kntopt = 3</code>: <code>t(1:3)</code> in increasing
+order to be supplied by the user.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tright~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(3)
+            </td>
+            <td>::</td>
+            <td><strong>tright</strong></td>
+            <td>
+<p>when <code>kntopt = 3</code>: <code>t(n+2:n+4)</code> in increasing
+order to be supplied by the user.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~9"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>knot array of length <code>n+4</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~20"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>b spline coefficient array of length <code>n</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~13"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>number of coefficients, <code>n=ndata+2</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~19"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+<p>order of spline, <code>k=4</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~5"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(5,ndata+2)
+            </td>
+            <td>::</td>
+            <td><strong>w</strong></td>
+            <td>
+<p>work array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~30"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/dbint4.html#variable-iflag~30" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
     <div class="card-header codesum"><span class="anchor" id="proc-dbspvd"></span> <h3>public pure subroutine <a href='../proc/dbspvd.html'>dbspvd</a>(t, k, nderiv, x, ileft, ldvnik, vnikx, work, iflag)  
 </h3></div>
     <div class="card-body">
@@ -6870,7 +9944,7 @@ require distinct <code>ilo</code> parameters.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-k~22"></span>
+              <span class="anchor" id="variable-k~20"></span>
               integer(kind=ip),
             </td>
 <td>intent(in)</td>
@@ -6901,7 +9975,7 @@ require distinct <code>ilo</code> parameters.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-x~23"></span>
+              <span class="anchor" id="variable-x~22"></span>
               real(kind=wp),
             </td>
 <td>intent(in)</td>
@@ -6991,6 +10065,604 @@ at <code>x</code> and their derivatives columnwise.</p>
             <td><strong>iflag</strong></td>
             <td>
 <p>status flag:</p><a href="../proc/dbspvd.html#variable-iflag~31" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbsqad"></span> <h3>public pure subroutine <a href='../proc/dbsqad.html'>dbsqad</a>(t, bcoef, n, k, x1, x2, bquad, work, iflag)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~11"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>knot array of length <code>n+k</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~21"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>b-spline coefficient array of length <code>n</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~14"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>length of coefficient array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~21"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+<p>order of b-spline, <code>1 &lt;= k &lt;= 20</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x1~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x1</strong></td>
+            <td>
+<p>end point of quadrature interval
+in <code>t(k) &lt;= x &lt;= t(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x2~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x2</strong></td>
+            <td>
+<p>end point of quadrature interval
+in <code>t(k) &lt;= x &lt;= t(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bquad"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bquad</strong></td>
+            <td>
+<p>integral of the b-spline over (<code>x1</code>,<code>x2</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~13"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>work vector of length <code>3*k</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~32"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/dbsqad.html#variable-iflag~32" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbfqad"></span> <h3>public  subroutine <a href='../proc/dbfqad.html'>dbfqad</a>(f, t, bcoef, n, k, id, x1, x2, tol, quad, iflag, work)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-f~11"></span>
+              procedure(<a href='../interface/b1fqad_func.html'>b1fqad_func</a>)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>f</strong></td>
+            <td>
+<p>external function of one argument for the
+integrand <code>bf(x)=f(x)*dbvalu(t,bcoef,n,k,id,x,inbv,work)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-t~12"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n+k)
+            </td>
+            <td>::</td>
+            <td><strong>t</strong></td>
+            <td>
+<p>knot array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bcoef~22"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>bcoef</strong></td>
+            <td>
+<p>coefficient array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~15"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>length of coefficient array</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-k~22"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>k</strong></td>
+            <td>
+<p>order of b-spline, <code>k &gt;= 1</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-id"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>id</strong></td>
+            <td>
+<p>order of the spline derivative, <code>0 &lt;= id &lt;= k-1</code>
+<code>id=0</code> gives the spline function</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x1~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x1</strong></td>
+            <td>
+<p>left point of quadrature interval in <code>t(k) &lt;= x &lt;= t(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x2~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>x2</strong></td>
+            <td>
+<p>right point of quadrature interval in <code>t(k) &lt;= x &lt;= t(n+1)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tol~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>tol</strong></td>
+            <td>
+<p>desired accuracy for the quadrature, suggest
+<code>10*dtol &lt; tol &lt;= 0.1</code> where <code>dtol</code> is the maximum
+of <code>1.0e-300</code> and real(wp) unit roundoff for
+the machine</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-quad"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>quad</strong></td>
+            <td>
+<p>integral of <code>bf(x)</code> on <code>(x1,x2)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~33"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>status flag:</p><a href="../proc/dbfqad.html#variable-iflag~33" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~14"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>work vector of length <code>3*k</code></p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+
+    </div>
+  </div>
+
+              <div class="card">
+    <div class="card-header codesum"><span class="anchor" id="proc-dbsgq8"></span> <h3>public  subroutine <a href='../proc/dbsgq8.html'>dbsgq8</a>(fun, xt, bc, n, kk, id, a, b, inbv, err, ans, iflag, work)  
+</h3></div>
+    <div class="card-body">
+          
+  
+
+  <h4>Arguments</h4>
+      <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fun~2"></span>
+              procedure(<a href='../interface/b1fqad_func.html'>b1fqad_func</a>)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>fun</strong></td>
+            <td>
+<p>name of external function of one
+argument which multiplies <a href="../proc/dbvalu.html">dbvalu</a>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xt~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>xt</strong></td>
+            <td>
+<p>knot array for <a href="../proc/dbvalu.html">dbvalu</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bc"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(n)
+            </td>
+            <td>::</td>
+            <td><strong>bc</strong></td>
+            <td>
+<p>b-coefficient array for <a href="../proc/dbvalu.html">dbvalu</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~16"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+<p>number of b-coefficients for <a href="../proc/dbvalu.html">dbvalu</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kk"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kk</strong></td>
+            <td>
+<p>order of the spline, <code>kk&gt;=1</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-id~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>id</strong></td>
+            <td>
+<p>Order of the spline derivative, <code>0&lt;=id&lt;=kk-1</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-a~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>a</strong></td>
+            <td>
+<p>lower limit of integral</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-b~4"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>b</strong></td>
+            <td>
+<p>upper limit of integral (may be less than <code>a</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-inbv~4"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>inbv</strong></td>
+            <td>
+<p>initialization parameter for <a href="../proc/dbvalu.html">dbvalu</a></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-err~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>err</strong></td>
+            <td>
+<p><strong>IN:</strong> is a requested pseudorelative error
+tolerance.  normally pick a value of
+<code>abs(err)&lt;1e-3</code>.  <code>ans</code> will normally
+have no more error than <code>abs(err)</code> times
+the integral of the absolute value of
+<code>fun(x)*[[dbvalu]]()</code>.</p><a href="../proc/dbsgq8.html#variable-err~2" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ans~2"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ans</strong></td>
+            <td>
+<p>computed value of integral</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iflag~34"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iflag</strong></td>
+            <td>
+<p>a status code:</p><a href="../proc/dbsgq8.html#variable-iflag~34" class="pull-right"><emph>Read more&hellip;</emph></a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work~15"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>work</strong></td>
+            <td>
+<p>work vector of length <code>3*k</code> for <a href="../proc/dbvalu.html">dbvalu</a></p>
             </td>
         </tr>
     </tbody>
