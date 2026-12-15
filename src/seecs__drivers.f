@@ -24,7 +24,7 @@ contains
 ! ================================================================================================================================ !
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  subroutine solve_curve_real(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates)
+  subroutine solve_curve_real(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates, vorder)
     !! Solve the TISE on a real-valued potential energy curve on an existing
     !! basis of B-splines and return the supported states.
     !! Energies are returned in ascending order.
@@ -54,17 +54,20 @@ contains
     real(dp),              intent(in), optional :: bl          !! -ψ'(Rmin)/ψ(Rmin)', only with NDROPL=0
     real(dp),              intent(in), optional :: br          !! -ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0
     integer,               intent(in), optional :: nstates     !! Number of lowest states to compute; default=NACTIVE
+    integer,               intent(in), optional :: vorder      !! Order of the interpolant of V(R); default=basis%kx
 
-    integer  :: n
-    real(dp) :: w0(3*basis%kx)
+    integer  :: n, kv
+    real(dp), allocatable :: w0(:)
     real(dp), allocatable :: H(:,:), S(:,:)
     type(spline_data_type) :: vspline_data
 
     if(basis % do_ecs) call die("ECS basis incompatible with real-valued TISE solver !")
     call check_curve(basis, rvals, vvals, present(bl), present(br))
     n = resolve_nstates(basis, nstates)
+    kv = resolve_vorder(basis, rvals, vorder)
+    allocate(w0(3*kv))
 
-    call Vinterp(rvals, vvals, basis%kx, vspline_data)
+    call Vinterp(rvals, vvals, kv, vspline_data)
 
     allocate(H(basis%nbasis, basis%nbasis), S(basis%nbasis, basis%nbasis))
     call build_hamiltonian(basis%kx, basis%tx, redmass, jrot, basis%nq, basis%xq, basis%wq, vspline_data, w0, H, S)
@@ -81,7 +84,7 @@ contains
   end subroutine solve_curve_real
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
-  subroutine solve_curve_cplx(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates)
+  subroutine solve_curve_cplx(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates, vorder)
     !! Solve the TISE on a real-valued potential energy curve on an existing
     !! basis of B-splines and return the supported states.
     !! Energies are returned in ascending order by their real part.
@@ -120,8 +123,9 @@ contains
     complex(dp),      intent(in), optional     :: br          !! -ψ'(Rmax)/ψ(Rmax)', only with NDROPR=0
     logical,          intent(in), optional     :: do_warn     !! Warn if using ECS with logderivative BC ?
     integer,          intent(in), optional     :: nstates     !! Number of lowest states to compute; default=NACTIVE
+    integer,          intent(in), optional     :: vorder      !! Order of the interpolant of V(R); default=basis%kx
 
-    integer :: n
+    integer :: n, kv
     real(dp) :: R0, theta
     complex(dp), allocatable :: H(:,:), S(:,:)
     logical :: do_warn_
@@ -133,6 +137,7 @@ contains
 
       call check_curve(basis, rvals, vvals, present(bl), present(br))
       n = resolve_nstates(basis, nstates)
+      kv = resolve_vorder(basis, rvals, vorder)
       if(basis % do_ecs .AND. do_warn .AND. present(br)) then
         write(stderr, '("WARN: You have requested ECS while specifying a logderivative value on the contour.&
           & This might not be what you meant to do. If it is, pass do_warn=.false. to this routine to suppress&
@@ -146,7 +151,7 @@ contains
         R0 = basis%R0
         theta = basis%theta
       endif
-      call Vinterp(rvals, vvals, basis%kx, vspline_data)
+      call Vinterp(rvals, vvals, kv, vspline_data)
 
       allocate(H(basis%nbasis, basis%nbasis), S(basis%nbasis, basis%nbasis))
       call build_hamiltonian(basis%kx, basis%tx, redmass, jrot, basis%nq, basis%xq, basis%wq, R0, theta, vspline_data, H, S)
@@ -165,6 +170,23 @@ contains
   end subroutine solve_curve_cplx
 
   ! ------------------------------------------------------------------------------------------------------------------------------ !
+  function resolve_vorder(basis, rvals, vorder) result(kv)
+    !! Order of the interpolant of the potential: VORDER if given, otherwise kx from the basis
+    use seecs__basis, only: basis_type
+    implicit none(type, external)
+    type(basis_type), intent(in)           :: basis
+    real(dp),         intent(in)           :: rvals(:)
+    integer,          intent(in), optional :: vorder
+    integer :: kv
+    kv = basis%kx ; if(present(vorder)) kv = vorder
+    if(kv .lt. 2 .OR. kv .gt. size(rvals, 1)) then
+      write(stderr, '("VORDER: ", I0)') kv
+      write(stderr, '("# of points in the potential: ", I0)') size(rvals, 1)
+      call die("2 ≤ VORDER ≤ [# of points in the potential] must be true !")
+    endif
+  end function resolve_vorder
+
+  ! ------------------------------------------------------------------------------------------------------------------------------ !
   function resolve_nstates(basis, nstates) result(n)
     !! # of states to return. NSTATES if given, otherwise all of em
     use seecs__basis, only: basis_type
@@ -180,7 +202,7 @@ contains
       call die("1 ≤ NSTATES ≤ NACTIVE must be true !")
     endif
     n = nstates
-    end function resolve_nstates
+  end function resolve_nstates
 
   ! ---------------------------------------------------------------------------------------------- !
   subroutine check_curve(basis, rvals, vvals, hasbl, hasbr)

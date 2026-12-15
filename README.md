@@ -122,6 +122,8 @@ This will easily give Franck-Condon factors, matrix elements of other operators,
     call get_edge_vals(basis, Ca(:, 1:nwf), wfl, dwfl, wfr, dwfr)
 ```
 The log-derivative values can be passed to `solve_curve` as the optional arguments `bl` and `br`.
+The potential is interpolated at the order of the basis by default, but this is probably too high of an order for something as smooth as a potential energy surface.
+Instead, the optional argument `vorder` sets another order for the potential, e.g., `vorder=4` for a cubic spline interpolant.
 Passing complex `energies` and `coeffs` routes to the complex solver, which uses the ECS contour if `R0` and `theta` are passed.
 **NOTE:** complex states are NOT normalized with respect to the inner product. They are normalized as $c^T S c = 1$.
 It's also worth noting that `make_basis` will snap `R0` to the nearest interior knot.

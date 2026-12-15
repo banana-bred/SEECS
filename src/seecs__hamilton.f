@@ -310,7 +310,7 @@ contains
       !! Gauss-Legendre weights on [-1,1]
     type(spline_data_type), intent(inout) :: Vspline_data
       !! the inteprolated internuclear potential
-    real(dp), intent(inout) :: w0(3*kx)
+    real(dp), intent(inout) :: w0(3*Vspline_data%kx)
       !! workspace array for spline evaluation
     real(dp), intent(out) :: H(:,:)
       !! The Hamiltonian

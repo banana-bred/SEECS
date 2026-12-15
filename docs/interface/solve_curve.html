@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title="<p> 0.1% of total for procedures.</p>Including implementation: 80 statements,  1.6% of total for procedures.">4 statements</a>
+                 title="<p> 0.1% of total for procedures.</p>Including implementation: 85 statements,  1.7% of total for procedures.">4 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -175,7 +175,7 @@
 
         <h2>Module Procedures</h2>
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-solve_curve_real"></span> <h3>public  subroutine <a href='../proc/solve_curve_real.html'>solve_curve_real</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates)  
+    <div class="card-header codesum"><span class="anchor" id="proc-solve_curve_real"></span> <h3>public  subroutine <a href='../proc/solve_curve_real.html'>solve_curve_real</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates, vorder)  
 </h3></div>
     <div class="card-body">
           
@@ -199,7 +199,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-basis~14"></span>
+              <span class="anchor" id="variable-basis"></span>
               type(<a href='../type/basis_type.html'>basis_type</a>),
             </td>
 <td>intent(in)</td>
@@ -214,7 +214,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rvals~3"></span>
+              <span class="anchor" id="variable-rvals"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -229,7 +229,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vvals~3"></span>
+              <span class="anchor" id="variable-vvals"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -244,7 +244,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-redmass~3"></span>
+              <span class="anchor" id="variable-redmass"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -259,7 +259,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jrot~4"></span>
+              <span class="anchor" id="variable-jrot"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -274,7 +274,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~5"></span>
+              <span class="anchor" id="variable-energies"></span>
               real(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -289,7 +289,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coeffs~9"></span>
+              <span class="anchor" id="variable-coeffs"></span>
               real(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -304,7 +304,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bl~4"></span>
+              <span class="anchor" id="variable-bl"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -319,7 +319,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-br~4"></span>
+              <span class="anchor" id="variable-br"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -347,6 +347,21 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
 <p>Number of lowest states to compute; default=NACTIVE</p>
             </td>
         </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vorder"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vorder</strong></td>
+            <td>
+<p>Order of the interpolant of V(R); default=basis%kx</p>
+            </td>
+        </tr>
     </tbody>
   </table>
 
@@ -355,7 +370,7 @@ This routine is only intended when ECS is not used.</p><a href="../proc/solve_cu
   </div>
 
             <div class="card">
-    <div class="card-header codesum"><span class="anchor" id="proc-solve_curve_cplx"></span> <h3>public  subroutine <a href='../proc/solve_curve_cplx.html'>solve_curve_cplx</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates)  
+    <div class="card-header codesum"><span class="anchor" id="proc-solve_curve_cplx"></span> <h3>public  subroutine <a href='../proc/solve_curve_cplx.html'>solve_curve_cplx</a>(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates, vorder)  
 </h3></div>
     <div class="card-body">
           
@@ -381,7 +396,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-basis~15"></span>
+              <span class="anchor" id="variable-basis~2"></span>
               type(<a href='../type/basis_type.html'>basis_type</a>),
             </td>
 <td>intent(in)</td>
@@ -396,7 +411,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rvals~4"></span>
+              <span class="anchor" id="variable-rvals~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -411,7 +426,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vvals~4"></span>
+              <span class="anchor" id="variable-vvals~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -426,7 +441,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-redmass~4"></span>
+              <span class="anchor" id="variable-redmass~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -441,7 +456,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jrot~5"></span>
+              <span class="anchor" id="variable-jrot~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -456,7 +471,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~6"></span>
+              <span class="anchor" id="variable-energies~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -471,7 +486,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coeffs~10"></span>
+              <span class="anchor" id="variable-coeffs~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -486,7 +501,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bl~5"></span>
+              <span class="anchor" id="variable-bl~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -501,7 +516,7 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-br~5"></span>
+              <span class="anchor" id="variable-br~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -542,6 +557,21 @@ the unscaled problem with complex arithmetic.</p><a href="../proc/solve_curve_cp
             <td><strong>nstates</strong></td>
             <td>
 <p>Number of lowest states to compute; default=NACTIVE</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vorder~2"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vorder</strong></td>
+            <td>
+<p>Order of the interpolant of V(R); default=basis%kx</p>
             </td>
         </tr>
     </tbody>

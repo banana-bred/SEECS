@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.9% of total for procedures.">45 statements</a>
+                 title=" 1.0% of total for procedures.">47 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -156,7 +156,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public  subroutine solve_curve_cplx(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates)  
+    <h2>public  subroutine solve_curve_cplx(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, do_warn, nstates, vorder)  
 </h2>
         <div class="card mb-4">
       <h3 class="card-header card-title bg-light">Uses</h3>
@@ -165,8 +165,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></li>
-                  <li class="list-inline-item"><a href='../module/seecs__splines.html'>seecs__splines</a></li>
                   <li class="list-inline-item"><a href='../module/seecs__basis.html'>seecs__basis</a></li>
+                  <li class="list-inline-item"><a href='../module/seecs__splines.html'>seecs__splines</a></li>
               </ul>
             </li>
         </ul>
@@ -206,7 +206,7 @@ won't say a word.</p>
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-basis~15"></span>
+              <span class="anchor" id="variable-basis~2"></span>
               type(<a href='../type/basis_type.html'>basis_type</a>),
             </td>
 <td>intent(in)</td>
@@ -221,7 +221,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rvals~4"></span>
+              <span class="anchor" id="variable-rvals~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -236,7 +236,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vvals~4"></span>
+              <span class="anchor" id="variable-vvals~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -251,7 +251,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-redmass~4"></span>
+              <span class="anchor" id="variable-redmass~2"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -266,7 +266,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jrot~5"></span>
+              <span class="anchor" id="variable-jrot~2"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -281,7 +281,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~6"></span>
+              <span class="anchor" id="variable-energies~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -296,7 +296,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coeffs~10"></span>
+              <span class="anchor" id="variable-coeffs~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -311,7 +311,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bl~5"></span>
+              <span class="anchor" id="variable-bl~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -326,7 +326,7 @@ won't say a word.</p>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-br~5"></span>
+              <span class="anchor" id="variable-br~2"></span>
               complex(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -367,6 +367,21 @@ won't say a word.</p>
             <td><strong>nstates</strong></td>
             <td>
                 <p>Number of lowest states to compute; default=NACTIVE</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vorder~2"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vorder</strong></td>
+            <td>
+                <p>Order of the interpolant of V(R); default=basis%kx</p>
             </td>
         </tr>
     </tbody>

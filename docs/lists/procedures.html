@@ -91,17 +91,17 @@
 			 <tbody>
 			   <tr>
                  <td><a href='../proc/build_eval_grid.html'>build_eval_grid</a></td>
-                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
-                 <td>Subroutine</td>
-                 <td><p>Build the grid on which ψ and ψ' are evaluated and written, in au.
-Read RGRID_INPUT_FILE if given, otherwise just use uniform spacing on [RMIN,RMAX]</p></td>
-               </tr>
-			   <tr>
-                 <td><a href='../proc/build_eval_grid~2.html'>build_eval_grid</a></td>
                  <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
                  <td>Subroutine</td>
                  <td><p>Build the NR_WF-point wavefunction evaluation grid on [RMIN, RMAX]. RMIN/RMAX are optional and
 default to the endpoints of the input grid RVALS.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/build_eval_grid~2.html'>build_eval_grid</a></td>
+                 <td><a href='../program/seecs_program.html'>seecs_program</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Build the grid on which ψ and ψ' are evaluated and written, in au.
+Read RGRID_INPUT_FILE if given, otherwise just use uniform spacing on [RMIN,RMAX]</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/build_hamiltonian.html'>build_hamiltonian</a></td>
@@ -729,6 +729,12 @@ be resolved against the input grid by MAIN. They are in the same units as the in
                  <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
                  <td>Function</td>
                  <td><a href="../proc/resolve_nstates.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/resolve_vorder.html'>resolve_vorder</a></td>
+                 <td><a href='../module/seecs__drivers.html'>seecs__drivers</a></td>
+                 <td>Function</td>
+                 <td><p>Order of the interpolant of the potential: VORDER if given, otherwise kx from the basis</p></td>
                </tr>
 			   <tr>
                  <td><a href='../interface/rvsolve.html'>rvsolve</a></td>

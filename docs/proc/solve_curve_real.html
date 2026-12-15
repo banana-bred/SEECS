@@ -95,7 +95,7 @@
 
             <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
               <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
-                 title=" 0.6% of total for procedures.">31 statements</a>
+                 title=" 0.7% of total for procedures.">34 statements</a>
             </li>
 
             <li class="list-inline-item" id="source-file">
@@ -156,7 +156,7 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2>public  subroutine solve_curve_real(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates)  
+    <h2>public  subroutine solve_curve_real(basis, rvals, vvals, redmass, jrot, energies, coeffs, bl, br, nstates, vorder)  
 </h2>
         <div class="card mb-4">
       <h3 class="card-header card-title bg-light">Uses</h3>
@@ -165,8 +165,8 @@
             <li class="list-group-item">
               <ul class="list-inline">
                   <li class="list-inline-item"><a href='../module/seecs__hamilton.html'>seecs__hamilton</a></li>
-                  <li class="list-inline-item"><a href='../module/seecs__splines.html'>seecs__splines</a></li>
                   <li class="list-inline-item"><a href='../module/seecs__basis.html'>seecs__basis</a></li>
+                  <li class="list-inline-item"><a href='../module/seecs__splines.html'>seecs__splines</a></li>
               </ul>
             </li>
         </ul>
@@ -200,7 +200,7 @@ Edge conditions are set by the basis:
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-basis~14"></span>
+              <span class="anchor" id="variable-basis"></span>
               type(<a href='../type/basis_type.html'>basis_type</a>),
             </td>
 <td>intent(in)</td>
@@ -215,7 +215,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-rvals~3"></span>
+              <span class="anchor" id="variable-rvals"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -230,7 +230,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-vvals~3"></span>
+              <span class="anchor" id="variable-vvals"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -245,7 +245,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-redmass~3"></span>
+              <span class="anchor" id="variable-redmass"></span>
               real(kind=dp),
             </td>
 <td>intent(in)</td>
@@ -260,7 +260,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-jrot~4"></span>
+              <span class="anchor" id="variable-jrot"></span>
               integer,
             </td>
 <td>intent(in)</td>
@@ -275,7 +275,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-energies~5"></span>
+              <span class="anchor" id="variable-energies"></span>
               real(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -290,7 +290,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-coeffs~9"></span>
+              <span class="anchor" id="variable-coeffs"></span>
               real(kind=dp),
             </td>
 <td>intent(out),</td>
@@ -305,7 +305,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-bl~4"></span>
+              <span class="anchor" id="variable-bl"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -320,7 +320,7 @@ Edge conditions are set by the basis:
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-br~4"></span>
+              <span class="anchor" id="variable-br"></span>
               real(kind=dp),
             </td>
 <td>intent(in),</td>
@@ -346,6 +346,21 @@ Edge conditions are set by the basis:
             <td><strong>nstates</strong></td>
             <td>
                 <p>Number of lowest states to compute; default=NACTIVE</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-vorder"></span>
+              integer,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>vorder</strong></td>
+            <td>
+                <p>Order of the interpolant of V(R); default=basis%kx</p>
             </td>
         </tr>
     </tbody>

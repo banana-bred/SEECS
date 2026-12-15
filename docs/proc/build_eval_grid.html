@@ -100,15 +100,15 @@
 
             <li class="list-inline-item" id="source-file">
               <i class="fa fa-code"></i>
-              <a href="../src/seecs.f"> Source File</a>
+              <a href="../src/seecs__drivers.f"> Source File</a>
             </li>
         </ul>
       </div>
       <div class="col">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb justify-content-end mb-0">
-                <li class="breadcrumb-item"><a href='../sourcefile/seecs.f.html'>seecs.f</a></li>
-                <li class="breadcrumb-item"><a href='../program/seecs_program.html'>seecs_program</a></li>
+                <li class="breadcrumb-item"><a href='../sourcefile/seecs__drivers.f.html'>seecs__drivers.f</a></li>
+                <li class="breadcrumb-item"><a href='../module/seecs__drivers.html'>seecs__drivers</a></li>
             <li class="breadcrumb-item active" aria-current="page">build_eval_grid</li>
           </ol>
         </nav>
@@ -156,12 +156,25 @@
     </div>
     
     <div class="col-md-9" id='text'>
-    <h2> subroutine build_eval_grid(cfg, R_wf)  
+    <h2>public  subroutine build_eval_grid(rvals, nR_wf, R_wf, rmin, rmax)  
 </h2>
-    
+        <div class="card mb-4">
+      <h3 class="card-header card-title bg-light">Uses</h3>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <ul class="list-inline">
+                  <li class="list-inline-item"><a href='../module/seecs__arrays.html'>seecs__arrays</a></li>
+                  <li class="list-inline-item"><a href='../module/seecs__system.html'>seecs__system</a></li>
+              </ul>
+            </li>
+        </ul>
+      </div>
+    </div>
 
-    <p>Build the grid on which ψ and ψ' are evaluated and written, in au.
-Read RGRID_INPUT_FILE if given, otherwise just use uniform spacing on [RMIN,RMAX]</p>
+
+    <p>Build the NR_WF-point wavefunction evaluation grid on [RMIN, RMAX]. RMIN/RMAX are optional and
+default to the endpoints of the input grid RVALS.</p>
 
 
     <h3>Arguments</h3>
@@ -177,30 +190,75 @@ Read RGRID_INPUT_FILE if given, otherwise just use uniform spacing on [RMIN,RMAX
     <tbody>
         <tr>
             <td>
-              <span class="anchor" id="variable-cfg~2"></span>
-              type(<a href='../type/config_type.html'>config_type</a>),
+              <span class="anchor" id="variable-rvals~7"></span>
+              real(kind=dp),
             </td>
-<td>intent(inout)</td>
+<td>intent(in)</td>
               <td></td>            <td>
               
             </td>
             <td>::</td>
-            <td><strong>cfg</strong></td>
+            <td><strong>rvals</strong>(:)</td>
             <td>
                 
             </td>
         </tr>
         <tr>
             <td>
-              <span class="anchor" id="variable-r_wf~2"></span>
+              <span class="anchor" id="variable-nr_wf~3"></span>
+              integer,
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nR_wf</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-r_wf~3"></span>
               real(kind=dp),
             </td>
-<td>intent(out),</td>
+<td>intent(out)</td>
               <td></td>            <td>
-              allocatable
+              
             </td>
             <td>::</td>
             <td><strong>R_wf</strong>(:)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmin~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmin</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-rmax~3"></span>
+              real(kind=dp),
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>rmax</strong></td>
             <td>
                 
             </td>
